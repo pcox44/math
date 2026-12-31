@@ -50,3 +50,8 @@ main#work { padding:0; }
 .q .why a { color:inherit; font-weight:700; } @media (min-width:1180px) { #note { grid-column:1/-1; } #notes { columns:2; column-gap:44px; max-width:none; } #notes li { break-inside:avoid; margin:0 0 9px; } }
 
 .rt { white-space:nowrap; } .rt > span { border-top:.085em solid; padding:.02em .06em 0 .04em; margin-left:-.06em; }
+
+#oops { background:var(--white); border-left:14px solid var(--red); } #work #oops-box { border-left:14px solid var(--red); } #oops-box h3 { color:var(--red); } #oops { border:0; margin-top:4px; } #oops p { max-width:86ch; line-height:1.55; }
+#list button.fin { padding-right:44px !important; position:relative; } #list button.fin::after { content:"✓"; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:26px; height:26px; background:var(--green); color:#fff; font-weight:850; display:grid; place-items:center; }
+#list summary span[data-n]:not([data-n=""])::after { content:attr(data-n); display:block; font-size:.82rem; font-weight:600; margin-top:3px; }
+@media (min-width:1180px) { #oops-box { grid-column:1/-1; } }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collatz Path | Mr. Cox's Math Stuff</title>
+<meta name="description" content="Pick a number. If it is even, cut it in half. If it is odd, triple it and add 1. Does it always get to 1?">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--r); --on:#fff; }#seq{font-weight:700;font-size:1.05rem;min-height:3.2em;line-height:1.75;font-variant-numeric:tabular-nums}#seq span{padding:2px 7px;background:var(--b);color:#fff;white-space:nowrap}#seq .o{background:var(--r)}#seq .z{background:var(--y);color:var(--k)}#all{cursor:pointer}</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>Collatz Path</h1><p>Pick a number. If it is even, cut it in half. If it is odd, triple it and add 1. Does it always get to 1?</p></header>
+<div class="app"><aside class="panel">
+<label>Start at<input type="number" id="n" min="1" max="1000000" value="27" inputmode="numeric"></label>
+<div class="row"><button id="go" class="main">Watch the path</button><button id="one">One step</button></div>
+<div class="row"><button id="up">Next number</button><button id="rnd">Random</button></div>
+<label class="check"><input type="checkbox" id="sq"> Squeeze the tall parts</label>
+<div class="nums"><div><b id="st">0</b>steps to reach 1</div><div class="y"><b id="hi">0</b>highest point</div><div><b id="od">0</b>times it tripled</div><div><b id="ev">0</b>times it was cut in half</div></div>
+<label>Compare every start up to<select id="N"><option value="100">100</option><option value="1000" selected>1,000</option><option value="10000">10,000</option></select></label>
+<p class="note">Tap a dot on the bottom graph to see its path.</p>
+</aside><main class="stage">
+<div id="say" role="status"></div><canvas id="path" role="img" aria-label="The path from the start down to 1"></canvas><p id="seq"></p><h3>Steps to Reach 1, for Every Start</h3><canvas id="all" role="img" aria-label="Number of steps for each starting number"></canvas>
+</main></div>
+<section class="ideas"><div><h2>What's Going On</h2>
+<p>This is the Collatz conjecture. Lothar Collatz came up with it in 1937, and nobody has proved it. Computers have checked every start past 100,000,000,000,000,000,000, and all of them reach 1.</p><p>Why should paths come down? After an odd number, 3n + 1 is always even, so you cut in half right away. About half the time you can cut in half again. On average, going from one odd number to the next multiplies by about 3/4.</p><p>That's an argument about averages, not a proof. One number that climbs forever, or one loop that never touches 1, would break the whole thing.</p></div>
+<div><h2>Try This</h2><ol><li>Start at 27. How many steps does it take?</li><li>Which numbers go straight down to 1?</li><li>Which start under 100 takes the longest?</li><li>Compare 28 and 29. Why do they take the same number of steps?</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+let n=27,P=[],at=0,tm=0,A=[],tall=1;
+const nxt=v=>v%2?3*v+1:v/2,walk=v=>{const p=[v];while(v!==1){v=nxt(v);p.push(v)}return p};
+const memo=new Map([[1,0]]),steps=v=>{const s=[];while(!memo.has(v)){s.push(v);v=nxt(v)}let k=memo.get(v);while(s.length)memo.set(s.pop(),++k);return k};
+const drawP=board('path',.5,(c,w,h)=>{const M=Math.max(...P),f=$('sq').checked?v=>Math.log(v):v=>v,m=f(M)||1,l=Math.max(46,num(M).length*7.5+12),r=w-16,b=h-30,t=18,X=i=>l+(r-l)*(P.length<2?0:i/(P.length-1)),Yy=v=>b-(b-t)*f(v)/m;
+ const g=$('sq').checked?[1,...Array.from({length:12},(_,i)=>10**(i+1)).filter(v=>v<=M)]:[0,.25,.5,.75,1].map(q=>Math.round(M*q));for(const v of new Set(g)){const y=v?Yy(v):b;c.strokeStyle=G;c.lineWidth=1;c.beginPath();c.moveTo(l,y);c.lineTo(r,y);c.stroke();txt(c,num(v),l-7,y+4,12,K,'right')}
+ c.strokeStyle='#cfcac4';c.lineWidth=2;c.lineJoin='round';c.beginPath();P.forEach((v,i)=>c.lineTo(X(i),Yy(v)));c.stroke();for(let i=0;i<at;i++){c.strokeStyle=P[i]%2?R:B;c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(X(i),Yy(P[i]));c.lineTo(X(i+1),Yy(P[i+1]));c.stroke()}
+ c.fillStyle=Y;c.strokeStyle=K;c.lineWidth=3;c.beginPath();c.arc(X(at),Yy(P[at]),8,0,7);c.fill();c.stroke();txt(c,'steps',(l+r)/2,h-8,12.5)},240,460);
+const drawA=board('all',.34,(c,w,h)=>{const l=44,r=w-12,b=h-28,t=12,N=A.length;for(const q of[0,.5,1]){const y=b-(b-t)*q;c.strokeStyle=G;c.lineWidth=1;c.beginPath();c.moveTo(l,y);c.lineTo(r,y);c.stroke();txt(c,Math.round(tall*q),l-7,y+4,12,K,'right')}
+ const z=N>2000?1.6:N>200?2.6:5;c.fillStyle=B;A.forEach((s,i)=>{c.fillRect(l+(r-l)*(i+1)/N-z/2,b-(b-t)*s/tall-z/2,z,z)});if(n<=N){c.fillStyle=Y;c.strokeStyle=K;c.lineWidth=3;c.beginPath();c.arc(l+(r-l)*n/N,b-(b-t)*A[n-1]/tall,7,0,7);c.fill();c.stroke()}txt(c,'starting number, 1 to '+num(N),(l+r)/2,h-8,12.5)},180,320);
+function show(){const k=P.slice(0,at+1),o=P.slice(0,at).filter(v=>v%2).length;$('st').textContent=num(P.length-1);$('hi').textContent=num(Math.max(...P));$('od').textContent=P.slice(0,-1).filter(v=>v%2).length;$('ev').textContent=P.slice(0,-1).filter(v=>v%2===0).length;
+ $('seq').innerHTML=(k.length>14?'… ':'')+k.slice(-14).map(v=>`<span class="${v===1?'z':v%2?'o':''}">${num(v)}</span>`).join(' ');$('one').disabled=at>=P.length-1;drawP();drawA()}
+function tell(){const v=P[at];if(v===1&&at)say(`${num(n)} reached 1 in ${num(at)} step${at===1?'':'s'}. It got as high as ${num(Math.max(...P))}.`,'win');else if(v===1)say('You\'re already at 1.','win');else say(v%2?`${num(v)} is odd. Triple it and add 1: ${num(3*v+1)}.`:`${num(v)} is even. Cut it in half: ${num(v/2)}.`,v%2?'lose':'hi')}
+function start(v){clearInterval(tm);n=v;P=walk(n);at=0;tell();show()}
+const read=()=>{const v=Math.floor(+$('n').value);return v>=1?Math.min(1e6,v):0};
+$('n').oninput=()=>{const v=read();if(v)start(v)};$('n').onchange=()=>{const v=read()||1;$('n').value=v;if(v!==n)start(v)};
+$('one').onclick=()=>{clearInterval(tm);if(at<P.length-1)at++;tell();show()};
+$('go').onclick=()=>{clearInterval(tm);at=0;if(matchMedia('(prefers-reduced-motion:reduce)').matches){at=P.length-1;tell();show();return}const d=Math.max(25,Math.min(450,5000/P.length)),j=Math.max(1,Math.round(P.length/200));tm=setInterval(()=>{at=Math.min(P.length-1,at+j);tell();show();if(at===P.length-1)clearInterval(tm)},d)};
+const jump=v=>{$('n').value=v;start(v);at=P.length-1;tell();show()};
+$('up').onclick=()=>jump(n>=1e6?1:n+1);$('rnd').onclick=()=>jump(1+rint(A.length));$('sq').onchange=()=>drawP();
+$('N').onchange=()=>{const N=+$('N').value;A=[];for(let i=1;i<=N;i++)A.push(steps(i));tall=Math.max(...A);show()};
+$('all').onclick=e=>{const[x,y,w,h]=drawA.at(e),l=44,r=w-12,b=h-28,t=12,N=A.length;let bi=1,bd=1e9;for(let i=1;i<=N;i++){const dx=l+(r-l)*i/N-x;if(Math.abs(dx)>24)continue;const d=dx*dx+(b-(b-t)*A[i-1]/tall-y)**2;if(d<bd){bd=d;bi=i}}if(bd<900)jump(bi)};
+start(27);$('N').onchange();
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

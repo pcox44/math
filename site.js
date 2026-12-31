@@ -10,15 +10,29 @@
     const tones = ['#ffce2e', '#fff', '#1769b5', '#d9201f', '#fff', '#ffce2e'];
     let i = 0;
     const card = p => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; i++; return `<a ${open(p.url)}><div class="pic" style="--t:${t}">${picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; };
-    main.innerHTML = data.map(g => section(safe(g.section), `<div class="projects${g.cards.length % 4 ? ' five' : ''}">${g.cards.map(card).join('')}</div>`)).join('');
+    main.innerHTML = data.map(g => section(safe(g.section), `<div class="projects${g.cards.length % 4 ? ' three' : ''}">${g.cards.map(card).join('')}</div>`)).join('');
     return;
   }
   if (!data.units) { main.innerHTML = '<div class="blank"><p>Coming soon.</p><i></i><i></i><i></i><i></i></div>'; return; }
   const boxes = (list, k) => `<div class="boxes" style="--k:${k}">${list.map((b, i) => `<div class="hue${i % 4 + 1}"><h3>${safe(b.name)}</h3><div class="links">${b.links.map(link).join('')}</div></div>`).join('')}</div>`;
+  // Each unit is one row, with its links under Learn, Practice and Watch
+  const kind = name => /practice/i.test(name) ? 1 : /video/i.test(name) ? 2 : 0, KINDS = ['Learn', 'Practice', 'Watch'];
+  const SHORT = { 'Practice Problems': 'Problems', 'Practice Solutions': 'Solutions', 'Videos by Topic': 'By Topic', 'Unit Review Video': 'Unit Review' };
+  const unitTable = units => {
+    const watch = units.some(u => u.links.some(l => kind(l[0]) === 2)), used = watch ? [0, 1, 2] : [0, 1];
+    const row = (u, i) => {
+      const groups = used.map(k => u.links.filter(l => kind(l[0]) === k)), full = groups.every(g => g.length);
+      const cell = ([name, url], k) => link([full && k ? SHORT[name] || name : name, url]).replace('<a ', `<a aria-label="Unit ${safe(u.unit)} ${k && full && SHORT[name] ? (k === 1 ? 'Practice ' : 'Videos ') + SHORT[name] : safe(name)}" `);
+      const body = full ? groups.map((g, k) => `<div class="group"><h4>${KINDS[k]}</h4><div class="links" style="--n:${g.length}">${g.map(l => cell(l, used[k])).join('')}</div></div>`).join('')
+        : `<div class="group all"><div class="links" style="--n:${u.links.length}">${u.links.map(l => cell(l, 0)).join('')}</div></div>`;
+      return `<div class="unit hue${i % 4 + 1}"><div class="num" aria-label="Unit ${safe(u.unit)}">${safe(u.unit)}</div><h3>${safe(u.name)}</h3>${body}</div>`;
+    };
+    return `<section class="units${watch ? '' : ' two'}"><div class="unit heads"><h2>Units</h2>${used.map(k => `<div aria-hidden="true">${KINDS[k]}</div>`).join('')}</div>${units.map(row).join('')}</section>`;
+  };
   const n = data.start.length, cols = n > 7 ? Math.ceil(n / 2) : n;
   main.innerHTML =
     `<section><div class="top-row"><h2>Start Here</h2><div class="links${cols * 2 - n === 1 ? ' fill' : ''}" style="--n:${cols}">${data.start.map(link).join('')}</div></div></section>` +
-    section('Units', data.units.map((u, i) => `<div class="unit hue${i % 4 + 1}"><div class="num" aria-label="Unit ${safe(u.unit)}">${safe(u.unit)}</div><h3>${safe(u.name)}</h3><div class="links" style="--n:${u.links.length}">${u.links.map(link).join('')}</div></div>`).join('')) +
+unitTable(data.units) +
     (data.tests ? section('Practice FRQ Tests', boxes(data.tests, 5)) : '') +
     (data.review ? section(data.reviewTitle || 'AP Exam Review', boxes(data.review, data.review.length < 3 ? data.review.length : 3)) : '') +
     (data.projects ? section('Projects', boxes(data.projects, 4)) : '') +
@@ -58,6 +72,7 @@
     if (kind === 'galton') { for (let j = 0; j < 4; j++) for (let i = 0; i <= j; i++) dot(120 + (i - j / 2) * 27, 14 + j * 16, 4, ink); [8, 24, 48, 62, 48, 24, 8].forEach((h, i) => rect(26 + i * 27, 142 - h, 26, h, i === 3 ? R : B, K, 3)); dot(133, 70, 8, W, K, 4); }
     if (kind === 'double') [6, 12, 24, 48, 96].forEach((h, i) => { rect(18 + i * 42, 136 - h, 34, h, [R, B, K, B, R][i], K, 3); word('$' + 2 ** (i + 1), 35 + i * 42, 128 - h, 17, ink); });
     if (kind === 'abund') { const sig = n => { let s = 0; for (let d = 1; d <= n; d++) if (n % d === 0) s += d; return s; }; line(10, 75, 230, 75, ink, 3); for (let n = 1; n <= 60; n++) { const q = sig(n) / n; dot(8 + n * 3.7, 140 - (q - 1) * 65, q === 2 ? 8 : 4.5, q === 2 ? Y : q > 2 ? R : light ? B : W, K, q === 2 ? 4 : 0); } }
+    if (kind === 'collatz') { let v = 27, p = [v]; while (v > 1) { v = v % 2 ? 3 * v + 1 : v / 2; p.push(v); } p = p.map((q, i) => [10 + i * 2, 138 - Math.pow(q / 9232, .5) * 122]); r.push(`<path d="M${p.map(q => q.map(z => z.toFixed(1)).join(' ')).join('L')}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`); dot(...p[0], 8, B, K, 4); dot(...p[77], 8, R, K, 4); dot(...p[111], 8, Y, K, 4); }
     if (kind === 'floor') for (let i = 0; i < 24; i++) for (let j = 0; j < 15; j++) if (Math.floor((i + 1) * 3 / (j + 1)) % 2) r.push(`<path d="M${i * 10} ${j * 10}h10v10h-10z" fill="${ink}"/>`);
     return `<svg viewBox="0 0 240 150" aria-hidden="true" fill="none">${r.join('')}</svg>`;
   }
