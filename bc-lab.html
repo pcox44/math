@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Calculus BC Lab | Mr. Cox's Math Stuff</title>
+<meta name="description" content="A hands-on lab for every lesson, AB and BC topics together, with quick concept checks.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="lab/katex/katex.min.css">
+<link rel="stylesheet" href="lab/lab.css?v=1">
+</head>
+<body class="bc lab" data-course="bc">
+<header class="top">
+  <a class="home" href="index.html"><img src="logo.png" alt="Mr. Cox's Math Stuff, home" width="96" height="96"></a>
+  <div class="title"><h1>Calculus BC Lab</h1><p>A hands-on lab for every lesson, AB and BC topics together, with quick concept checks.</p></div>
+  <nav aria-label="Pages"><a href="ab.html" class="to-ab">AP Calculus AB</a><a href="bc.html" aria-current="true" class="to-bc">AP Calculus BC</a><a href="algebra2.html" class="to-algebra2">Algebra 2</a><a href="cool.html" class="to-cool">Cool Math Stuff</a></nav>
+</header>
+<div id="wrap">
+  <nav id="side-nav" aria-label="Lessons"><div id="pick"><button id="pv" aria-label="Previous">Back</button><select id="sel" aria-label="Choose a lesson"></select><button id="nx">Next</button></div><div id="list"></div></nav>
+  <main id="work">
+    <div id="top"><div id="tag"></div><h2 id="ti"></h2><p id="idea"></p></div>
+    <div id="plot"><canvas id="cv" role="img"></canvas></div>
+    <div id="side"><div id="ctl"></div><div id="outs"></div><div id="see"><h3>Try this</h3><p id="try"></p></div></div>
+    <div id="ask"><div class="ask-top"><h3>Quick checks</h3><span id="prog"></span></div><div class="qs" id="qs"></div></div>
+    <div id="step"><button id="pv2">Back</button><button id="nx2">Next</button></div>
+  </main>
+</div>
+<noscript><p class="note">Turn on JavaScript to use the lab.</p></noscript>
+<footer>Mr. Cox's Math Stuff</footer>
+<script src="lab/katex/katex.min.js"></script>
+<script src="lab/katex/auto-render.min.js"></script>
+<script src="lab/lessons.js?v=1"></script>
+<script src="lab/lab.js?v=1"></script>
+</body>
+</html>
