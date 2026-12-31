@@ -17,11 +17,11 @@
 <div class="nums"><div><b id="g">0</b>games</div><div class="y"><b id="av">–</b>average prize</div><div><b id="mx">–</b>biggest prize</div><div id="nb"><b id="nt">$0</b>your money</div></div>
 <button id="clr">Start over</button>
 </aside><main class="stage">
-<div id="say" role="status"></div><div class="flips" id="fl"></div><h3>Average prize so far</h3><canvas id="a" role="img" aria-label="Average prize after each game"></canvas><h3>How often each prize came up</h3><canvas id="b" role="img" aria-label="Count of each prize"></canvas>
+<div id="say" role="status"></div><div class="flips" id="fl"></div><h3>Average Prize So Far</h3><canvas id="a" role="img" aria-label="Average prize after each game"></canvas><h3>How Often Each Prize Came Up</h3><canvas id="b" role="img" aria-label="Count of each prize"></canvas>
 </main></div>
-<section class="ideas"><div><h2>What's going on</h2>
+<section class="ideas"><div><h2>What's Going On</h2>
 <p>The expected value is ½·$2 + ¼·$4 + ⅛·$8 + … = $1 + $1 + $1 + … It never stops, so the expected prize is infinite.</p><p>By that math you should pay any price to play. Almost nobody would pay even $20. That's the paradox, and people have argued about it since 1713.</p><p>The average is pulled up by giant prizes that almost never happen. Half the time you win only $2. In the long run the average keeps creeping up, but very slowly.</p><p>Real casinos can't pay forever. If the bank has about $1 million, the game is only worth about $20.</p></div>
-<div><h2>Try this</h2><ol><li>Decide on a fair price before you play. Would you change it after 100 games?</li><li>Play 10,000 games. Look for jumps in the average. What causes them?</li><li>What percent of games pay $4 or less?</li><li>If the game stops after 10 flips no matter what, what is the expected prize?</li></ol></div></section>
+<div><h2>Try This</h2><ol><li>Decide on a fair price before you play. Would you change it after 100 games?</li><li>Play 10,000 games. Look for jumps in the average. What causes them?</li><li>What percent of games pay $4 or less?</li><li>If the game stops after 10 flips no matter what, what is the expected prize?</li></ol></div></section>
 <script src="sim.js?v=1"></script>
 <script>
 let n=0,sum=0,big=0,net=0,L=[],C={},st=1;const usd=x=>(x<0?'−$':'$')+num(Math.abs(x));

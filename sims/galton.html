@@ -21,9 +21,9 @@
 </aside><main class="stage">
 <div id="say" role="status"></div><canvas id="g" role="img" aria-label="Balls falling through pegs into bins"></canvas>
 </main></div>
-<section class="ideas"><div><h2>What's going on</h2>
+<section class="ideas"><div><h2>What's Going On</h2>
 <p>The bin number is how many times the ball bounced right. Only one path leads to the far left bin, but many paths lead to the middle. The number of paths to each bin is a row of Pascal's triangle.</p><p>With n rows and chance p of going right, the average bin is np and the standard deviation is √(np(1 − p)). With enough rows, the shape is close to a normal curve.</p><p>That's why the normal curve shows up so often in real life. Heights and measurement errors come from lots of small effects added together, just like the bounces.</p></div>
-<div><h2>Try this</h2><ol><li>Predict which bin will be fullest before you drop anything.</li><li>About what percent of balls land within 2 standard deviations? Compare with the empirical rule.</li><li>Change the chance to 80%. Is the curve still centered? Is it still symmetric?</li><li>With 4 rows, what is the chance of landing in bin 0?</li></ol></div></section>
+<div><h2>Try This</h2><ol><li>Predict which bin will be fullest before you drop anything.</li><li>About what percent of balls land within 2 standard deviations? Compare with the empirical rule.</li><li>Change the chance to 80%. Is the curve still centered? Is it still symmetric?</li><li>With 4 rows, what is the chance of landing in bin 0?</li></ol></div></section>
 <script src="sim.js?v=1"></script>
 <script>
 let r=12,p=.5,bins=[],balls=[],on=0,raf=0,last=0,add=0;const tot=()=>bins.reduce((a,b)=>a+b,0),mean=()=>bins.reduce((a,b,i)=>a+b*i,0)/tot();

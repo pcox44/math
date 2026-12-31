@@ -19,11 +19,11 @@
 <div class="nums"><div><b id="a">0</b>you won</div><div><b id="b">0</b>computer won</div><div class="y wide"><b id="ex"></b>true chance you win</div></div>
 <button id="clr">Clear the score</button>
 </aside><main class="stage">
-<div id="say" role="status"></div><div class="flips" id="fl" aria-live="off"></div><h3>Your chance against each pattern</h3><div class="tw"><table id="tb"></table></div>
+<div id="say" role="status"></div><div class="flips" id="fl" aria-live="off"></div><h3>Your Chance Against Each Pattern</h3><div class="tw"><table id="tb"></table></div>
 </main></div>
-<section class="ideas"><div><h2>What's going on</h2>
+<section class="ideas"><div><h2>What's Going On</h2>
 <p>Any three flips are equally likely, so it seems like the patterns should be tied. They aren't, because the flips overlap. The end of one pattern can be the start of another.</p><p>If you pick HHH, the computer picks THH. Unless the first three flips are HHH, a T has to come before the first HHH, so THH gets there first. You win only 1 time in 8.</p><p>It works like rock, paper, scissors. For every pattern, there's another one that beats it at least 2/3 of the time. Going second is the whole advantage.</p></div>
-<div><h2>Try this</h2><ol><li>Find the pattern that gives you the best chance when you pick first.</li><li>Figure out the computer's rule. Compare its first two letters with yours.</li><li>Check the box, answer the computer, and win at least 2/3 of the time.</li><li>Find four patterns that beat each other in a circle.</li></ol></div></section>
+<div><h2>Try This</h2><ol><li>Find the pattern that gives you the best chance when you pick first.</li><li>Figure out the computer's rule. Compare its first two letters with yours.</li><li>Check the box, answer the computer, and win at least 2/3 of the time.</li><li>Find four patterns that beat each other in a circle.</li></ol></div></section>
 <script src="sim.js?v=1"></script>
 <script>
 const A=['HHH','HHT','HTH','HTT','THH','THT','TTH','TTT'];

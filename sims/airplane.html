@@ -20,9 +20,9 @@
 </aside><main class="stage">
 <div id="say" role="status"></div><canvas id="plane" role="img" aria-label="Seats on the plane"></canvas><canvas id="line" role="img" aria-label="Percent of flights where the last person got their own seat"></canvas>
 </main></div>
-<section class="ideas"><div><h2>What's going on</h2>
+<section class="ideas"><div><h2>What's Going On</h2>
 <p>Everyone has an assigned seat. Person 1 ignores theirs and picks at random. After that, each person takes their own seat if it is open, or a random open seat if it is not.</p><p>The answer is 1/2, for any plane with at least 2 seats. Look at which seat is left at the end. It is always either seat 1 or the last person's seat. Nobody in between can leave their own seat empty.</p><p>Every time someone picks at random, seat 1 and the last seat are equally likely to be picked. So it's a coin flip which one gets taken first.</p></div>
-<div><h2>Try this</h2><ol><li>Make a guess before you run it. Most people say the chance is close to 0.</li><li>Work out a 2-seat plane by hand, then a 3-seat plane.</li><li>Change the number of seats. What happens to the percent?</li><li>Board one person at a time. When does the mess end for good?</li></ol></div></section>
+<div><h2>Try This</h2><ol><li>Make a guess before you run it. Most people say the chance is close to 0.</li><li>Work out a 2-seat plane by hand, then a 3-seat plane.</li><li>Change the number of seats. What happens to the percent?</li><li>Board one person at a time. When does the mess end for good?</li></ol></div></section>
 <script src="sim.js?v=1"></script>
 <script>
 let n=36,seat=[],next=1,runs=0,hit=0,L=[],tm=0;

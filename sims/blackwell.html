@@ -12,7 +12,7 @@
 <body>
 <header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>Blackwell's Bet</h1><p>Two envelopes hold two different numbers. You see one. Can you guess which is bigger more than half the time?</p></header>
 <div class="app"><aside class="panel">
-<h3>The hidden numbers</h3>
+<h3>The Hidden Numbers</h3>
 <label>Smaller number<output id="av"></output><input type="range" id="a" min="0" max="99" value="40"></label>
 <label>Bigger number<output id="bv"></output><input type="range" id="b" min="1" max="100" value="65"></label>
 <div class="row"><button id="one" class="main">Play one round</button><button id="k">Play 1,000 rounds</button></div>
@@ -21,9 +21,9 @@
 </aside><main class="stage">
 <div id="say" role="status"></div><div class="env" id="env"></div><canvas id="ln" role="img" aria-label="Number line with both numbers and your random number"></canvas><canvas id="g" role="img" aria-label="Percent of rounds won"></canvas>
 </main></div>
-<section class="ideas"><div><h2>What's going on</h2>
+<section class="ideas"><div><h2>What's Going On</h2>
 <p>One envelope is opened at random. With no plan, guessing "this is the bigger one" wins half the time, no matter what the numbers are.</p><p>The trick: before you look, pick your own random number. Pretend it is the hidden number. If your number is bigger than the one you see, say the hidden one is bigger. If it's smaller, say the one you see is bigger.</p><p>If your random number is below both or above both, you win half the time. If it lands <em>between</em> them, you win every time. So your chance is ½ + ½ · P(it lands between).</p><p>The numbers here go from 0 to 100, but it works for any two different numbers if your random number can land anywhere. David Blackwell showed this in 1951. He was the first Black member of the National Academy of Sciences.</p></div>
-<div><h2>Try this</h2><ol><li>Move the two numbers far apart, then close together. What happens to your chance?</li><li>Find two numbers that give you exactly a 75% chance.</li><li>Play one round at a time. Name the case each time: below both, between, or above both.</li><li>Hide the numbers from yourself. Can you still beat 50%?</li></ol></div></section>
+<div><h2>Try This</h2><ol><li>Move the two numbers far apart, then close together. What happens to your chance?</li><li>Find two numbers that give you exactly a 75% chance.</li><li>Play one round at a time. Name the case each time: below both, between, or above both.</li><li>Hide the numbers from yourself. Can you still beat 50%?</li></ol></div></section>
 <script src="sim.js?v=1"></script>
 <script>
 let a=40,b=65,x=null,up=0,runs=0,hit=0,L=[],hid=false;

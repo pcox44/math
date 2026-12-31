@@ -21,9 +21,9 @@
 </aside><main class="stage">
 <div id="say" role="status"></div><canvas id="g" role="img" aria-label="1,000 people sorted by drug use and test result"></canvas><canvas id="bar" role="img" aria-label="Everyone who tested positive, split into users and non-users"></canvas><p class="note" id="work"></p>
 </main></div>
-<section class="ideas"><div><h2>What's going on</h2>
+<section class="ideas"><div><h2>What's Going On</h2>
 <p>Picture 1,000 people instead of percents. When few people use the drug, the non-users are a huge group, so a small error rate on a huge group makes a lot of false positives.</p><p>This is Bayes' theorem: P(user | positive) = P(positive | user) · P(user) ÷ P(positive). It flips the condition around.</p><p>The common mistake is to think "95% accurate" means a positive result is 95% likely to be right. P(positive | user) and P(user | positive) are different questions.</p></div>
-<div><h2>Try this</h2><ol><li>Guess the answer for the starting numbers before you read it.</li><li>Leave the test alone and raise the number of users. What happens?</li><li>Make false positives 0. What does a positive test mean now?</li><li>Test the positives again. Why is the second test so much more convincing?</li><li>How rare does drug use have to be for a positive result to be a coin flip?</li></ol></div></section>
+<div><h2>Try This</h2><ol><li>Guess the answer for the starting numbers before you read it.</li><li>Leave the test alone and raise the number of users. What happens?</li><li>Make false positives 0. What does a positive test mean now?</li><li>Test the positives again. Why is the second test so much more convincing?</li><li>How rare does drug use have to be for a positive result to be a coin flip?</li></ol></div></section>
 <script src="sim.js?v=1"></script>
 <script>
 let round=1,prior=null;

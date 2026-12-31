@@ -21,9 +21,9 @@
 </aside><main class="stage">
 <div id="say" role="status"></div><canvas id="g" role="img" aria-label="The boxes, showing the ones the last prisoner opened"></canvas><p class="note" id="path"></p>
 </main></div>
-<section class="ideas"><div><h2>What's going on</h2>
+<section class="ideas"><div><h2>What's Going On</h2>
 <p>Each box has a number on the outside and a hidden number inside. Prisoners go in one at a time and can't talk. If even one person fails, everybody loses.</p><p>If all 100 open boxes at random, each has a 1/2 chance, so the group's chance is (1/2)<sup>100</sup>. That is about 1 in a nonillion.</p><p>The loop plan: open the box with your own number on it. Then go to the box named by the number inside. Keep going. You're walking around a loop that ends at your own number.</p><p>Everyone wins exactly when no loop is longer than half the boxes. That chance is 1 − (1/51 + 1/52 + … + 1/100), about 31%.</p></div>
-<div><h2>Try this</h2><ol><li>Turn on "Color the loops" and predict who fails before anyone goes in.</li><li>With random opening, how far does the group usually get?</li><li>When the loop plan fails, about how many people fail? Why so many at once?</li><li>Use 10 prisoners and find the exact chance.</li></ol></div></section>
+<div><h2>Try This</h2><ol><li>Turn on "Color the loops" and predict who fails before anyone goes in.</li><li>With random opening, how far does the group usually get?</li><li>When the loop plan fails, about how many people fail? Why so many at once?</li><li>Use 10 prisoners and find the exact chance.</li></ol></div></section>
 <script src="sim.js?v=1"></script>
 <script>
 let n=100,box,open=[],next=0,failed=0,res=[],runs=0,hit=0,tm=0,cyc,cl;

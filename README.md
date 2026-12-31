@@ -4,8 +4,8 @@
 
 **To replace a PDF:** upload a new file with the same name into the same folder inside `files`. The link keeps working.
 
-- `files/`: the PDFs, in `ab`, `bc`, and `sheets`
-- `links.js`: every link, unit name, and description
+- `files/`: the PDFs, in `ab`, `bc`, `a2`, and `sheets`
+- `links.js`: every link and unit name
 - `style.css`: colors and layout for every page
 - `site.js`: builds the pages from `links.js` (you shouldn't need to change this)
 - `index.html`: the home page

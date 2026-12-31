@@ -15,16 +15,16 @@
 <label>Number of doors<select id="n"><option value="3">3 doors</option><option value="4">4 doors</option><option value="5">5 doors</option><option value="10">10 doors</option></select></label>
 <div class="row"><button id="stay">Stay</button><button id="sw" class="main">Switch</button></div>
 <button id="new">New game</button>
-<h3>Let the computer play</h3>
+<h3>Let the Computer Play</h3>
 <div class="row"><button id="k">Play 1,000 games each way</button><button id="clr">Clear</button></div>
 <div class="nums"><div class="r"><b id="a">–</b>won by staying</div><div class="b"><b id="b">–</b>won by switching</div></div>
 <p class="note" id="mine"></p>
 </aside><main class="stage">
 <div id="say" role="status"></div><div class="doors" id="doors"></div><canvas id="line" role="img" aria-label="Percent won by staying and by switching"></canvas>
 </main></div>
-<section class="ideas"><div><h2>What's going on</h2>
+<section class="ideas"><div><h2>What's Going On</h2>
 <p>Your first pick is right 1/3 of the time. Opening a door doesn't change that, because the host can always find a goat to show you.</p><p>So the other closed door has the prize the remaining 2/3 of the time. Switching wins exactly when your first pick was wrong.</p><p>The host knows where the prize is and never opens it. If the host opened a random door and just happened to show a goat, it really would be 50-50.</p></div>
-<div><h2>Try this</h2><ol><li>Play 10 games by staying and 10 by switching. Keep score.</li><li>Use 10 doors. The host opens 8 goats and leaves one. Do you trust your first pick?</li><li>Find the chance of winning by switching with n doors.</li><li>Explain it to someone who thinks it's 50-50. What convinces them?</li></ol></div></section>
+<div><h2>Try This</h2><ol><li>Play 10 games by staying and 10 by switching. Keep score.</li><li>Use 10 doors. The host opens 8 goats and leaves one. Do you trust your first pick?</li><li>Find the chance of winning by switching with n doors.</li><li>Explain it to someone who thinks it's 50-50. What convinces them?</li></ol></div></section>
 <script src="sim.js?v=1"></script>
 <script>
 let n=3,prize,pick,left,phase,LA=[],LB=[],r=0,wa=0,wb=0,m={stay:[0,0],sw:[0,0]};

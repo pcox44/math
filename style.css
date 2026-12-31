@@ -91,6 +91,7 @@ h2 { font-size:clamp(1.6rem,3vw,2.4rem); padding:26px 20px 16px; }
 .boxes > div { display:flex; flex-direction:column; background:var(--black); gap:var(--rule); }
 .boxes h3 { background:var(--u); color:var(--uo); font-size:1.2rem; font-weight:800; padding:14px 16px; }
 .boxes .links { flex:1; grid-template-columns:1fr 1fr; }
+.boxes .links a:last-child:nth-child(odd) { grid-column:1/-1; }
 
 .projects { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--bar); background:var(--black); padding-bottom:var(--bar); }
 .projects.five { grid-template-columns:repeat(5,1fr); }

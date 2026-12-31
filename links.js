@@ -28,7 +28,7 @@ const LINKS = {
         ["Solutions", "files/ab/AB_Unit_01_Solutions.pdf"],
         ["Practice Problems", "files/ab/AB_Unit_01_Practice_Problems.pdf"],
         ["Practice Solutions", "files/ab/AB_Unit_01_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWceAGi1vKuXTXlc_GkIW7OIO"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWceAGi1vKuXTXlc_GkIW7OIO"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=xhKf7v2FU_g"],
       ] },
       { unit: "2", name: "Differentiation", links: [
@@ -36,15 +36,15 @@ const LINKS = {
         ["Solutions", "files/ab/AB_Unit_02_Solutions.pdf"],
         ["Practice Problems", "files/ab/AB_Unit_02_Practice_Problems.pdf"],
         ["Practice Solutions", "files/ab/AB_Unit_02_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfglyGBZU8QK3e_4XkGiqY-"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfglyGBZU8QK3e_4XkGiqY-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=1_WNBRS2cVg"],
       ] },
-      { unit: "3", name: "Derivatives - Composite Functions", links: [
+      { unit: "3", name: "Derivatives of Composite Functions", links: [
         ["Packet", "files/ab/AB_Unit_03_Packet.pdf"],
         ["Solutions", "files/ab/AB_Unit_03_Solutions.pdf"],
         ["Practice Problems", "files/ab/AB_Unit_03_Practice_Problems.pdf"],
         ["Practice Solutions", "files/ab/AB_Unit_03_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdKHyJZAyKEEud_-G-rDyjW"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdKHyJZAyKEEud_-G-rDyjW"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=MftbWpwHLRI"],
       ] },
       { unit: "4", name: "Applications of Derivatives", links: [
@@ -52,7 +52,7 @@ const LINKS = {
         ["Solutions", "files/ab/AB_Unit_04_Solutions.pdf"],
         ["Practice Problems", "files/ab/AB_Unit_04_Practice_Problems.pdf"],
         ["Practice Solutions", "files/ab/AB_Unit_04_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdLw5vOJOeNwa2PxsWUkICd"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdLw5vOJOeNwa2PxsWUkICd"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=Fvg6DIpi0LE"],
       ] },
       { unit: "5", name: "Derivative Analysis", links: [
@@ -60,7 +60,7 @@ const LINKS = {
         ["Solutions", "files/ab/AB_Unit_05_Solutions.pdf"],
         ["Practice Problems", "files/ab/AB_Unit_05_Practice_Problems.pdf"],
         ["Practice Solutions", "files/ab/AB_Unit_05_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/watch?v=1Hz2h-AAeM8&list=PLxRSX8UqzWccPUnMBBYdxe2v55eOgQxuj"],
+        ["Videos by Topic", "https://www.youtube.com/watch?v=1Hz2h-AAeM8&list=PLxRSX8UqzWccPUnMBBYdxe2v55eOgQxuj"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=vvwo8VFhDkE"],
       ] },
       { unit: "6", name: "Integration", links: [
@@ -68,7 +68,7 @@ const LINKS = {
         ["Solutions", "files/ab/AB_Unit_06_Solutions.pdf"],
         ["Practice Problems", "files/ab/AB_Unit_06_Practice_Problems.pdf"],
         ["Practice Solutions", "files/ab/AB_Unit_06_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/watch?v=cgDBFQ9GkZw&list=PLxRSX8UqzWcegddqpyKxPAzoHvk5pgldg"],
+        ["Videos by Topic", "https://www.youtube.com/watch?v=cgDBFQ9GkZw&list=PLxRSX8UqzWcegddqpyKxPAzoHvk5pgldg"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=PTmqdPxxdGs"],
       ] },
       { unit: "7", name: "Differential Equations", links: [
@@ -76,7 +76,7 @@ const LINKS = {
         ["Solutions", "files/ab/AB_Unit_07_Solutions.pdf"],
         ["Practice Problems", "files/ab/AB_Unit_07_Practice_Problems.pdf"],
         ["Practice Solutions", "files/ab/AB_Unit_07_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfPBOfC_I1rWVN87eoPp6Ta"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfPBOfC_I1rWVN87eoPp6Ta"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=RMYYxOnLgQo"],
       ] },
       { unit: "8", name: "Applications of Integration", links: [
@@ -84,7 +84,7 @@ const LINKS = {
         ["Solutions", "files/ab/AB_Unit_08_Solutions.pdf"],
         ["Practice Problems", "files/ab/AB_Unit_08_Practice_Problems.pdf"],
         ["Practice Solutions", "files/ab/AB_Unit_08_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWccSg2Y2U0E2-xvLPQaXfbK-"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWccSg2Y2U0E2-xvLPQaXfbK-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=yUWCrbChtAI"],
       ] },
       { unit: "C", name: "Calculator Skills", links: [
@@ -119,15 +119,15 @@ const LINKS = {
 
     // AP exam review
     review: [
-      { name: "Full practice exams", links: [
-        ["2027 format exam", "files/ab/AP_Calculus_AB_Practice_Exam_2027_Format.pdf"],
+      { name: "Full Practice Exams", links: [
+        ["2027 Format Exam", "files/ab/AP_Calculus_AB_Practice_Exam_2027_Format.pdf"],
         ["Solutions", "files/ab/AP_Calculus_AB_Practice_Exam_2027_Format_Solutions.pdf"],
-        ["Short version, no work space", "files/ab/AP_Calculus_AB_Practice_Exam_2027_Format_Condensed.pdf"],
-        ["What to study from your misses", "files/ab/AP_Calculus_AB_Practice_Exam_2027_Format_Missed_Question_Guide.pdf"],
-        ["2012 multiple choice", "https://drive.google.com/file/d/1KmM5oyrU3ssUgeHBPyWCXZ-MvemchBiq/view?usp=drive_link"],
+        ["Short Version, No Work Space", "files/ab/AP_Calculus_AB_Practice_Exam_2027_Format_Condensed.pdf"],
+        ["What to Study from Your Misses", "files/ab/AP_Calculus_AB_Practice_Exam_2027_Format_Missed_Question_Guide.pdf"],
+        ["2012 Multiple Choice", "https://drive.google.com/file/d/1KmM5oyrU3ssUgeHBPyWCXZ-MvemchBiq/view?usp=drive_link"],
         ["Solutions", "https://drive.google.com/file/d/1moh9kMno5ckv2n_Zp0OpPb2sP6wIrFTa/view?usp=drive_link"],
       ] },
-      { name: "Free response", links: [
+      { name: "Free Response", links: [
         ["2022 to 2026 AP FRQs", "files/ab/AB_FRQs_2022-2026_Student.pdf"],
         ["Solutions", "files/ab/AB_FRQs_2022-2026_Answer_Key.pdf"],
         ["Calculator FRQs", "files/ab/AB_Calculator_FRQ_Student.pdf"],
@@ -136,10 +136,10 @@ const LINKS = {
         ["Solutions", "files/ab/AB_Super_FRQ_Answer_Key.pdf"],
         ["AP Scoring Guidelines", "https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions"],
       ] },
-      { name: "Review packets", links: [
+      { name: "Review Packets", links: [
         ["Ultimate Review Packet", "files/ab/AB_Ultimate_Review_Packet_Student.pdf"],
         ["Solutions", "files/ab/AB_Ultimate_Review_Packet_Answer_Key.pdf"],
-        ["Big 10, MC, and FRQs by unit", "files/ab/AB_Big_10_MC_and_FRQ_by_Unit_Student.pdf"],
+        ["Big 10, MC, and FRQs by Unit", "files/ab/AB_Big_10_MC_and_FRQ_by_Unit_Student.pdf"],
         ["Solutions", "files/ab/AB_Big_10_MC_and_FRQ_by_Unit_Answer_Key.pdf"],
         ["Final Four and Hopscotch", "files/ab/AB_Final_Four_and_Hopscotch_Student.pdf"],
         ["Solutions", "files/ab/AB_Final_Four_and_Hopscotch_Answer_Key.pdf"],
@@ -172,7 +172,7 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_01_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_01_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_01_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWceAGi1vKuXTXlc_GkIW7OIO"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWceAGi1vKuXTXlc_GkIW7OIO"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=xhKf7v2FU_g"],
       ] },
       { unit: "2", name: "Differentiation", links: [
@@ -180,15 +180,15 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_02_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_02_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_02_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfglyGBZU8QK3e_4XkGiqY-"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfglyGBZU8QK3e_4XkGiqY-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=1_WNBRS2cVg"],
       ] },
-      { unit: "3", name: "Derivatives - Composite Functions", links: [
+      { unit: "3", name: "Derivatives of Composite Functions", links: [
         ["Packet", "files/bc/BC_Unit_03_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_03_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_03_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_03_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdKHyJZAyKEEud_-G-rDyjW"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdKHyJZAyKEEud_-G-rDyjW"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=MftbWpwHLRI"],
       ] },
       { unit: "4", name: "Applications of Derivatives", links: [
@@ -196,7 +196,7 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_04_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_04_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_04_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdLw5vOJOeNwa2PxsWUkICd"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdLw5vOJOeNwa2PxsWUkICd"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=Fvg6DIpi0LE"],
       ] },
       { unit: "5", name: "Derivative Analysis", links: [
@@ -204,7 +204,7 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_05_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_05_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_05_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/watch?v=1Hz2h-AAeM8&list=PLxRSX8UqzWccPUnMBBYdxe2v55eOgQxuj"],
+        ["Videos by Topic", "https://www.youtube.com/watch?v=1Hz2h-AAeM8&list=PLxRSX8UqzWccPUnMBBYdxe2v55eOgQxuj"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=vvwo8VFhDkE"],
       ] },
       { unit: "6", name: "Integration", links: [
@@ -212,7 +212,7 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_06_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_06_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_06_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/watch?v=cgDBFQ9GkZw&list=PLxRSX8UqzWcegddqpyKxPAzoHvk5pgldg"],
+        ["Videos by Topic", "https://www.youtube.com/watch?v=cgDBFQ9GkZw&list=PLxRSX8UqzWcegddqpyKxPAzoHvk5pgldg"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=PTmqdPxxdGs"],
       ] },
       { unit: "7", name: "Differential Equations", links: [
@@ -220,7 +220,7 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_07_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_07_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_07_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfPBOfC_I1rWVN87eoPp6Ta"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfPBOfC_I1rWVN87eoPp6Ta"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=RMYYxOnLgQo"],
       ] },
       { unit: "8", name: "Applications of Integration", links: [
@@ -228,7 +228,7 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_08_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_08_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_08_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWccSg2Y2U0E2-xvLPQaXfbK-"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWccSg2Y2U0E2-xvLPQaXfbK-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=yUWCrbChtAI"],
       ] },
       { unit: "9", name: "Parametric and Polar", links: [
@@ -236,7 +236,7 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_09_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_09_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_09_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdl-SdkB2e5naj78cQDJ2uZ"],
+        ["Videos by Topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdl-SdkB2e5naj78cQDJ2uZ"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=or54t799MNw"],
       ] },
       { unit: "10A", name: "Series and Convergence Tests", links: [
@@ -244,7 +244,7 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_10A_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_10A_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_10A_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/watch?v=cr8QcflluF0&list=PLxRSX8UqzWcfHZ4kGyvTYrdEFw-RhcWJI"],
+        ["Videos by Topic", "https://www.youtube.com/watch?v=cr8QcflluF0&list=PLxRSX8UqzWcfHZ4kGyvTYrdEFw-RhcWJI"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=VZs81fFXnnQ"],
       ] },
       { unit: "10B", name: "Taylor Series", links: [
@@ -252,7 +252,7 @@ const LINKS = {
         ["Solutions", "files/bc/BC_Unit_10B_Solutions.pdf"],
         ["Practice Problems", "files/bc/BC_Unit_10B_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_10B_Practice_Solutions.pdf"],
-        ["Videos by topic", "https://www.youtube.com/watch?v=cr8QcflluF0&list=PLxRSX8UqzWcfHZ4kGyvTYrdEFw-RhcWJI"],
+        ["Videos by Topic", "https://www.youtube.com/watch?v=cr8QcflluF0&list=PLxRSX8UqzWcfHZ4kGyvTYrdEFw-RhcWJI"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=VZs81fFXnnQ"],
       ] },
       { unit: "C", name: "Calculator Skills", links: [
@@ -289,15 +289,15 @@ const LINKS = {
 
     // AP exam review
     review: [
-      { name: "Full practice exams", links: [
-        ["2027 format exam", "files/bc/AP_Calculus_BC_Practice_Exam_2027_Format.pdf"],
+      { name: "Full Practice Exams", links: [
+        ["2027 Format Exam", "files/bc/AP_Calculus_BC_Practice_Exam_2027_Format.pdf"],
         ["Solutions", "files/bc/AP_Calculus_BC_Practice_Exam_2027_Format_Solutions.pdf"],
-        ["Short version, no work space", "files/bc/AP_Calculus_BC_Practice_Exam_2027_Format_Condensed.pdf"],
-        ["What to study from your misses", "files/bc/AP_Calculus_BC_Practice_Exam_2027_Format_Missed_Question_Guide.pdf"],
-        ["2012 multiple choice", "https://drive.google.com/file/d/1S-PzCXx5wSxB9aWfo46r8KzrgYdDIyEB/view?usp=drive_link"],
+        ["Short Version, No Work Space", "files/bc/AP_Calculus_BC_Practice_Exam_2027_Format_Condensed.pdf"],
+        ["What to Study from Your Misses", "files/bc/AP_Calculus_BC_Practice_Exam_2027_Format_Missed_Question_Guide.pdf"],
+        ["2012 Multiple Choice", "https://drive.google.com/file/d/1S-PzCXx5wSxB9aWfo46r8KzrgYdDIyEB/view?usp=drive_link"],
         ["Solutions", "https://drive.google.com/file/d/1koqNnaOcYKwWHHlpphGpwsbLlKVhtUJL/view?usp=sharing"],
       ] },
-      { name: "Free response", links: [
+      { name: "Free Response", links: [
         ["2022 to 2026 AP FRQs", "files/bc/BC_FRQs_2022-2026_Student.pdf"],
         ["Solutions", "files/bc/BC_FRQs_2022-2026_Answer_Key.pdf"],
         ["Calculator FRQs", "files/bc/BC_Calculator_FRQ_Student.pdf"],
@@ -306,7 +306,7 @@ const LINKS = {
         ["Solutions", "files/ab/AB_Super_FRQ_Answer_Key.pdf"],
         ["AP Scoring Guidelines", "https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam/past-exam-questions"],
       ] },
-      { name: "Review packets", links: [
+      { name: "Review Packets", links: [
         ["Ultimate Review Packet", "files/bc/BC_Ultimate_Review_Packet_Student.pdf"],
         ["Solutions", "files/bc/BC_Ultimate_Review_Packet_Answer_Key.pdf"],
         ["60 BC Multiple Choice", "files/bc/BC_60_Multiple_Choice_Student.pdf"],
@@ -315,7 +315,7 @@ const LINKS = {
         ["Solutions", "https://drive.google.com/file/d/1g-AgE4cP5ku9m7ZQmRtBJ8IqCaohiOOQ/view?usp=drive_link"],
         ["BC Final Four and Hopscotch", "files/bc/BC_Final_Four_and_Hopscotch_Student.pdf"],
         ["Solutions", "files/bc/BC_Final_Four_and_Hopscotch_Answer_Key.pdf"],
-        ["AB Big 10, MC, and FRQs by unit", "files/ab/AB_Big_10_MC_and_FRQ_by_Unit_Student.pdf"],
+        ["AB Big 10, MC, and FRQs by Unit", "files/ab/AB_Big_10_MC_and_FRQ_by_Unit_Student.pdf"],
         ["Solutions", "files/ab/AB_Big_10_MC_and_FRQ_by_Unit_Answer_Key.pdf"],
         ["AB Final Four and Hopscotch", "files/ab/AB_Final_Four_and_Hopscotch_Student.pdf"],
         ["Solutions", "files/ab/AB_Final_Four_and_Hopscotch_Answer_Key.pdf"],
@@ -331,7 +331,7 @@ const LINKS = {
       ["You Gotta Know: Algebra 2", "files/sheets/You_Gotta_Know_Algebra_2.pdf"],
       ["Algebra 2 Cheat Sheet", "files/sheets/Algebra_2_Cheat_Sheet.pdf"],
       ["Interactive Notes", "algebra2-lab.html"],
-      ["Algebra 2 Flashcards", "https://pcox44.github.io/flashcards/#algebra2"],
+      ["Flashcards", "https://pcox44.github.io/flashcards/#algebra2"],
     ],
 
     // Units
@@ -387,13 +387,47 @@ const LINKS = {
     ],
 
     // Exam review
-    reviewTitle: "Regents exam review",
+    reviewTitle: "Regents Exam Review",
     review: [
-      { name: "Full practice test", links: [
-        ["Regents practice test", "files/a2/A2_Regents_Practice_Test.pdf"],
+      { name: "Full Practice Test", links: [
+        ["Practice Test", "files/a2/A2_Regents_Practice_Test.pdf"],
         ["Solutions", "files/a2/A2_Regents_Practice_Test_Solutions.pdf"],
       ] },
     ],
+    // Projects
+    projects: [
+      { name: "Unit 1", links: [
+        ["Desmos Building", "files/a2/projects/A2_Unit_01-02_Desmos_Building_Project.pdf"],
+      ] },
+      { name: "Unit 2", links: [
+        ["Desmos Building", "files/a2/projects/A2_Unit_01-02_Desmos_Building_Project.pdf"],
+      ] },
+      { name: "Unit 3", links: [
+        ["Roller Coaster Polynomials", "files/a2/projects/A2_Unit_03_Roller_Coaster_Project.pdf"],
+      ] },
+      { name: "Unit 4", links: [
+        ["Animal Species", "files/a2/projects/A2_Unit_04_Animal_Species_Project.pdf"],
+      ] },
+      { name: "Unit 5", links: [
+        ["Credit Score", "files/a2/projects/A2_Unit_05_Credit_Score_Project.pdf"],
+        ["Zombie Exponentials", "files/a2/projects/A2_Unit_05_Zombie_Exponentials_Project.pdf"],
+      ] },
+      { name: "Unit 6", links: [
+        ["Create a Sequence", "files/a2/projects/A2_Unit_06_Create_a_Sequence_Project.pdf"],
+        ["Save It or Spend It?", "files/a2/projects/A2_Unit_06_Save_It_or_Spend_It_Project.pdf"],
+        ["Stat Sheet Superstar", "files/a2/projects/A2_Unit_06_Stat_Sheet_Superstar_Project.pdf"],
+      ] },
+      { name: "Unit 7", links: [
+        ["Hours of Daylight", "files/a2/projects/A2_Unit_07_Daylight_Project.pdf"],
+        ["Periodic Temperature", "files/a2/projects/A2_Unit_07_Temperature_Project.pdf"],
+      ] },
+      { name: "Unit 8", links: [
+        ["Speed Through the Years", "files/a2/projects/A2_Unit_08_Speed_Through_the_Years_Project.pdf"],
+        ["Stats from Scratch", "files/a2/projects/A2_Unit_08_Stats_from_Scratch_Project.pdf"],
+      ] },
+    ],
+
+    // Mandos
     mandos: [
       { name: "Unit 1", links: [
         ["Practice", "files/a2/A2_Mando_Practice_Unit_01.pdf"],
