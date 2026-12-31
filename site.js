@@ -9,8 +9,8 @@
   if (page === 'cool') {
     const tones = ['#ffce2e', '#fff', '#1769b5', '#d9201f', '#fff', '#ffce2e'];
     let i = 0;
-    const card = p => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; i++; return `<a ${open(p.url)}${p.picture === 'tarsier' ? ' class="lead"' : ''}><div class="pic" style="--t:${t}">${p.picture === 'tarsier' ? '<img src="qu0x.webp" alt="">' : picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; };
-    main.innerHTML = data.map(g => section(safe(g.section), `<div class="projects">${g.cards.map(card).join('')}</div>`)).join('');
+    const card = p => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; i++; return `<a ${open(p.url)}><div class="pic" style="--t:${t}">${picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; };
+    main.innerHTML = data.map(g => section(safe(g.section), `<div class="projects${g.cards.length % 4 ? ' five' : ''}">${g.cards.map(card).join('')}</div>`)).join('');
     return;
   }
   if (!data.units) { main.innerHTML = '<div class="blank"><p>Coming soon.</p><i></i><i></i><i></i><i></i></div>'; return; }
