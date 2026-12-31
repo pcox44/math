@@ -98,6 +98,11 @@ h2 { font-size:clamp(1.6rem,3vw,2.4rem); padding:26px 20px 16px; }
 .projects b { display:block; font-size:1.4rem; line-height:1.05; margin-bottom:8px; }
 .projects a:hover > div:last-child { background:var(--yellow); }
 
+.projects a:first-child { grid-column:span 2; grid-row:span 2; } .projects a:first-child b { font-size:2.2rem; }
+.projects a:first-child .pic { display:grid; align-items:center; }
+.blank { display:grid; gap:var(--bar); background:var(--black); padding-bottom:var(--bar); grid-template-columns:2.4fr 1fr .5fr; grid-template-rows:minmax(150px,32vh) minmax(90px,18vh); }
+.blank > * { background:#fff; } .blank p { grid-row:span 2; padding:26px 24px; font-size:1.5rem; font-weight:800; } .blank :nth-child(3) { background:var(--red); } .blank :nth-child(4) { background:var(--yellow); }
+
 footer { background:var(--black); color:#fff; padding:22px 24px 30px; font-weight:650; }
 .note { background:#fff; padding:20px; }
 

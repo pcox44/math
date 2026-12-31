@@ -363,82 +363,13 @@ const LINKS = {
 
   // ==================== ALGEBRA 2 ====================
   algebra2: {
-
-    // Start here
-    start: [
-      { name: "You Gotta Know Flashcards",
-        about: "Quick reference cards for the facts, formulas, and skills students should know cold.",
-        url: "" },
-      { name: "Online Flashcard Practice",
-        about: "Practice vocabulary, formulas, and core Algebra 2 skills online by topic or mixed review.",
-        url: "https://pcox44.github.io/flashcards/" },
-      { name: "What to Know by Unit",
-        about: "A unit-by-unit checklist so students can see the big ideas and skills for each chapter.",
-        url: "" },
-      { name: "Algebra 2 Mandos",
-        about: "Required practice and mastery materials for keeping foundational Algebra 2 skills sharp.",
-        url: "" },
-    ],
-
-    // Units
-    units: [
-      { unit: "1", name: "Functions", links: [
-        ["Packet", ""],
-        ["Homework", ""],
-        ["Desmos Project", ""],
-        ["Videos by Topic", ""],
-      ] },
-      { unit: "2", name: "Quadratics", links: [
-        ["Packet", ""],
-        ["Homework", ""],
-        ["Desmos Project", ""],
-        ["Videos by Topic", ""],
-      ] },
-      { unit: "3", name: "Polynomials", links: [
-        ["Packet", ""],
-        ["Homework", ""],
-        ["Roller Coaster Project", ""],
-        ["Videos by Topic", ""],
-      ] },
-      { unit: "4", name: "Radicals and Rationals", links: [
-        ["Packet", ""],
-        ["Homework", ""],
-        ["Animal Species Project", ""],
-        ["Videos by Topic", ""],
-      ] },
-      { unit: "5", name: "Exponentials and Logarithms", links: [
-        ["Packet", ""],
-        ["Homework", ""],
-        ["Zombie Project", ""],
-        ["Credit Score Project", ""],
-        ["Videos by Topic", ""],
-      ] },
-      { unit: "6", name: "Sequences and Series", links: [
-        ["Packet", ""],
-        ["Homework", ""],
-        ["Money Project", ""],
-        ["Videos by Topic", ""],
-      ] },
-      { unit: "7", name: "Trigonometric Functions", links: [
-        ["Packet", ""],
-        ["Homework", ""],
-        ["Temperature Project", ""],
-        ["Sunlight Project", ""],
-        ["Videos by Topic", ""],
-      ] },
-      { unit: "8", name: "Probability and Statistics", links: [
-        ["Packet", ""],
-        ["Homework", ""],
-        ["Videos by Topic", ""],
-      ] },
-    ],
   },
 
   // ==================== COOL MATH STUFF ====================
   cool: [
     { name: "Qu0x", picture: "dice",
-      about: "Use 5 numbers and math operations to reach a target number.",
-      url: "https://qu0x.com" },
+      about: "Use five dice and math operations to hit the target number. Daily puzzles, golf, a campaign, and more.",
+      url: "https://pcox44.github.io/Super-Qu0x/" },
     { name: "Stick Simulation", picture: "sticks",
       about: "Explore expected draws to reach a target sum with a uniform distribution.",
       url: "https://pcox44.github.io/uniform-sum" },
@@ -472,5 +403,8 @@ const LINKS = {
     { name: "Quotient Floor", picture: "floor",
       about: "Divide two numbers, take the floor, and graph the pattern of even and odd results.",
       url: "https://pcox44.github.io/floor" },
+    { name: "Qu0x (old version)", picture: "dice",
+      about: "The original daily game, with all of its past puzzles.",
+      url: "https://qu0x.com" },
   ],
 };

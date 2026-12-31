@@ -11,6 +11,7 @@
     main.innerHTML = `<div class="projects">${data.map((p, i) => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; return `<a ${open(p.url)}><div class="pic" style="--t:${t}">${picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; }).join('')}</div>`;
     return;
   }
+  if (!data.units) { main.innerHTML = '<div class="blank"><p>Coming soon.</p><i></i><i></i><i></i><i></i></div>'; return; }
   const boxes = (list, k) => `<div class="boxes" style="--k:${k}">${list.map((b, i) => `<div class="hue${i % 4 + 1}"><h3>${safe(b.name)}</h3><div class="links">${b.links.map(link).join('')}</div></div>`).join('')}</div>`;
   main.innerHTML =
     section('Start here', `<div class="start">${data.start.map(s => s.links
