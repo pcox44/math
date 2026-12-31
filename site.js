@@ -8,7 +8,7 @@
 
   if (page === 'cool') {
     const tones = ['#ffce2e', '#fff', '#1769b5', '#d9201f', '#fff', '#ffce2e'];
-    main.innerHTML = `<div class="projects">${data.map((p, i) => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; return `<a ${open(p.url)}><div class="pic" style="--t:${t}">${picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; }).join('')}</div>`;
+    main.innerHTML = `<div class="projects">${data.map((p, i) => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; return `<a ${open(p.url)}><div class="pic" style="--t:${t}">${p.picture === 'tarsier' ? '<img src="qu0x.webp" alt="">' : picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; }).join('')}</div>`;
     return;
   }
   if (!data.units) { main.innerHTML = '<div class="blank"><p>Coming soon.</p><i></i><i></i><i></i><i></i></div>'; return; }

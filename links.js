@@ -367,7 +367,7 @@ const LINKS = {
 
   // ==================== COOL MATH STUFF ====================
   cool: [
-    { name: "Qu0x", picture: "dice",
+    { name: "Qu0x", picture: "tarsier",
       about: "Use five dice and math operations to hit the target number. Daily puzzles, golf, a campaign, and more.",
       url: "https://pcox44.github.io/Super-Qu0x/" },
     { name: "Stick Simulation", picture: "sticks",
