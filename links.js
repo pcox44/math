@@ -203,7 +203,7 @@ const LINKS = {
       { unit: "1", name: "Limits and Continuity", links: [
         ["Packet", "files/bc/BC_Unit_01_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_01_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/1epZX8KhFUzfvwd4CGJMR8j2b_4bfILAC/view?usp=drive_link"],
+        ["Practice Problems", "files/bc/BC_Unit_01_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_01_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWceAGi1vKuXTXlc_GkIW7OIO"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=xhKf7v2FU_g"],
@@ -211,23 +211,23 @@ const LINKS = {
       { unit: "2", name: "Differentiation", links: [
         ["Packet", "files/bc/BC_Unit_02_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_02_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/17KgxF6GyxLn07S-zz84slLt0uaERuW0c/view?usp=drive_link"],
-        ["Practice Solutions", "files/bc/BC_Unit_02-03_Practice_Solutions.pdf"],
+        ["Practice Problems", "files/bc/BC_Unit_02_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/bc/BC_Unit_02_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfglyGBZU8QK3e_4XkGiqY-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=1_WNBRS2cVg"],
       ] },
       { unit: "3", name: "Derivatives - Composite Functions", links: [
         ["Packet", "files/bc/BC_Unit_03_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_03_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/17KgxF6GyxLn07S-zz84slLt0uaERuW0c/view?usp=drive_link"],
-        ["Practice Solutions", "files/bc/BC_Unit_02-03_Practice_Solutions.pdf"],
+        ["Practice Problems", "files/bc/BC_Unit_03_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/bc/BC_Unit_03_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdKHyJZAyKEEud_-G-rDyjW"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=MftbWpwHLRI"],
       ] },
       { unit: "4", name: "Applications of Derivatives", links: [
         ["Packet", "files/bc/BC_Unit_04_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_04_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/1_RbINV_Yta32nN-hexAM1py-8vh655rK/view?usp=drive_link"],
+        ["Practice Problems", "files/bc/BC_Unit_04_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_04_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdLw5vOJOeNwa2PxsWUkICd"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=Fvg6DIpi0LE"],
@@ -235,7 +235,7 @@ const LINKS = {
       { unit: "5", name: "Derivative Analysis", links: [
         ["Packet", "files/bc/BC_Unit_05_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_05_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/1szbStrFeJoMNsYq4WUx7fTVCx-2aqDmF/view?usp=drive_link"],
+        ["Practice Problems", "files/bc/BC_Unit_05_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_05_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=1Hz2h-AAeM8&list=PLxRSX8UqzWccPUnMBBYdxe2v55eOgQxuj"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=vvwo8VFhDkE"],
@@ -243,7 +243,7 @@ const LINKS = {
       { unit: "6", name: "Integration", links: [
         ["Packet", "files/bc/BC_Unit_06_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_06_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/1RIxALCLJiwH3HYZiF10eEy5J7Ve4nQ9M/view?usp=drive_link"],
+        ["Practice Problems", "files/bc/BC_Unit_06_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_06_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=cgDBFQ9GkZw&list=PLxRSX8UqzWcegddqpyKxPAzoHvk5pgldg"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=PTmqdPxxdGs"],
@@ -251,7 +251,7 @@ const LINKS = {
       { unit: "7", name: "Differential Equations", links: [
         ["Packet", "files/bc/BC_Unit_07_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_07_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/1sjmeYbbVhy2lMQFODCgqWJexwa5D9vbk/view?usp=drive_link"],
+        ["Practice Problems", "files/bc/BC_Unit_07_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_07_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfPBOfC_I1rWVN87eoPp6Ta"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=RMYYxOnLgQo"],
@@ -259,7 +259,7 @@ const LINKS = {
       { unit: "8", name: "Applications of Integration", links: [
         ["Packet", "files/bc/BC_Unit_08_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_08_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/1H9pTEiakN7pK8N7p_EKZ_k8AaBIYERz9/view?usp=drive_link"],
+        ["Practice Problems", "files/bc/BC_Unit_08_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_08_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWccSg2Y2U0E2-xvLPQaXfbK-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=yUWCrbChtAI"],
@@ -267,7 +267,7 @@ const LINKS = {
       { unit: "9", name: "Parametric and Polar", links: [
         ["Packet", "files/bc/BC_Unit_09_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_09_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/1SMjbNzApXGkMYGalzuV2cAydxC5qyRD3/view?usp=drive_link"],
+        ["Practice Problems", "files/bc/BC_Unit_09_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_09_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdl-SdkB2e5naj78cQDJ2uZ"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=or54t799MNw"],
@@ -275,7 +275,7 @@ const LINKS = {
       { unit: "10A", name: "Series and Convergence Tests", links: [
         ["Packet", "files/bc/BC_Unit_10A_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_10A_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/1GFdePs9p6epvzHa_Un1K_-2ki5EYEN5i/view?usp=drive_link"],
+        ["Practice Problems", "files/bc/BC_Unit_10A_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_10A_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=cr8QcflluF0&list=PLxRSX8UqzWcfHZ4kGyvTYrdEFw-RhcWJI"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=VZs81fFXnnQ"],
@@ -283,7 +283,7 @@ const LINKS = {
       { unit: "10B", name: "Taylor Series", links: [
         ["Packet", "files/bc/BC_Unit_10B_Packet.pdf"],
         ["Solutions", "files/bc/BC_Unit_10B_Solutions.pdf"],
-        ["Practice Problems", "https://drive.google.com/file/d/1myO2PsD09MeLQ06JzuJQHIxGCXmZQDsj/view?usp=drive_link"],
+        ["Practice Problems", "files/bc/BC_Unit_10B_Practice_Problems.pdf"],
         ["Practice Solutions", "files/bc/BC_Unit_10B_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=cr8QcflluF0&list=PLxRSX8UqzWcfHZ4kGyvTYrdEFw-RhcWJI"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=VZs81fFXnnQ"],
