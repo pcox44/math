@@ -325,6 +325,66 @@ const LINKS = {
 
   // ==================== ALGEBRA 2 ====================
   algebra2: {
+
+    // The one row at the top
+    start: [
+      ["You Gotta Know: Algebra 2", ""],
+      ["Algebra 2 Cheat Sheet", ""],
+      ["Interactive Labs and Notes", "algebra2-lab.html"],
+      ["Past Regents Exams", "https://www.nysedregents.org/algebratwo/"],
+    ],
+
+    // Units
+    units: [
+      { unit: "1", name: "Function Characteristics", links: [
+        ["Packet", "files/a2/A2_Unit_01_Packet.pdf"],
+        ["Solutions", ""],
+        ["Practice Problems", ""],
+        ["Practice Solutions", ""],
+      ] },
+      { unit: "2", name: "Quadratic Functions", links: [
+        ["Packet", "files/a2/A2_Unit_02_Packet.pdf"],
+        ["Solutions", ""],
+        ["Practice Problems", ""],
+        ["Practice Solutions", ""],
+      ] },
+      { unit: "3", name: "Polynomials and Their Features", links: [
+        ["Packet", "files/a2/A2_Unit_03_Packet.pdf"],
+        ["Solutions", ""],
+        ["Practice Problems", ""],
+        ["Practice Solutions", ""],
+      ] },
+      { unit: "4", name: "Radical and Rational Functions", links: [
+        ["Packet", "files/a2/A2_Unit_04_Packet.pdf"],
+        ["Solutions", ""],
+        ["Practice Problems", ""],
+        ["Practice Solutions", ""],
+      ] },
+      { unit: "5", name: "Exponential and Logarithmic Functions", links: [
+        ["Packet", "files/a2/A2_Unit_05_Packet.pdf"],
+        ["Solutions", ""],
+        ["Practice Problems", ""],
+        ["Practice Solutions", ""],
+      ] },
+      { unit: "6", name: "Sequences and Series", links: [
+        ["Packet", "files/a2/A2_Unit_06_Packet.pdf"],
+        ["Solutions", ""],
+        ["Practice Problems", ""],
+        ["Practice Solutions", ""],
+      ] },
+      { unit: "7", name: "Trigonometry and Periodic Functions", links: [
+        ["Packet", "files/a2/A2_Unit_07_Packet.pdf"],
+        ["Solutions", ""],
+        ["Practice Problems", ""],
+        ["Practice Solutions", ""],
+      ] },
+      { unit: "8", name: "Probability and Statistics", links: [
+        ["Packet", "files/a2/A2_Unit_08_Packet.pdf"],
+        ["Solutions", ""],
+        ["Practice Problems", ""],
+        ["Practice Solutions", ""],
+      ] },
+    ],
   },
 
   // ==================== COOL MATH STUFF ====================
