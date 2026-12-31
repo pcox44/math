@@ -10,5 +10,6 @@
 - `site.js`: builds the pages from `links.js` (you shouldn't need to change this)
 - `index.html`: the home page
 - `ab-lab.html`, `bc-lab.html`: the interactive labs, one page per course
-- `lab/lessons.js`: which lab goes with each lesson, with lesson and topic numbers (edit this to rename or renumber a lesson)
+- `lab/lessons.js`: one line per topic, with its lab and lesson numbers (edit this to rename a topic or fix a number)
+- `lab/notes.js`: the notes box in each lab, one line per bullet
 - `lab/lab.js`: the labs and their quick checks

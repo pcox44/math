@@ -10,29 +10,30 @@ const LINKS = {
   // ==================== AP CALCULUS AB ====================
   ab: {
 
-    // Start here
+    // Start here. Each row looks like a unit row. The letter goes in the colored box.
     start: [
-      { name: "Before the course",
-        about: "The algebra, trig, and function skills you need on day one.", links: [
-          ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
-        ] },
-      { name: "Memorize",
-        about: "You Gotta Know sheets: the facts to know cold, one page each.", links: [
-          ["Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
-          ["AB", "files/sheets/You_Gotta_Know_AB.pdf"],
-        ] },
-      { name: "Quiz yourself",
-        about: "The same facts as flashcards, with quizzes you can print.", links: [
-          ["Flashcards", "https://pcox44.github.io/flashcards/"],
-        ] },
-      { name: "Look it up",
-        about: "Cheat sheets: every rule and formula, sorted by unit.", links: [
-          ["AB, Units 1 to 8", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
-        ] },
-      { name: "Write it up",
-        about: "What to write to earn the points on justify questions.", links: [
-          ["How to Justify", "files/sheets/AB_How_to_Justify_Sheet.pdf"],
-        ] },
+      { unit: "P", name: "Prep for the Course", links: [
+        ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
+      ] },
+      { unit: "M", name: "Memorize", links: [
+        ["You Gotta Know: Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
+        ["You Gotta Know: AB", "files/sheets/You_Gotta_Know_AB.pdf"],
+        ["Flashcards", "https://pcox44.github.io/flashcards/"],
+      ] },
+      { unit: "S", name: "Study Sheets", links: [
+        ["AB Cheat Sheet, Units 1 to 8", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
+        ["How to Justify", "files/sheets/AB_How_to_Justify_Sheet.pdf"],
+      ] },
+      { unit: "L", name: "Interactive Labs and Notes", links: [
+        ["Unit 1", "ab-lab.html#instant"],
+        ["Unit 2", "ab-lab.html#aroc"],
+        ["Unit 3", "ab-lab.html#chain"],
+        ["Unit 4", "ab-lab.html#context"],
+        ["Unit 5", "ab-lab.html#mvt"],
+        ["Unit 6", "ab-lab.html#accrue"],
+        ["Unit 7", "ab-lab.html#modelde"],
+        ["Unit 8", "ab-lab.html#average"],
+      ] },
     ],
 
     // Units
@@ -98,7 +99,7 @@ const LINKS = {
         ["Practice Solutions", "files/ab/AB_Unit_07_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfPBOfC_I1rWVN87eoPp6Ta"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=RMYYxOnLgQo"],
-        ["Interactive Lab", "ab-lab.html#verify"],
+        ["Interactive Lab", "ab-lab.html#modelde"],
       ] },
       { unit: "8", name: "Applications of Integration", links: [
         ["Packet", "files/ab/AB_Unit_08_Packet.pdf"],
@@ -172,33 +173,37 @@ const LINKS = {
   // ==================== AP CALCULUS BC ====================
   bc: {
 
-    // Start here
+    // Start here. Each row looks like a unit row. The letter goes in the colored box.
     start: [
-      { name: "Before the course",
-        about: "The algebra, trig, and function skills you need on day one.", links: [
-          ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
-          ["Pre-Skills Packet", "files/bc/BC_Pre-Skills_Packet.pdf"],
-          ["Pre-Skills Solutions", "files/bc/BC_Pre-Skills_Packet_Solutions.pdf"],
-        ] },
-      { name: "Memorize",
-        about: "You Gotta Know sheets: the facts to know cold, one page each.", links: [
-          ["Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
-          ["AB", "files/sheets/You_Gotta_Know_AB.pdf"],
-          ["BC", "files/sheets/You_Gotta_Know_BC.pdf"],
-        ] },
-      { name: "Quiz yourself",
-        about: "The same facts as flashcards, with quizzes you can print.", links: [
-          ["Flashcards", "https://pcox44.github.io/flashcards/"],
-        ] },
-      { name: "Look it up",
-        about: "Cheat sheets: every rule and formula, sorted by unit.", links: [
-          ["AB, Units 1 to 8", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
-          ["BC, Units 6 to 10", "files/sheets/BC_Cheat_Sheet_Units_6-10.pdf"],
-        ] },
-      { name: "Write it up",
-        about: "What to write to earn the points on justify questions.", links: [
-          ["How to Justify", "files/sheets/BC_How_to_Justify_Sheet.pdf"],
-        ] },
+      { unit: "P", name: "Prep for the Course", links: [
+        ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
+        ["Pre-Skills Packet", "files/bc/BC_Pre-Skills_Packet.pdf"],
+        ["Pre-Skills Solutions", "files/bc/BC_Pre-Skills_Packet_Solutions.pdf"],
+      ] },
+      { unit: "M", name: "Memorize", links: [
+        ["You Gotta Know: Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
+        ["You Gotta Know: AB", "files/sheets/You_Gotta_Know_AB.pdf"],
+        ["You Gotta Know: BC", "files/sheets/You_Gotta_Know_BC.pdf"],
+        ["Flashcards", "https://pcox44.github.io/flashcards/"],
+      ] },
+      { unit: "S", name: "Study Sheets", links: [
+        ["AB Cheat Sheet, Units 1 to 8", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
+        ["BC Cheat Sheet, Units 6 to 10", "files/sheets/BC_Cheat_Sheet_Units_6-10.pdf"],
+        ["How to Justify", "files/sheets/BC_How_to_Justify_Sheet.pdf"],
+      ] },
+      { unit: "L", name: "Interactive Labs and Notes", links: [
+        ["Unit 1", "bc-lab.html#instant"],
+        ["Unit 2", "bc-lab.html#aroc"],
+        ["Unit 3", "bc-lab.html#chain"],
+        ["Unit 4", "bc-lab.html#context"],
+        ["Unit 5", "bc-lab.html#mvt"],
+        ["Unit 6", "bc-lab.html#accrue"],
+        ["Unit 7", "bc-lab.html#modelde"],
+        ["Unit 8", "bc-lab.html#average"],
+        ["Unit 9", "bc-lab.html#paramdef"],
+        ["Unit 10A", "bc-lab.html#series"],
+        ["Unit 10B", "bc-lab.html#center"],
+      ] },
     ],
 
     // Units
@@ -264,7 +269,7 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_07_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfPBOfC_I1rWVN87eoPp6Ta"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=RMYYxOnLgQo"],
-        ["Interactive Lab", "bc-lab.html#verify"],
+        ["Interactive Lab", "bc-lab.html#modelde"],
       ] },
       { unit: "8", name: "Applications of Integration", links: [
         ["Packet", "files/bc/BC_Unit_08_Packet.pdf"],
@@ -282,7 +287,7 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_09_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdl-SdkB2e5naj78cQDJ2uZ"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=or54t799MNw"],
-        ["Interactive Lab", "bc-lab.html#parametric"],
+        ["Interactive Lab", "bc-lab.html#paramdef"],
       ] },
       { unit: "10A", name: "Series and Convergence Tests", links: [
         ["Packet", "files/bc/BC_Unit_10A_Packet.pdf"],
@@ -300,7 +305,7 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_10B_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=cr8QcflluF0&list=PLxRSX8UqzWcfHZ4kGyvTYrdEFw-RhcWJI"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=VZs81fFXnnQ"],
-        ["Interactive Lab", "bc-lab.html#taylor"],
+        ["Interactive Lab", "bc-lab.html#center"],
       ] },
       { unit: "C", name: "Calculator Skills", links: [
         ["Packet", "https://drive.google.com/file/d/1VYXf1MmXIzuOTxN_nGDKh0ehGautBbSg/view?usp=drive_link"],

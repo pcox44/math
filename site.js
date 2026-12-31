@@ -13,13 +13,10 @@
   }
   if (!data.units) { main.innerHTML = '<div class="blank"><p>Coming soon.</p><i></i><i></i><i></i><i></i></div>'; return; }
   const boxes = (list, k) => `<div class="boxes" style="--k:${k}">${list.map((b, i) => `<div class="hue${i % 4 + 1}"><h3>${safe(b.name)}</h3><div class="links">${b.links.map(link).join('')}</div></div>`).join('')}</div>`;
+  const row = (u, i) => `<div class="unit hue${i % 4 + 1}"><div class="num"${/\d/.test(u.unit) ? ` aria-label="Unit ${safe(u.unit)}"` : ' aria-hidden="true"'}>${safe(u.unit)}</div><h3>${safe(u.name)}</h3><div class="links${u.links.length > 7 ? ' tight' : ''}" style="--n:${u.links.length}">${u.links.map(link).join('')}</div></div>`;
   main.innerHTML =
-    section('Start here', `<div class="start">${data.start.map(s => s.links
-      ? `<div class="many"><b>${safe(s.name)}</b><p>${safe(s.about)}</p><div>${s.links.map(link).join('')}</div></div>`
-      : s.url
-      ? `<a ${open(s.url)}><b>${safe(s.name)}</b>${safe(s.about)}</a>`
-      : `<div class="soon"><b>${safe(s.name)}</b>${safe(s.about)}<small>coming soon</small></div>`).join('')}</div>`) +
-    section('Units', data.units.map((u, i) => `<div class="unit hue${i % 4 + 1}"><div class="num" aria-label="Unit ${safe(u.unit)}">${safe(u.unit)}</div><h3>${safe(u.name)}</h3><div class="links" style="--n:${u.links.length}">${u.links.map(link).join('')}</div></div>`).join('')) +
+    section('Start here', data.start.map(row).join('')) +
+    section('Units', data.units.map(row).join('')) +
     (data.tests ? section('Practice FRQ tests', boxes(data.tests, 5)) : '') +
     (data.review ? section('AP exam review', boxes(data.review, 3)) : '');
 
