@@ -328,8 +328,8 @@ const LINKS = {
 
     // The one row at the top
     start: [
-      ["You Gotta Know: Algebra 2", ""],
-      ["Algebra 2 Cheat Sheet", ""],
+      ["You Gotta Know: Algebra 2", "files/sheets/You_Gotta_Know_Algebra_2.pdf"],
+      ["Algebra 2 Cheat Sheet", "files/sheets/Algebra_2_Cheat_Sheet.pdf"],
       ["Interactive Labs and Notes", "algebra2-lab.html"],
       ["Past Regents Exams", "https://www.nysedregents.org/algebratwo/"],
     ],
@@ -339,50 +339,65 @@ const LINKS = {
       { unit: "1", name: "Function Characteristics", links: [
         ["Packet", "files/a2/A2_Unit_01_Packet.pdf"],
         ["Solutions", "files/a2/A2_Unit_01_Solutions.pdf"],
-        ["Practice Problems", ""],
-        ["Practice Solutions", ""],
+        ["Practice Problems", "files/a2/A2_Unit_01_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/a2/A2_Unit_01_Practice_Solutions.pdf"],
       ] },
       { unit: "2", name: "Quadratic Functions", links: [
         ["Packet", "files/a2/A2_Unit_02_Packet.pdf"],
         ["Solutions", "files/a2/A2_Unit_02_Solutions.pdf"],
-        ["Practice Problems", ""],
-        ["Practice Solutions", ""],
+        ["Practice Problems", "files/a2/A2_Unit_02_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/a2/A2_Unit_02_Practice_Solutions.pdf"],
       ] },
       { unit: "3", name: "Polynomials and Their Features", links: [
         ["Packet", "files/a2/A2_Unit_03_Packet.pdf"],
         ["Solutions", "files/a2/A2_Unit_03_Solutions.pdf"],
-        ["Practice Problems", ""],
-        ["Practice Solutions", ""],
+        ["Practice Problems", "files/a2/A2_Unit_03_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/a2/A2_Unit_03_Practice_Solutions.pdf"],
       ] },
       { unit: "4", name: "Radical and Rational Functions", links: [
         ["Packet", "files/a2/A2_Unit_04_Packet.pdf"],
         ["Solutions", "files/a2/A2_Unit_04_Solutions.pdf"],
-        ["Practice Problems", ""],
-        ["Practice Solutions", ""],
+        ["Practice Problems", "files/a2/A2_Unit_04_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/a2/A2_Unit_04_Practice_Solutions.pdf"],
       ] },
       { unit: "5", name: "Exponential and Logarithmic Functions", links: [
         ["Packet", "files/a2/A2_Unit_05_Packet.pdf"],
         ["Solutions", "files/a2/A2_Unit_05_Solutions.pdf"],
-        ["Practice Problems", ""],
-        ["Practice Solutions", ""],
+        ["Practice Problems", "files/a2/A2_Unit_05_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/a2/A2_Unit_05_Practice_Solutions.pdf"],
       ] },
       { unit: "6", name: "Sequences and Series", links: [
         ["Packet", "files/a2/A2_Unit_06_Packet.pdf"],
         ["Solutions", "files/a2/A2_Unit_06_Solutions.pdf"],
-        ["Practice Problems", ""],
-        ["Practice Solutions", ""],
+        ["Practice Problems", "files/a2/A2_Unit_06_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/a2/A2_Unit_06_Practice_Solutions.pdf"],
       ] },
       { unit: "7", name: "Trigonometry and Periodic Functions", links: [
         ["Packet", "files/a2/A2_Unit_07_Packet.pdf"],
         ["Solutions", "files/a2/A2_Unit_07_Solutions.pdf"],
-        ["Practice Problems", ""],
-        ["Practice Solutions", ""],
+        ["Practice Problems", "files/a2/A2_Unit_07_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/a2/A2_Unit_07_Practice_Solutions.pdf"],
       ] },
       { unit: "8", name: "Probability and Statistics", links: [
         ["Packet", "files/a2/A2_Unit_08_Packet.pdf"],
         ["Solutions", "files/a2/A2_Unit_08_Solutions.pdf"],
-        ["Practice Problems", ""],
-        ["Practice Solutions", ""],
+        ["Practice Problems", "files/a2/A2_Unit_08_Practice_Problems.pdf"],
+        ["Practice Solutions", "files/a2/A2_Unit_08_Practice_Solutions.pdf"],
+      ] },
+    ],
+
+    // Exam review
+    reviewTitle: "Regents exam review",
+    review: [
+      { name: "Full practice test", links: [
+        ["Regents practice test", "files/a2/A2_Regents_Practice_Test.pdf"],
+        ["Solutions", "files/a2/A2_Regents_Practice_Test_Solutions.pdf"],
+      ] },
+      { name: "Past Regents exams", links: [
+        ["Exams and scoring keys", "https://www.nysedregents.org/algebratwo/"],
+      ] },
+      { name: "What is on the test", links: [
+        ["State guide and sample questions", "https://www.nysed.gov/sites/default/files/programs/state-assessment/algebra-two-educator-guide-2025.pdf"],
       ] },
     ],
   },
