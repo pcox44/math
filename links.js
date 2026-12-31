@@ -331,7 +331,7 @@ const LINKS = {
       ["You Gotta Know: Algebra 2", "files/sheets/You_Gotta_Know_Algebra_2.pdf"],
       ["Algebra 2 Cheat Sheet", "files/sheets/Algebra_2_Cheat_Sheet.pdf"],
       ["Interactive Notes", "algebra2-lab.html"],
-      ["Past Regents Exams", "https://www.nysedregents.org/algebratwo/"],
+      ["Algebra 2 Flashcards", "https://pcox44.github.io/flashcards/#algebra2"],
     ],
 
     // Units
@@ -393,11 +393,39 @@ const LINKS = {
         ["Regents practice test", "files/a2/A2_Regents_Practice_Test.pdf"],
         ["Solutions", "files/a2/A2_Regents_Practice_Test_Solutions.pdf"],
       ] },
-      { name: "Past Regents exams", links: [
-        ["Exams and scoring keys", "https://www.nysedregents.org/algebratwo/"],
+    ],
+    mandos: [
+      { name: "Unit 1", links: [
+        ["Practice", "files/a2/A2_Mando_Practice_Unit_01.pdf"],
+        ["Solutions", "files/a2/A2_Mando_Practice_Unit_01_Solutions.pdf"],
       ] },
-      { name: "What is on the test", links: [
-        ["State guide and sample questions", "https://www.nysed.gov/sites/default/files/programs/state-assessment/algebra-two-educator-guide-2025.pdf"],
+      { name: "Unit 2", links: [
+        ["Practice", "files/a2/A2_Mando_Practice_Unit_02.pdf"],
+        ["Solutions", "files/a2/A2_Mando_Practice_Unit_02_Solutions.pdf"],
+      ] },
+      { name: "Unit 3", links: [
+        ["Practice", "files/a2/A2_Mando_Practice_Unit_03.pdf"],
+        ["Solutions", "files/a2/A2_Mando_Practice_Unit_03_Solutions.pdf"],
+      ] },
+      { name: "Unit 4", links: [
+        ["Practice", "files/a2/A2_Mando_Practice_Unit_04.pdf"],
+        ["Solutions", "files/a2/A2_Mando_Practice_Unit_04_Solutions.pdf"],
+      ] },
+      { name: "Unit 5", links: [
+        ["Practice", "files/a2/A2_Mando_Practice_Unit_05.pdf"],
+        ["Solutions", "files/a2/A2_Mando_Practice_Unit_05_Solutions.pdf"],
+      ] },
+      { name: "Unit 6", links: [
+        ["Practice", "files/a2/A2_Mando_Practice_Unit_06.pdf"],
+        ["Solutions", "files/a2/A2_Mando_Practice_Unit_06_Solutions.pdf"],
+      ] },
+      { name: "Unit 7", links: [
+        ["Practice", "files/a2/A2_Mando_Practice_Unit_07.pdf"],
+        ["Solutions", "files/a2/A2_Mando_Practice_Unit_07_Solutions.pdf"],
+      ] },
+      { name: "Unit 8", links: [
+        ["Practice", "files/a2/A2_Mando_Practice_Unit_08.pdf"],
+        ["Solutions", "files/a2/A2_Mando_Practice_Unit_08_Solutions.pdf"],
       ] },
     ],
   },
