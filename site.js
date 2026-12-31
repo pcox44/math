@@ -11,13 +11,14 @@
     main.innerHTML = `<div class="projects">${data.map((p, i) => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; return `<a ${open(p.url)}><div class="pic" style="--t:${t}">${picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; }).join('')}</div>`;
     return;
   }
-  const most = Math.max(...data.units.map(u => u.links.length));
-  const boxes = (list, k) => `<div class="boxes" style="--k:${k}">${list.map(b => `<div><h3>${safe(b.name)}</h3><div class="links">${b.links.map(link).join('')}</div></div>`).join('')}</div>`;
+  const boxes = (list, k) => `<div class="boxes" style="--k:${k}">${list.map((b, i) => `<div class="hue${i % 4 + 1}"><h3>${safe(b.name)}</h3><div class="links">${b.links.map(link).join('')}</div></div>`).join('')}</div>`;
   main.innerHTML =
-    section('Start here', `<div class="start">${data.start.map(s => s.url
+    section('Start here', `<div class="start">${data.start.map(s => s.links
+      ? `<div class="many"><b>${safe(s.name)}</b><p>${safe(s.about)}</p><div>${s.links.map(link).join('')}</div></div>`
+      : s.url
       ? `<a ${open(s.url)}><b>${safe(s.name)}</b>${safe(s.about)}</a>`
       : `<div class="soon"><b>${safe(s.name)}</b>${safe(s.about)}<small>coming soon</small></div>`).join('')}</div>`) +
-    section('Units', data.units.map(u => `<div class="unit"><div class="num" aria-label="Unit ${safe(u.unit)}">${safe(u.unit)}</div><h3>${safe(u.name)}</h3><div class="links" style="--n:${u.links.length}">${u.links.map(link).join('')}</div></div>`).join('')) +
+    section('Units', data.units.map((u, i) => `<div class="unit hue${i % 4 + 1}"><div class="num" aria-label="Unit ${safe(u.unit)}">${safe(u.unit)}</div><h3>${safe(u.name)}</h3><div class="links" style="--n:${u.links.length}">${u.links.map(link).join('')}</div></div>`).join('')) +
     (data.tests ? section('Practice FRQ tests', boxes(data.tests, 5)) : '') +
     (data.review ? section('AP exam review', boxes(data.review, 3)) : '');
 

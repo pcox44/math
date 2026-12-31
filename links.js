@@ -12,30 +12,27 @@ const LINKS = {
 
     // Start here
     start: [
-      { name: "What to Know Before Calculus",
-        about: "The algebra, trig, and function skills you need before the course starts.",
-        url: "files/sheets/What_to_Know_Before_Calculus.pdf" },
-      { name: "Flashcards",
-        about: "Quick recall practice online, with quizzes you can print.",
-        url: "https://pcox44.github.io/flashcards/" },
-      { name: "You Gotta Know Pre-Calc",
-        about: "One page of facts to know before Unit 1.",
-        url: "files/sheets/You_Gotta_Know_Pre_Calculus.pdf" },
-      { name: "You Gotta Know AB",
-        about: "One page of facts to memorize for Units 1 to 8.",
-        url: "files/sheets/You_Gotta_Know_AB.pdf" },
-      { name: "AB Cheat Sheet",
-        about: "Rules and formulas for Units 1 to 8 on two pages.",
-        url: "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf" },
-      { name: "How to Justify",
-        about: "What to write to earn the points on justify questions.",
-        url: "files/sheets/AB_How_to_Justify_Sheet.pdf" },
-      { name: "AB Formula Sheet",
-        about: "A longer list of definitions, theorems, and formulas.",
-        url: "https://drive.google.com/file/d/1C_yCpbhFZZmDau099B0etnGpUsrMDSx5/view?usp=sharing" },
-      { name: "Radians Picture",
-        about: "The unit circle quarter turns, to picture pi.",
-        url: "files/sheets/Pi_Radians_Picture.pdf" },
+      { name: "Before the course",
+        about: "The algebra, trig, and function skills you need on day one.", links: [
+          ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
+        ] },
+      { name: "Memorize",
+        about: "You Gotta Know sheets: the facts to know cold, one page each.", links: [
+          ["Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
+          ["AB", "files/sheets/You_Gotta_Know_AB.pdf"],
+        ] },
+      { name: "Quiz yourself",
+        about: "The same facts as flashcards, with quizzes you can print.", links: [
+          ["Flashcards", "https://pcox44.github.io/flashcards/"],
+        ] },
+      { name: "Look it up",
+        about: "Cheat sheets: every rule and formula, sorted by unit.", links: [
+          ["AB, Units 1 to 8", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
+        ] },
+      { name: "Write it up",
+        about: "What to write to earn the points on justify questions.", links: [
+          ["How to Justify", "files/sheets/AB_How_to_Justify_Sheet.pdf"],
+        ] },
     ],
 
     // Units
@@ -112,23 +109,23 @@ const LINKS = {
 
     // Practice FRQ tests
     tests: [
-      { name: "MP1 Practice Test", links: [
+      { name: "MP1", links: [
         ["Practice Test", "files/ab/AB_FRQ_Practice_Test_MP1.pdf"],
         ["Solutions", "files/ab/AB_FRQ_Practice_Test_MP1_Solutions.pdf"],
       ] },
-      { name: "MP2 Practice Test", links: [
+      { name: "MP2", links: [
         ["Practice Test", "files/ab/AB_FRQ_Practice_Test_MP2.pdf"],
         ["Solutions", "files/ab/AB_FRQ_Practice_Test_MP2_Solutions.pdf"],
       ] },
-      { name: "MP3 Practice Test", links: [
+      { name: "MP3", links: [
         ["Practice Test", "files/ab/AB_FRQ_Practice_Test_MP3.pdf"],
         ["Solutions", "files/ab/AB_FRQ_Practice_Test_MP3_Solutions.pdf"],
       ] },
-      { name: "MP4 Practice Test", links: [
+      { name: "MP4", links: [
         ["Practice Test", "files/ab/AB_FRQ_Practice_Test_MP4.pdf"],
         ["Solutions", "files/ab/AB_FRQ_Practice_Test_MP4_Solutions.pdf"],
       ] },
-      { name: "MP5 Practice Test", links: [
+      { name: "MP5", links: [
         ["Practice Test", "files/ab/AB_FRQ_Practice_Test_MP5.pdf"],
         ["Solutions", "files/ab/AB_FRQ_Practice_Test_MP5_Solutions.pdf"],
       ] },
@@ -174,36 +171,31 @@ const LINKS = {
 
     // Start here
     start: [
-      { name: "What to Know Before Calculus",
-        about: "The algebra, trig, and function skills you need before the course starts.",
-        url: "files/sheets/What_to_Know_Before_Calculus.pdf" },
-      { name: "Flashcards",
-        about: "Quick recall practice online, with quizzes you can print.",
-        url: "https://pcox44.github.io/flashcards/" },
-      { name: "You Gotta Know Pre-Calc",
-        about: "One page of facts to know before Unit 1.",
-        url: "files/sheets/You_Gotta_Know_Pre_Calculus.pdf" },
-      { name: "You Gotta Know AB",
-        about: "One page of facts to memorize for Units 1 to 8.",
-        url: "files/sheets/You_Gotta_Know_AB.pdf" },
-      { name: "You Gotta Know BC",
-        about: "One page of facts to memorize for the BC topics.",
-        url: "files/sheets/You_Gotta_Know_BC.pdf" },
-      { name: "BC Pre-Skills Packet",
-        about: "Practice with parametric, polar, and series basics before the BC units.",
-        url: "files/bc/BC_Pre-Skills_Packet.pdf" },
-      { name: "BC Pre-Skills Solutions",
-        about: "Worked answers for the Pre-Skills Packet.",
-        url: "files/bc/BC_Pre-Skills_Packet_Solutions.pdf" },
-      { name: "AB Cheat Sheet",
-        about: "Rules and formulas for Units 1 to 8 on two pages.",
-        url: "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf" },
-      { name: "BC Cheat Sheet",
-        about: "Rules and formulas for the BC topics in Units 6 to 10.",
-        url: "files/sheets/BC_Cheat_Sheet_Units_6-10.pdf" },
-      { name: "How to Justify",
-        about: "What to write to earn the points on justify questions.",
-        url: "files/sheets/BC_How_to_Justify_Sheet.pdf" },
+      { name: "Before the course",
+        about: "The algebra, trig, and function skills you need on day one.", links: [
+          ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
+          ["Pre-Skills Packet", "files/bc/BC_Pre-Skills_Packet.pdf"],
+          ["Pre-Skills Solutions", "files/bc/BC_Pre-Skills_Packet_Solutions.pdf"],
+        ] },
+      { name: "Memorize",
+        about: "You Gotta Know sheets: the facts to know cold, one page each.", links: [
+          ["Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
+          ["AB", "files/sheets/You_Gotta_Know_AB.pdf"],
+          ["BC", "files/sheets/You_Gotta_Know_BC.pdf"],
+        ] },
+      { name: "Quiz yourself",
+        about: "The same facts as flashcards, with quizzes you can print.", links: [
+          ["Flashcards", "https://pcox44.github.io/flashcards/"],
+        ] },
+      { name: "Look it up",
+        about: "Cheat sheets: every rule and formula, sorted by unit.", links: [
+          ["AB, Units 1 to 8", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
+          ["BC, Units 6 to 10", "files/sheets/BC_Cheat_Sheet_Units_6-10.pdf"],
+        ] },
+      { name: "Write it up",
+        about: "What to write to earn the points on justify questions.", links: [
+          ["How to Justify", "files/sheets/BC_How_to_Justify_Sheet.pdf"],
+        ] },
     ],
 
     // Units
@@ -306,23 +298,23 @@ const LINKS = {
 
     // Practice FRQ tests
     tests: [
-      { name: "MP1 Practice Test", links: [
+      { name: "MP1", links: [
         ["Practice Test", "files/bc/BC_FRQ_Practice_Test_MP1.pdf"],
         ["Solutions", "files/bc/BC_FRQ_Practice_Test_MP1_Solutions.pdf"],
       ] },
-      { name: "MP2 Practice Test", links: [
+      { name: "MP2", links: [
         ["Practice Test", "files/bc/BC_FRQ_Practice_Test_MP2.pdf"],
         ["Solutions", "files/bc/BC_FRQ_Practice_Test_MP2_Solutions.pdf"],
       ] },
-      { name: "MP3 Practice Test", links: [
+      { name: "MP3", links: [
         ["Practice Test", "files/bc/BC_FRQ_Practice_Test_MP3.pdf"],
         ["Solutions", "files/bc/BC_FRQ_Practice_Test_MP3_Solutions.pdf"],
       ] },
-      { name: "MP4 Practice Test", links: [
+      { name: "MP4", links: [
         ["Practice Test", "files/bc/BC_FRQ_Practice_Test_MP4.pdf"],
         ["Solutions", "files/bc/BC_FRQ_Practice_Test_MP4_Solutions.pdf"],
       ] },
-      { name: "MP5 Practice Test", links: [
+      { name: "MP5", links: [
         ["Practice Test", "files/bc/BC_FRQ_Practice_Test_MP5.pdf"],
         ["Solutions", "files/bc/BC_FRQ_Practice_Test_MP5_Solutions.pdf"],
       ] },
