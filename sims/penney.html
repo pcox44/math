@@ -40,5 +40,6 @@ $('one').onclick=()=>{clearInterval(tm);const[s,y]=flip3(me,cp);let i=0;const en
 $('k').onclick=()=>{clearInterval(tm);let y=0;for(let i=0;i<1000;i++)y+=flip3(me,cp)[1];w[0]+=y;w[1]+=1000-y;say(`You won ${num(y)} of those 1,000 games.`,y>500?'win':'lose');show()};
 $('clr').onclick=()=>{w=[0,0];show()};$('rev').onchange=e=>{if(e.target.checked){cp=A[rint(8)];me=cp;w=[0,0];$('fl').innerHTML='';clearInterval(tm);say(`The computer picks ${cp}. Choose one that beats it.`,'hi');show()}else pick(me)};pick('HHH');
 </script>
+<script src="guide.js"></script>
 </body>
 </html>

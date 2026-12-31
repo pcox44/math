@@ -34,5 +34,6 @@ $('one').onclick=()=>{const k=game(),v=2**k,p=+$('c').value;rec(k);$('fl').inner
 const many=q=>{const a=net;for(let i=0;i<q;i++)rec(game());$('fl').innerHTML='';const d=net-a;say(`${num(q)} games: you ${d>=0?'gained':'lost'} ${usd(Math.abs(d))}.`,d>=0?'win':'lose');show()};$('h').onclick=()=>many(100);$('k').onclick=()=>many(1e4);
 const reset=()=>{n=sum=big=net=0;L=[];C={};st=1;$('fl').innerHTML='';say('Set a price you think is fair, then play.');show()};$('clr').onclick=reset;$('c').oninput=reset;reset();
 </script>
+<script src="guide.js"></script>
 </body>
 </html>

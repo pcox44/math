@@ -38,5 +38,6 @@ $('all').onclick=()=>{clearInterval(tm);if(next>n)fresh();const d=matchMedia('(p
 $('k').onclick=()=>{clearInterval(tm);for(let i=0;i<1000;i++){fresh();while(next<=n)step();log(seat[n]===n)}say(`After ${num(runs)} flights: ${pct(hit/runs)}.`,seat[n]===n?'win':'hi');show()};
 const reset=()=>{clearInterval(tm);n=+$('n').value;runs=hit=0;L=[];fresh();say(`Seat ${n} belongs to the last person. Will they get it?`);show()};$('clr').onclick=reset;$('n').oninput=reset;reset();
 </script>
+<script src="guide.js"></script>
 </body>
 </html>

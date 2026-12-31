@@ -37,5 +37,6 @@ function tick(t){const d=Math.min(50,t-last);last=t;add+=d;if(on&&add>90){add=0;
 $('play').onclick=()=>{on=!on;stats();if(on){say('Watch the bins fill up.','hi');if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}};$('h').onclick=()=>{for(let i=0;i<1000;i++)bins[sum(path())]++;say('1,000 more balls. The dark bars are within 2 standard deviations.','hi');stats();D()};
 function reset(){r=+$('r').value;p=+$('p').value/100;bins=Array(r+1).fill(0);balls=[];on=0;say('Which bin do you think will be fullest?');stats();D()}$('r').oninput=$('p').oninput=reset;$('clr').onclick=reset;$('cv').onchange=D;reset();
 </script>
+<script src="guide.js"></script>
 </body>
 </html>

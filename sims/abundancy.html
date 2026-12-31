@@ -37,5 +37,6 @@ const set=v=>{n=Math.max(1,Math.min(MAX,Math.round(v)||1));$('n').value=n;show()
 $('n').onchange=e=>set(+e.target.value);$('dn').onclick=()=>set(n-1);$('up').onclick=()=>set(n+1);$('pf').onclick=()=>{const p=[6,28,496,8128].find(x=>x>n);p?set(p):say('The next perfect number is 33,550,336. That is past the end of this page.')};$('ab').onclick=()=>find(i=>sig(i)>2*i,'abundant');$('oa').onclick=()=>find(i=>i%2&&sig(i)>2*i,'odd abundant');
 $('N').onchange=e=>{N=+e.target.value;G2()};$('g').onclick=e=>{const[x,,w]=G2.at(e);const i=Math.round((x-34)/(w-44)*N);if(i>=1&&i<=N)set(i)};$('fd').onclick=e=>{const b=e.target.closest('button');if(b)set(+b.dataset.n)};show();
 </script>
+<script src="guide.js"></script>
 </body>
 </html>

@@ -40,5 +40,6 @@ $('one').onclick=()=>{clearInterval(tm);one()};$('all').onclick=()=>{clearInterv
 $('k').onclick=()=>{clearInterval(tm);let h=0;for(let i=0;i<1000;i++){if(mode()){let ok=1;for(let j=0;j<n&&ok;j++)ok=Math.random()<.5;h+=ok}else h+=Math.max(...loops(deal())[1])<=n/2}runs+=1000;hit+=h;fresh();say(`Everyone survived in ${num(h)} of those 1,000 runs.`,h?'win':'lose');show()};
 $('n').onchange=e=>{clearInterval(tm);n=+e.target.value;runs=hit=0;fresh()};$('m').onchange=()=>{clearInterval(tm);runs=hit=0;fresh()};$('lp').onchange=D;fresh();
 </script>
+<script src="guide.js"></script>
 </body>
 </html>

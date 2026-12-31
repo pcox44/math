@@ -35,5 +35,6 @@ $('one').onclick=()=>{ds=room(n);rooms++;hit+=same(ds);tell();show()};$('k').onc
 $('grow').onclick=()=>{ds=[];while(!same(ds)&&ds.length<80)ds.push(rint(365));say(same(ds)?`Person ${ds.length} matched on ${name(ds[ds.length-1])}.`:'80 people and still no match. That almost never happens.','win');C()};
 $('n').oninput=e=>{n=+e.target.value;rooms=hit=0;ds=[];say(`${n} people. What do you think the chance is?`);show()};say('23 people. What do you think the chance is?');show();
 </script>
+<script src="guide.js"></script>
 </body>
 </html>

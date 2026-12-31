@@ -38,5 +38,6 @@ const clear=()=>{x=null;runs=hit=0;L=[]};
 $('a').oninput=e=>{if(hid){hid=false;b=Math.max(b,1)}a=Math.min(+e.target.value,99);if(b<=a)b=a+1;clear();say('Yellow is where your random number wins every time.');show()};$('b').oninput=e=>{hid=false;b=Math.max(+e.target.value,1);if(a>=b)a=b-1;clear();say('Yellow is where your random number wins every time.');show()};
 $('mys').onclick=()=>{do{a=rint(101);b=rint(101)}while(a===b);if(a>b)[a,b]=[b,a];hid=true;clear();say('Two new numbers are hidden. Play and see if you beat 50%.','hi');show()};say('Yellow is where your random number wins every time.');show();
 </script>
+<script src="guide.js"></script>
 </body>
 </html>

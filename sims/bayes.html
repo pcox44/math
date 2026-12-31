@@ -35,5 +35,6 @@ function show(){const q=v(),r=post(q),{U,t,F}=cnt();$('pv').textContent=pct(q.p,
  $('work').textContent=`Out of 1,000 people like this, about ${U} use the drug and ${t} of them test positive. About ${F} of the other ${1000-U} test positive by mistake. ${t} out of ${t+F} positives are users${t+F?', about '+pct(t/(t+F),0):''}. (Counts are rounded. The percent above is exact.)`;$('p').disabled=round>1;$('again').disabled=round>4||r>.9999;A();D()}
 for(const i of['p','s','f'])$(i).oninput=()=>{round=1;prior=null;show()};$('again').onclick=()=>{prior=post(v());round++;show()};$('clr').onclick=()=>{round=1;prior=null;$('p').value=2;$('s').value=95;$('f').value=5;show()};show();
 </script>
+<script src="guide.js"></script>
 </body>
 </html>
