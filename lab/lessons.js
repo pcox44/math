@@ -1,4 +1,4 @@
-// ONE LINE PER TOPIC: [topic number, title, lab, lesson in the AB packets, lesson in the BC packets, extra practice lab]
+// ONE LINE PER TOPIC: [topic number, title, lab, lesson in the AB packets, lesson in the BC packets]
 // To rename a topic or fix a lesson number, change the words between the quotes. "" means it isn't in that course.
 // Lab names are the id's in lab.js. The notes for each lab are in notes.js.
 const UNITS = [
@@ -22,7 +22,7 @@ const UNITS = [
   ] },
   { unit: "2", name: "Differentiation", topics: [
     ["2.1", "AROC and IROC", "aroc", "Lesson 1", "Lesson 1"],
-    ["2.2", "Defining the Derivative", "derivative", "Lessons 2, 3", "Lessons 2, 3", "tangent"],
+    ["2.2", "Defining the Derivative", "derivative", "Lessons 2, 3", "Lessons 2, 3"],
     ["2.3", "Estimating Derivatives", "estimate", "Lesson 4", "Lesson 4"],
     ["2.4", "Differentiability and Continuity", "glue", "Lessons 4, 5", "Lessons 4, 5"],
     ["2.5", "Power Rule", "power", "Lesson 6", "Lesson 6"],
@@ -33,7 +33,7 @@ const UNITS = [
     ["2.10", "Other Trig Derivatives", "trig", "Lesson 10", "Lesson 10"],
   ] },
   { unit: "3", name: "Derivatives - Composite Functions", topics: [
-    ["3.1", "The Chain Rule", "chain", "Lessons 1, 2, 3", "Lesson 1", "shells"],
+    ["3.1", "The Chain Rule", "chain", "Lessons 1, 2, 3", "Lesson 1"],
     ["3.2", "Implicit Differentiation", "implicit", "Lessons 4, 5", "Lesson 2"],
     ["3.3", "Derivatives of Inverse Functions", "inverse", "Lesson 6", "Lesson 3"],
     ["3.4", "Derivatives of Inverse Trig Functions", "invtrig", "Lesson 6", "Lesson 3"],
@@ -67,7 +67,7 @@ const UNITS = [
     ["6.1", "Exploring Accumulations of Change", "accrue", "Lesson 1", "Lesson 1"],
     ["6.2", "Approximating Areas with Riemann Sums", "riemann", "Lesson 2", "Lesson 2"],
     ["6.3", "Summation and Definite Integral Notation", "sigma", "Lesson 3", "Lesson 3"],
-    ["6.4", "The FTC and Accumulation Functions", "accumulation", "Lessons 4, 5", "Lessons 4, 5", "ftcchain"],
+    ["6.4", "The FTC and Accumulation Functions", "accumulation", "Lessons 4, 5", "Lessons 4, 5"],
     ["6.5", "Behavior of Accumulation Functions", "gbehave", "Lesson 6", "Lesson 6"],
     ["6.6", "Properties of Definite Integrals", "props", "Lesson 7", "Lesson 7"],
     ["6.7", "The FTC and Definite Integrals", "ftc2", "Lessons 8, 10", "Lessons 8, 10"],

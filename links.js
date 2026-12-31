@@ -10,30 +10,15 @@ const LINKS = {
   // ==================== AP CALCULUS AB ====================
   ab: {
 
-    // Start here. Each row looks like a unit row. The letter goes in the colored box.
+    // The one row at the top
     start: [
-      { unit: "P", name: "Prep for the Course", links: [
-        ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
-      ] },
-      { unit: "M", name: "Memorize", links: [
-        ["You Gotta Know: Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
-        ["You Gotta Know: AB", "files/sheets/You_Gotta_Know_AB.pdf"],
-        ["Flashcards", "https://pcox44.github.io/flashcards/"],
-      ] },
-      { unit: "S", name: "Study Sheets", links: [
-        ["AB Cheat Sheet, Units 1 to 8", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
-        ["How to Justify", "files/sheets/AB_How_to_Justify_Sheet.pdf"],
-      ] },
-      { unit: "L", name: "Interactive Labs and Notes", links: [
-        ["Unit 1", "ab-lab.html#instant"],
-        ["Unit 2", "ab-lab.html#aroc"],
-        ["Unit 3", "ab-lab.html#chain"],
-        ["Unit 4", "ab-lab.html#context"],
-        ["Unit 5", "ab-lab.html#mvt"],
-        ["Unit 6", "ab-lab.html#accrue"],
-        ["Unit 7", "ab-lab.html#modelde"],
-        ["Unit 8", "ab-lab.html#average"],
-      ] },
+      ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
+      ["You Gotta Know: Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
+      ["You Gotta Know: AB", "files/sheets/You_Gotta_Know_AB.pdf"],
+      ["Flashcards", "https://pcox44.github.io/flashcards/"],
+      ["AB Cheat Sheet", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
+      ["How to Justify", "files/sheets/AB_How_to_Justify_Sheet.pdf"],
+      ["Interactive Labs and Notes", "ab-lab.html"],
     ],
 
     // Units
@@ -45,7 +30,6 @@ const LINKS = {
         ["Practice Solutions", "files/ab/AB_Unit_01_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWceAGi1vKuXTXlc_GkIW7OIO"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=xhKf7v2FU_g"],
-        ["Interactive Lab", "ab-lab.html#instant"],
       ] },
       { unit: "2", name: "Differentiation", links: [
         ["Packet", "files/ab/AB_Unit_02_Packet.pdf"],
@@ -54,7 +38,6 @@ const LINKS = {
         ["Practice Solutions", "files/ab/AB_Unit_02_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfglyGBZU8QK3e_4XkGiqY-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=1_WNBRS2cVg"],
-        ["Interactive Lab", "ab-lab.html#aroc"],
       ] },
       { unit: "3", name: "Derivatives - Composite Functions", links: [
         ["Packet", "files/ab/AB_Unit_03_Packet.pdf"],
@@ -63,7 +46,6 @@ const LINKS = {
         ["Practice Solutions", "files/ab/AB_Unit_03_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdKHyJZAyKEEud_-G-rDyjW"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=MftbWpwHLRI"],
-        ["Interactive Lab", "ab-lab.html#chain"],
       ] },
       { unit: "4", name: "Applications of Derivatives", links: [
         ["Packet", "files/ab/AB_Unit_04_Packet.pdf"],
@@ -72,7 +54,6 @@ const LINKS = {
         ["Practice Solutions", "files/ab/AB_Unit_04_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdLw5vOJOeNwa2PxsWUkICd"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=Fvg6DIpi0LE"],
-        ["Interactive Lab", "ab-lab.html#context"],
       ] },
       { unit: "5", name: "Derivative Analysis", links: [
         ["Packet", "files/ab/AB_Unit_05_Packet.pdf"],
@@ -81,7 +62,6 @@ const LINKS = {
         ["Practice Solutions", "files/ab/AB_Unit_05_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=1Hz2h-AAeM8&list=PLxRSX8UqzWccPUnMBBYdxe2v55eOgQxuj"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=vvwo8VFhDkE"],
-        ["Interactive Lab", "ab-lab.html#mvt"],
       ] },
       { unit: "6", name: "Integration", links: [
         ["Packet", "files/ab/AB_Unit_06_Packet.pdf"],
@@ -90,7 +70,6 @@ const LINKS = {
         ["Practice Solutions", "files/ab/AB_Unit_06_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=cgDBFQ9GkZw&list=PLxRSX8UqzWcegddqpyKxPAzoHvk5pgldg"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=PTmqdPxxdGs"],
-        ["Interactive Lab", "ab-lab.html#accrue"],
       ] },
       { unit: "7", name: "Differential Equations", links: [
         ["Packet", "files/ab/AB_Unit_07_Packet.pdf"],
@@ -99,7 +78,6 @@ const LINKS = {
         ["Practice Solutions", "files/ab/AB_Unit_07_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfPBOfC_I1rWVN87eoPp6Ta"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=RMYYxOnLgQo"],
-        ["Interactive Lab", "ab-lab.html#modelde"],
       ] },
       { unit: "8", name: "Applications of Integration", links: [
         ["Packet", "files/ab/AB_Unit_08_Packet.pdf"],
@@ -108,7 +86,6 @@ const LINKS = {
         ["Practice Solutions", "files/ab/AB_Unit_08_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWccSg2Y2U0E2-xvLPQaXfbK-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=yUWCrbChtAI"],
-        ["Interactive Lab", "ab-lab.html#average"],
       ] },
       { unit: "C", name: "Calculator Skills", links: [
         ["Practice Problems", "files/ab/AB_Calculator_Practice_Problems.pdf"],
@@ -173,37 +150,19 @@ const LINKS = {
   // ==================== AP CALCULUS BC ====================
   bc: {
 
-    // Start here. Each row looks like a unit row. The letter goes in the colored box.
+    // The one row at the top
     start: [
-      { unit: "P", name: "Prep for the Course", links: [
-        ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
-        ["Pre-Skills Packet", "files/bc/BC_Pre-Skills_Packet.pdf"],
-        ["Pre-Skills Solutions", "files/bc/BC_Pre-Skills_Packet_Solutions.pdf"],
-      ] },
-      { unit: "M", name: "Memorize", links: [
-        ["You Gotta Know: Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
-        ["You Gotta Know: AB", "files/sheets/You_Gotta_Know_AB.pdf"],
-        ["You Gotta Know: BC", "files/sheets/You_Gotta_Know_BC.pdf"],
-        ["Flashcards", "https://pcox44.github.io/flashcards/"],
-      ] },
-      { unit: "S", name: "Study Sheets", links: [
-        ["AB Cheat Sheet, Units 1 to 8", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
-        ["BC Cheat Sheet, Units 6 to 10", "files/sheets/BC_Cheat_Sheet_Units_6-10.pdf"],
-        ["How to Justify", "files/sheets/BC_How_to_Justify_Sheet.pdf"],
-      ] },
-      { unit: "L", name: "Interactive Labs and Notes", links: [
-        ["Unit 1", "bc-lab.html#instant"],
-        ["Unit 2", "bc-lab.html#aroc"],
-        ["Unit 3", "bc-lab.html#chain"],
-        ["Unit 4", "bc-lab.html#context"],
-        ["Unit 5", "bc-lab.html#mvt"],
-        ["Unit 6", "bc-lab.html#accrue"],
-        ["Unit 7", "bc-lab.html#modelde"],
-        ["Unit 8", "bc-lab.html#average"],
-        ["Unit 9", "bc-lab.html#paramdef"],
-        ["Unit 10A", "bc-lab.html#series"],
-        ["Unit 10B", "bc-lab.html#center"],
-      ] },
+      ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
+      ["Pre-Skills Packet", "files/bc/BC_Pre-Skills_Packet.pdf"],
+      ["Pre-Skills Solutions", "files/bc/BC_Pre-Skills_Packet_Solutions.pdf"],
+      ["You Gotta Know: Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
+      ["You Gotta Know: AB", "files/sheets/You_Gotta_Know_AB.pdf"],
+      ["You Gotta Know: BC", "files/sheets/You_Gotta_Know_BC.pdf"],
+      ["Flashcards", "https://pcox44.github.io/flashcards/"],
+      ["AB Cheat Sheet", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
+      ["BC Cheat Sheet", "files/sheets/BC_Cheat_Sheet_Units_6-10.pdf"],
+      ["How to Justify", "files/sheets/BC_How_to_Justify_Sheet.pdf"],
+      ["Interactive Labs and Notes", "bc-lab.html"],
     ],
 
     // Units
@@ -215,7 +174,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_01_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWceAGi1vKuXTXlc_GkIW7OIO"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=xhKf7v2FU_g"],
-        ["Interactive Lab", "bc-lab.html#instant"],
       ] },
       { unit: "2", name: "Differentiation", links: [
         ["Packet", "files/bc/BC_Unit_02_Packet.pdf"],
@@ -224,7 +182,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_02_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfglyGBZU8QK3e_4XkGiqY-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=1_WNBRS2cVg"],
-        ["Interactive Lab", "bc-lab.html#aroc"],
       ] },
       { unit: "3", name: "Derivatives - Composite Functions", links: [
         ["Packet", "files/bc/BC_Unit_03_Packet.pdf"],
@@ -233,7 +190,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_03_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdKHyJZAyKEEud_-G-rDyjW"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=MftbWpwHLRI"],
-        ["Interactive Lab", "bc-lab.html#chain"],
       ] },
       { unit: "4", name: "Applications of Derivatives", links: [
         ["Packet", "files/bc/BC_Unit_04_Packet.pdf"],
@@ -242,7 +198,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_04_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdLw5vOJOeNwa2PxsWUkICd"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=Fvg6DIpi0LE"],
-        ["Interactive Lab", "bc-lab.html#context"],
       ] },
       { unit: "5", name: "Derivative Analysis", links: [
         ["Packet", "files/bc/BC_Unit_05_Packet.pdf"],
@@ -251,7 +206,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_05_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=1Hz2h-AAeM8&list=PLxRSX8UqzWccPUnMBBYdxe2v55eOgQxuj"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=vvwo8VFhDkE"],
-        ["Interactive Lab", "bc-lab.html#mvt"],
       ] },
       { unit: "6", name: "Integration", links: [
         ["Packet", "files/bc/BC_Unit_06_Packet.pdf"],
@@ -260,7 +214,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_06_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=cgDBFQ9GkZw&list=PLxRSX8UqzWcegddqpyKxPAzoHvk5pgldg"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=PTmqdPxxdGs"],
-        ["Interactive Lab", "bc-lab.html#accrue"],
       ] },
       { unit: "7", name: "Differential Equations", links: [
         ["Packet", "files/bc/BC_Unit_07_Packet.pdf"],
@@ -269,7 +222,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_07_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcfPBOfC_I1rWVN87eoPp6Ta"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=RMYYxOnLgQo"],
-        ["Interactive Lab", "bc-lab.html#modelde"],
       ] },
       { unit: "8", name: "Applications of Integration", links: [
         ["Packet", "files/bc/BC_Unit_08_Packet.pdf"],
@@ -278,7 +230,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_08_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWccSg2Y2U0E2-xvLPQaXfbK-"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=yUWCrbChtAI"],
-        ["Interactive Lab", "bc-lab.html#average"],
       ] },
       { unit: "9", name: "Parametric and Polar", links: [
         ["Packet", "files/bc/BC_Unit_09_Packet.pdf"],
@@ -287,7 +238,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_09_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/playlist?list=PLxRSX8UqzWcdl-SdkB2e5naj78cQDJ2uZ"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=or54t799MNw"],
-        ["Interactive Lab", "bc-lab.html#paramdef"],
       ] },
       { unit: "10A", name: "Series and Convergence Tests", links: [
         ["Packet", "files/bc/BC_Unit_10A_Packet.pdf"],
@@ -296,7 +246,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_10A_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=cr8QcflluF0&list=PLxRSX8UqzWcfHZ4kGyvTYrdEFw-RhcWJI"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=VZs81fFXnnQ"],
-        ["Interactive Lab", "bc-lab.html#series"],
       ] },
       { unit: "10B", name: "Taylor Series", links: [
         ["Packet", "files/bc/BC_Unit_10B_Packet.pdf"],
@@ -305,7 +254,6 @@ const LINKS = {
         ["Practice Solutions", "files/bc/BC_Unit_10B_Practice_Solutions.pdf"],
         ["Videos by topic", "https://www.youtube.com/watch?v=cr8QcflluF0&list=PLxRSX8UqzWcfHZ4kGyvTYrdEFw-RhcWJI"],
         ["Unit Review Video", "https://www.youtube.com/watch?v=VZs81fFXnnQ"],
-        ["Interactive Lab", "bc-lab.html#center"],
       ] },
       { unit: "C", name: "Calculator Skills", links: [
         ["Packet", "https://drive.google.com/file/d/1VYXf1MmXIzuOTxN_nGDKh0ehGautBbSg/view?usp=drive_link"],
