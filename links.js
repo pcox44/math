@@ -13,8 +13,7 @@ const LINKS = {
     // The one row at the top
     start: [
       ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
-      ["You Gotta Know: Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
-      ["You Gotta Know: AB", "files/sheets/You_Gotta_Know_AB.pdf"],
+      ["You Gotta Know", "files/sheets/You_Gotta_Know_AB_All.pdf"],
       ["Flashcards", "https://pcox44.github.io/flashcards/#ab"],
       ["AB Cheat Sheet", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
       ["How to Justify", "files/sheets/AB_How_to_Justify_Sheet.pdf"],
@@ -155,9 +154,7 @@ const LINKS = {
       ["What to Know Before Calculus", "files/sheets/What_to_Know_Before_Calculus.pdf"],
       ["Pre-Skills Packet", "files/bc/BC_Pre-Skills_Packet.pdf"],
       ["Pre-Skills Solutions", "files/bc/BC_Pre-Skills_Packet_Solutions.pdf"],
-      ["You Gotta Know: Pre-Calc", "files/sheets/You_Gotta_Know_Pre_Calculus.pdf"],
-      ["You Gotta Know: AB", "files/sheets/You_Gotta_Know_AB.pdf"],
-      ["You Gotta Know: BC", "files/sheets/You_Gotta_Know_BC.pdf"],
+      ["You Gotta Know", "files/sheets/You_Gotta_Know_BC_All.pdf"],
       ["Flashcards", "https://pcox44.github.io/flashcards/#bc"],
       ["AB Cheat Sheet", "files/sheets/AB_Cheat_Sheet_Units_1-8.pdf"],
       ["BC Cheat Sheet", "files/sheets/BC_Cheat_Sheet_Units_6-10.pdf"],
@@ -328,7 +325,7 @@ const LINKS = {
 
     // The one row at the top
     start: [
-      ["You Gotta Know: Algebra 2", "files/sheets/You_Gotta_Know_Algebra_2.pdf"],
+      ["You Gotta Know", "files/sheets/You_Gotta_Know_Algebra_2.pdf"],
       ["Algebra 2 Cheat Sheet", "files/sheets/Algebra_2_Cheat_Sheet.pdf"],
       ["Interactive Notes", "algebra2-lab.html"],
       ["Flashcards", "https://pcox44.github.io/flashcards/#algebra2"],
