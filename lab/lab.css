@@ -1,9 +1,11 @@
+@font-face { font-family:MathSup; src:url(mathsup.woff2) format("woff2"); font-weight:100 900; font-display:block; unicode-range:U+02E3,U+02B8,U+0394,U+03A3,U+03B8,U+03BC,U+03C0,U+03C3,U+03B1,U+03B2,U+1D4F,U+1D57,U+1D9C,U+1D43,U+1D47,U+1D50,U+2034,U+2070,U+00B9,U+00B2,U+00B3,U+2074,U+2075,U+2076,U+2077,U+2078,U+2079,U+207A,U+207B,U+207C,U+207D,U+207E,U+207F,U+2080,U+2081,U+2082,U+2083,U+2084,U+2085,U+2086,U+2087,U+2088,U+2089,U+208A,U+208B,U+2099,U+2192,U+221A,U+221B,U+221C,U+221E,U+222A,U+222B,U+2248,U+2260,U+2264,U+2265,U+27E8,U+27E9; } /* exponents and math symbols, from DejaVu Sans */
+body.lab { font-family:MathSup, Archivo, "Helvetica Neue", Arial, sans-serif; }
 /* The interactive labs. Header, fonts and colors come from style.css. */
 .lab { --l:7px; }
 .lab .title h1 { font-size:clamp(1.9rem,4.6vw,3.6rem); } .lab .title p { margin-top:8px; }
 .lab .top { padding-bottom:var(--bar); }
 #wrap { display:grid; background:var(--black); gap:var(--bar); padding:0 var(--bar) var(--bar); scroll-margin-top:0; }
-#wrap button, #wrap select, #wrap input { font:650 1rem Archivo,Arial,sans-serif; color:var(--black); min-height:44px; border:3px solid var(--black); border-radius:0; background:#fff; padding:0 12px; }
+#wrap button, #wrap select, #wrap input { font:650 1rem MathSup,Archivo,Arial,sans-serif; color:var(--black); min-height:44px; border:3px solid var(--black); border-radius:0; background:#fff; padding:0 12px; }
 #wrap button { cursor:pointer; } #wrap :focus-visible { outline:4px solid var(--blue); outline-offset:2px; }
 #wrap p { max-width:68ch; } #wrap [hidden] { display:none !important; } .lab .katex { font-size:1.06em; }
 .lab p:has(.large-op,.op-limits), .lab button:has(.large-op,.op-limits) { line-height:2.7; }

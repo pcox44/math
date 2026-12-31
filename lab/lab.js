@@ -38,7 +38,7 @@ class Plot{constructor(x0,x1,y0,y1,box){Object.assign(this,{x0,x1,y0,y1});const 
  arrow(a,b,x,y,col=R,w=4){const p=this.X(a),q=this.Y(b),u=this.X(x),v=this.Y(y),d=Math.hypot(u-p,v-q);if(d<3)return;const s=Math.min(13,d*.5),g=Math.atan2(v-q,u-p);c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(p,q);c.lineTo(u-Math.cos(g)*s*.7,v-Math.sin(g)*s*.7);c.stroke();c.beginPath();c.moveTo(u,v);c.lineTo(u-s*Math.cos(g-.45),v-s*Math.sin(g-.45));c.lineTo(u-s*Math.cos(g+.45),v-s*Math.sin(g+.45));c.fill()}
  lab(s,x,y,col=K,al='left',dx=10,dy=-10){tx(s,clamp(this.X(x)+dx,this.L+6,this.L+this.w-6),clamp(this.Y(y)+dy,this.T+18,this.T+this.h-6),al,17,col,1)}}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function tx(s,x,y,al='left',sz=15,col=K,halo){c.font=`600 ${sz}px Archivo,Arial,sans-serif`;c.textAlign=al;if(halo){c.strokeStyle='#fff';c.lineWidth=5;c.lineJoin='round';c.strokeText(s,x,y)}c.fillStyle=col;c.fillText(s,x,y)}
+function tx(s,x,y,al='left',sz=15,col=K,halo){c.font=`600 ${sz}px MathSup,Archivo,Arial,sans-serif`;c.textAlign=al;if(halo){c.strokeStyle='#fff';c.lineWidth=5;c.lineJoin='round';c.strokeText(s,x,y)}c.fillStyle=col;c.fillText(s,x,y)}
 const range=(f,a,b,pad=.18)=>{const v=[];for(let i=0;i<=200;i++){const y=f(a+(b-a)*i/200);if(isFinite(y))v.push(y)}if(!v.length)return[-3,3];v.sort((p,q)=>p-q);let lo=v[Math.floor(v.length*.03)],hi=v[Math.floor(v.length*.97)];lo=Math.min(lo,0);hi=Math.max(hi,0);if(hi-lo<.5){lo-=1;hi+=1}const p=(hi-lo)*pad;return[lo-p,hi+p]};
 /* ---------- controls shared by labs ---------- */
 const SL=(k,label,min,max,step,v,fmt)=>({t:'range',k,label,min,max,step,v,fmt}),SE=(k,label,opts,v=0)=>({t:'sel',k,label,opts,v}),CK=(k,label,v,bc)=>({t:'chk',k,label,v,bc}),FX=(v,label='f(x) =')=>({t:'fn',k:'f',label,v});
@@ -1008,6 +1008,6 @@ const hid=()=>location.hash.slice(1),fromHash=()=>E.findIndex(e=>e.id===hid());
 addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&hid()!==cur.id)open(i,false)});
 $('qs').addEventListener('click',e=>{if(e.target.closest('a[href="#note"]')){e.preventDefault();$('note').scrollIntoView({block:'center'});$('note').focus({preventScroll:true})}});
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;size()}});
-const h0=fromHash();open(h0>=0?h0:E[store.get('last.'+course,0)]?store.get('last.'+course,0):0,h0<0);document.fonts?.ready.then(()=>draw());
+const h0=fromHash();open(h0>=0?h0:E[store.get('last.'+course,0)]?store.get('last.'+course,0):0,h0<0);document.fonts?.load('600 16px MathSup','²⁸').then(()=>draw(),()=>{});document.fonts?.ready.then(()=>draw());
 self.LAB={L,E,st,open,draw,byId,parse,integ,mix,UNITS,ALLIDS,get cur(){return cur}};
 }

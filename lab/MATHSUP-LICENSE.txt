@@ -1,0 +1,2 @@
+mathsup.woff2 is a small subset of DejaVu Sans Bold (https://dejavu-fonts.github.io), used for exponents and math symbols.
+DejaVu fonts are free to use, copy, and modify under the Bitstream Vera and DejaVu license.
