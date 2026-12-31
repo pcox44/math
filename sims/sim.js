@@ -1,0 +1,11 @@
+// Shared helpers for the simulations
+const $=i=>document.getElementById(i),R='#d9201f',B='#1769b5',Y='#ffce2e',K='#161412',W='#fff',G='#dedcd8',rint=n=>Math.floor(Math.random()*n),pct=(x,d=1)=>(100*x).toFixed(d)+'%',num=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const say=(t,k='')=>{const s=$('say');s.textContent=t;s.className=k};
+/* a canvas that fits its box. draw(c, w, h) runs again whenever the size changes */
+function board(id,ratio,draw,min=220,max=560){const v=$(id),c=v.getContext('2d');let w=0,h=0;const paint=()=>{if(!w)return;const r=Math.min(3,devicePixelRatio||1);c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);draw(c,w,h)},fit=()=>{const n=v.clientWidth;if(!n)return;w=n;h=Math.round(Math.max(min,Math.min(max,w*ratio)));const r=Math.min(3,devicePixelRatio||1);v.width=w*r;v.height=h*r;v.style.height=h+'px';paint()};new ResizeObserver(()=>{if(v.clientWidth!==w)fit()}).observe(v);fit();document.fonts?.ready.then(paint);paint.at=e=>{const b=v.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top,w,h]};return paint}
+function txt(c,s,x,y,size=14,col=K,al='center',wt=650){c.font=`${wt} ${size}px Archivo,Arial,sans-serif`;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)}
+/* running percent over many tries, with a dashed line at the true chance */
+function runline(c,w,h,data,target,label){const l=44,t=12,b=h-26,r=w-10,Yy=v=>b-(b-t)*v;c.lineWidth=1;for(const v of[0,.25,.5,.75,1]){c.strokeStyle=G;c.beginPath();c.moveTo(l,Yy(v));c.lineTo(r,Yy(v));c.stroke();txt(c,v*100+'%',l-6,Yy(v)+4,12,K,'right')}
+ for(const[tv,col]of[].concat(target===undefined?[]:Array.isArray(target)?target:[[target,K]])){c.setLineDash([7,6]);c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.moveTo(l,Yy(tv));c.lineTo(r,Yy(tv));c.stroke();c.setLineDash([])}
+ for(const[d,col]of data){if(!d.length)continue;const st=Math.max(1,Math.floor(d.length/600));c.strokeStyle=col;c.lineWidth=3.5;c.lineJoin='round';c.beginPath();for(let i=0;i<d.length;i+=st)c.lineTo(l+(r-l)*(d.length<2?0:i/(d.length-1)),Yy(d[i]));c.lineTo(r,Yy(d[d.length-1]));c.stroke();c.fillStyle=col;c.beginPath();c.arc(r-1,Yy(d[d.length-1]),5,0,7);c.fill()}
+ txt(c,label||'tries so far',(l+r)/2,h-7,12.5)}

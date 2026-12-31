@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Birthday Problem | Mr. Cox's Math Stuff</title>
+<meta name="description" content="How many people do you need in a room before two of them probably share a birthday?">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--r); --on:#fff; }</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>The Birthday Problem</h1><p>How many people do you need in a room before two of them probably share a birthday?</p></header>
+<div class="app"><aside class="panel">
+<label>People in the room<output id="nv"></output><input type="range" id="n" min="2" max="80" value="23"></label>
+<div class="row"><button id="one" class="main">Fill a room</button><button id="k">Fill 1,000 rooms</button></div>
+<button id="grow">Add people until there's a match</button>
+<div class="nums"><div class="y"><b id="ex"></b>true chance of a match</div><div class="b"><b id="pc">–</b>of your rooms had a match</div><div><b id="pr"></b>pairs of people</div><div><b id="rm">0</b>rooms so far</div></div>
+</aside><main class="stage">
+<div id="say" role="status"></div><canvas id="cal" role="img" aria-label="The days of the year, with a mark on every birthday"></canvas><canvas id="cv" role="img" aria-label="Chance of a match for each number of people"></canvas>
+</main></div>
+<section class="ideas"><div><h2>What's going on</h2>
+<p>The question isn't whether someone shares <em>your</em> birthday. It's whether any two people match, and there are a lot of pairs. With 23 people there are 253 pairs.</p><p>It's easier to find the chance of no match. The 2nd person misses the first birthday with chance 364/365, the 3rd misses both with chance 363/365, and so on. Multiply those and subtract from 1.</p><p>This uses 365 equally likely days. Real birthdays bunch up a little, which makes a match slightly more likely.</p></div>
+<div><h2>Try this</h2><ol><li>Guess the number of people for a 50% chance. Then find it.</li><li>How many people for 99%? Is it as many as you thought?</li><li>Try it with your class. Then compare with the graph.</li><li>How many pairs are there with n people?</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+let n=23,ds=[],rooms=0,hit=0;
+const MON=[31,28,31,30,31,30,31,31,30,31,30,31],NM='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),P=[0,0];{let q=1;for(let i=2;i<=80;i++){q*=(366-i)/365;P[i]=1-q}}
+const name=d=>{let m=0;while(d>=MON[m])d-=MON[m++];return NM[m]+' '+(d+1)},same=a=>new Set(a).size<a.length,room=k=>Array.from({length:k},()=>rint(365));
+const C=board('cal',.42,(c,w,h)=>{const l=36,s=Math.min((w-l)/31,h/12),ct={};ds.forEach(d=>ct[d]=(ct[d]||0)+1);let d=0;for(let m=0;m<12;m++){txt(c,NM[m],l-8,m*s+s*.72,Math.min(14,s*.72),K,'right');for(let i=0;i<MON[m];i++,d++){c.fillStyle=ct[d]>1?R:ct[d]?B:'#e6e3df';c.fillRect(l+i*s+s*.07,m*s+s*.07,s*.86,s*.86);if(ct[d]>1)txt(c,ct[d],l+i*s+s/2,m*s+s*.76,s*.7,W)}}},110,360);
+const V=board('cv',.38,(c,w,h)=>{const l=44,b=h-36,t=10,r=w-10,X=i=>l+(r-l)*i/80,Z=v=>b-(b-t)*v;for(const v of[0,.25,.5,.75,1]){c.strokeStyle=v===.5?K:G;c.lineWidth=v===.5?2:1;c.beginPath();c.moveTo(l,Z(v));c.lineTo(r,Z(v));c.stroke();txt(c,v*100+'%',l-6,Z(v)+4,12,K,'right')}for(let i=0;i<=80;i+=10)txt(c,i,X(i),b+15,11.5);c.strokeStyle=B;c.lineWidth=5;c.beginPath();for(let i=1;i<=80;i++)c.lineTo(X(i),Z(P[i]));c.stroke();c.fillStyle=Y;c.strokeStyle=K;c.lineWidth=3;c.beginPath();c.arc(X(n),Z(P[n]),9,0,7);c.fill();c.stroke();txt(c,'people in the room',(l+r)/2,h-6,12)},180,300);
+function show(){$('nv').textContent=n;$('n').value=n;$('ex').textContent=pct(P[n]);$('pc').textContent=rooms?pct(hit/rooms):'–';$('pr').textContent=num(n*(n-1)/2);$('rm').textContent=num(rooms);C();V()}
+const tell=()=>{const d=ds.filter((x,i)=>ds.indexOf(x)<i),u=[...new Set(d)];say(u.length?`Match on ${u.slice(0,3).map(name).join(', ')}${u.length>3?` and ${u.length-3} more`:''}.`:`${ds.length} people and no match.`,u.length?'win':'hi')};
+$('one').onclick=()=>{ds=room(n);rooms++;hit+=same(ds);tell();show()};$('k').onclick=()=>{let h=0;for(let i=0;i<1000;i++){ds=room(n);h+=same(ds)}rooms+=1000;hit+=h;say(`${num(h)} of those 1,000 rooms had a match.`,'hi');show()};
+$('grow').onclick=()=>{ds=[];while(!same(ds)&&ds.length<80)ds.push(rint(365));say(same(ds)?`Person ${ds.length} matched on ${name(ds[ds.length-1])}.`:'80 people and still no match. That almost never happens.','win');C()};
+$('n').oninput=e=>{n=+e.target.value;rooms=hit=0;ds=[];say(`${n} people. What do you think the chance is?`);show()};say('23 people. What do you think the chance is?');show();
+</script>
+</body>
+</html>

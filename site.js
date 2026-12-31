@@ -8,7 +8,9 @@
 
   if (page === 'cool') {
     const tones = ['#ffce2e', '#fff', '#1769b5', '#d9201f', '#fff', '#ffce2e'];
-    main.innerHTML = `<div class="projects">${data.map((p, i) => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; return `<a ${open(p.url)}><div class="pic" style="--t:${t}">${p.picture === 'tarsier' ? '<img src="qu0x.webp" alt="">' : picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; }).join('')}</div>`;
+    let i = 0;
+    const card = p => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; i++; return `<a ${open(p.url)}${p.picture === 'tarsier' ? ' class="lead"' : ''}><div class="pic" style="--t:${t}">${p.picture === 'tarsier' ? '<img src="qu0x.webp" alt="">' : picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; };
+    main.innerHTML = data.map(g => section(safe(g.section), `<div class="projects">${g.cards.map(card).join('')}</div>`)).join('');
     return;
   }
   if (!data.units) { main.innerHTML = '<div class="blank"><p>Coming soon.</p><i></i><i></i><i></i><i></i></div>'; return; }
@@ -43,6 +45,17 @@
     if (kind === 'grid') for (let i = 0; i < 60; i++) { const n = i + 1; rect((i % 10) * 24, Math.floor(i / 10) * 25, 24, 25, n % 15 === 0 ? K : n % 3 === 0 ? R : n % 5 === 0 ? B : n % 2 ? W : Y, K, 2); }
     if (kind === 'life') { for (let i = 0; i <= 12; i++) line(i * 20, 0, i * 20, 150, '#c9c5c0', 1.5); for (let j = 0; j < 8; j++) line(0, j * 20 + 5, 240, j * 20 + 5, '#c9c5c0', 1.5); [[2, 1], [3, 2], [1, 3], [2, 3], [3, 3], [8, 2], [9, 2], [8, 3], [9, 3], [6, 5], [7, 5], [8, 5]].forEach(([x, y], i) => rect(x * 20, y * 20 + 5, 20, 20, i < 5 ? R : i < 9 ? B : K, K, 2)); }
     if (kind === 'fern') { let x = 0, y = 0, d = ''; for (let i = 0; i < 2600; i++) { const p = rnd(); [x, y] = p < .01 ? [0, .16 * y] : p < .86 ? [.85 * x + .04 * y, -.04 * x + .85 * y + 1.6] : p < .93 ? [.2 * x - .26 * y, .23 * x + .22 * y + 1.6] : [-.15 * x + .28 * y, .26 * x + .24 * y + .44]; d += `M${(18 + y * 21).toFixed(1)} ${(75 - x * 21).toFixed(1)}h1.5`; } r.push(`<path d="${d}" stroke="${ink}" stroke-width="1.5"/>`); }
+    const word = (t, x, y, q, f) => r.push(`<text x="${x}" y="${y}" font-family="Archivo,Arial" font-weight="850" font-size="${q}" text-anchor="middle" fill="${f}">${t}</text>`);
+    if (kind === 'monty') [0, 1, 2].forEach(i => { rect(27 + i * 66, 24, 54, 104, i === 1 ? '#e6e3df' : i ? Y : B); if (i !== 1) dot(71 + i * 66, 78, 4, K); word(['1', '', '?'][i], 54 + i * 66, 72, 38, i ? K : W); if (i === 1) { dot(120, 92, 15, W, K, 4); line(109, 80, 104, 66, K); line(131, 80, 136, 66, K); dot(115, 90, 2.5, K); dot(125, 90, 2.5, K); } });
+    if (kind === 'penney') ['H', 'T', 'H', 'T', 'H', 'H'].forEach((q, i) => { const x = 54 + (i % 3) * 66, y = 42 + Math.floor(i / 3) * 66; dot(x, y, 27, i > 2 ? q === 'T' ? B : R : q === 'H' ? Y : W, K, 5); word(q, x, y + 11, 31, i > 2 ? W : K); });
+    if (kind === 'bet') [28, 128].forEach((x, i) => { rect(x, 40, 84, 70, i ? Y : W, K, 5); r.push(`<path d="M${x} 40l42 38l42-38" stroke="${K}" stroke-width="5"/>`); word(i ? '?' : '7', x + 42, 104, 26, K); });
+    if (kind === 'plane') for (let i = 0; i < 24; i++) { const a = i % 6, b = Math.floor(i / 6), bad = [2, 9, 15].includes(i); rect(24 + a * 33, 14 + b * 29 + (b > 1 ? 12 : 0), 26, 22, i === 23 ? Y : bad ? R : B, K, 3); }
+    if (kind === 'boxes') { for (let i = 0; i < 15; i++) rect(20 + (i % 5) * 42, 16 + Math.floor(i / 5) * 42, 33, 33, [1, 8, 10].includes(i) ? Y : i % 2 ? W : B, K, 4); r.push(`<path d="M80 33L160 75L38 118" stroke="${R}" stroke-width="6" stroke-linejoin="round"/>`); }
+    if (kind === 'bayes') for (let i = 0; i < 60; i++) { rect(15 + (i % 12) * 17.8, 31 + Math.floor(i / 12) * 18, 14, 14, i < 3 ? R : i < 11 ? Y : W, K, 2.5); }
+    if (kind === 'cal') { rect(40, 22, 160, 112, W, K, 5); rect(40, 22, 160, 26, R, K, 5); for (let i = 0; i < 21; i++) rect(52 + (i % 7) * 20, 60 + Math.floor(i / 7) * 23, 14, 15, [4, 16].includes(i) ? Y : '#dedcd8', K, i === 4 || i === 16 ? 3 : 0); }
+    if (kind === 'galton') { for (let j = 0; j < 4; j++) for (let i = 0; i <= j; i++) dot(120 + (i - j / 2) * 27, 14 + j * 16, 4, ink); [8, 24, 48, 62, 48, 24, 8].forEach((h, i) => rect(26 + i * 27, 142 - h, 26, h, i === 3 ? R : B, K, 3)); dot(133, 70, 8, W, K, 4); }
+    if (kind === 'double') [6, 12, 24, 48, 96].forEach((h, i) => { rect(18 + i * 42, 136 - h, 34, h, [R, B, K, B, R][i], K, 3); word('$' + 2 ** (i + 1), 35 + i * 42, 128 - h, 17, ink); });
+    if (kind === 'abund') { const sig = n => { let s = 0; for (let d = 1; d <= n; d++) if (n % d === 0) s += d; return s; }; line(10, 75, 230, 75, ink, 3); for (let n = 1; n <= 60; n++) { const q = sig(n) / n; dot(8 + n * 3.7, 140 - (q - 1) * 65, q === 2 ? 8 : 4.5, q === 2 ? Y : q > 2 ? R : light ? B : W, K, q === 2 ? 4 : 0); } }
     if (kind === 'floor') for (let i = 0; i < 24; i++) for (let j = 0; j < 15; j++) if (Math.floor((i + 1) * 3 / (j + 1)) % 2) r.push(`<path d="M${i * 10} ${j * 10}h10v10h-10z" fill="${ink}"/>`);
     return `<svg viewBox="0 0 240 150" aria-hidden="true" fill="none">${r.join('')}</svg>`;
   }

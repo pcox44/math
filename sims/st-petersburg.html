@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. Petersburg Paradox | Mr. Cox's Math Stuff</title>
+<meta name="description" content="Flip until you get tails. The prize starts at $2 and doubles with every heads. How much would you pay to play?">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--r); --on:#fff; }.flips{display:flex;flex-wrap:wrap;gap:6px;min-height:46px}.flips i{font-style:normal;font-weight:850;width:46px;height:46px;border-radius:50%;border:4px solid var(--k);display:grid;place-items:center;background:var(--y)}.flips i.T{background:#fff}</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>St. Petersburg Paradox</h1><p>Flip until you get tails. The prize starts at $2 and doubles with every heads. How much would you pay to play?</p></header>
+<div class="app"><aside class="panel">
+<label>Price per game<output id="cv"></output><input type="range" id="c" min="2" max="50" value="10"></label>
+<div class="row"><button id="one" class="main">Play once</button><button id="h">Play 100</button><button id="k">Play 10,000</button></div>
+<div class="nums"><div><b id="g">0</b>games</div><div class="y"><b id="av">–</b>average prize</div><div><b id="mx">–</b>biggest prize</div><div id="nb"><b id="nt">$0</b>your money</div></div>
+<button id="clr">Start over</button>
+</aside><main class="stage">
+<div id="say" role="status"></div><div class="flips" id="fl"></div><h3>Average prize so far</h3><canvas id="a" role="img" aria-label="Average prize after each game"></canvas><h3>How often each prize came up</h3><canvas id="b" role="img" aria-label="Count of each prize"></canvas>
+</main></div>
+<section class="ideas"><div><h2>What's going on</h2>
+<p>The expected value is ½·$2 + ¼·$4 + ⅛·$8 + … = $1 + $1 + $1 + … It never stops, so the expected prize is infinite.</p><p>By that math you should pay any price to play. Almost nobody would pay even $20. That's the paradox, and people have argued about it since 1713.</p><p>The average is pulled up by giant prizes that almost never happen. Half the time you win only $2. In the long run the average keeps creeping up, but very slowly.</p><p>Real casinos can't pay forever. If the bank has about $1 million, the game is only worth about $20.</p></div>
+<div><h2>Try this</h2><ol><li>Decide on a fair price before you play. Would you change it after 100 games?</li><li>Play 10,000 games. Look for jumps in the average. What causes them?</li><li>What percent of games pay $4 or less?</li><li>If the game stops after 10 flips no matter what, what is the expected prize?</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+let n=0,sum=0,big=0,net=0,L=[],C={},st=1;const usd=x=>(x<0?'−$':'$')+num(Math.abs(x));
+const game=()=>{let k=1;while(Math.random()<.5)k++;return k};
+function rec(k){const v=2**k;n++;sum+=v;big=Math.max(big,v);net+=v-+$('c').value;C[k]=(C[k]||0)+1;if(n%st===0)L.push([n,sum/n]);if(L.length>1500){L=L.filter((_,i)=>i%2);st*=2}}
+const A=board('a',.36,(c,w,h)=>{const l=46,b=h-26,t=12,r=w-10,top=Math.max(20,...L.map(q=>q[1]))*1.08,X=i=>l+(r-l)*(n>1?(i-1)/(n-1):0),Z=v=>b-(b-t)*v/top,s=[5,10,20,50,100,200,500,1000,5000,20000,1e5,1e6,1e7].find(q=>top/q<=5)||1e8;for(let v=0;v<=top;v+=s){c.strokeStyle=G;c.lineWidth=1;c.beginPath();c.moveTo(l,Z(v));c.lineTo(r,Z(v));c.stroke();txt(c,'$'+num(v),l-6,Z(v)+4,12,K,'right')}const P=+$('c').value;c.setLineDash([7,6]);c.strokeStyle=B;c.lineWidth=2.5;c.beginPath();c.moveTo(l,Z(P));c.lineTo(r,Z(P));c.stroke();c.setLineDash([]);c.strokeStyle=R;c.lineWidth=3.5;c.lineJoin='round';c.beginPath();L.forEach(q=>c.lineTo(X(q[0]),Z(q[1])));if(n)c.lineTo(X(n),Z(sum/n));c.stroke();txt(c,'games. The dashed line is the price you pay.',(l+r)/2,h-7,12.5)},170,290);
+const D=board('b',.3,(c,w,h)=>{const m=Math.max(10,...Object.keys(C).map(Number)),s=w/m,b=h-24,q=Math.max(1,...Object.values(C));for(let k=1;k<=m;k++){const v=C[k]||0,z=(b-20)*v/q;c.fillStyle=k%2?R:B;c.fillRect((k-1)*s+2,b-z,s-4,z);if(v)txt(c,num(v),(k-.5)*s,b-z-5,Math.min(12,s*.3));const p=2**k;txt(c,p>=1e6?'$'+Math.round(p/1e6)+'M':p>=1e4?'$'+Math.round(p/1e3)+'K':'$'+p,(k-.5)*s,h-7,Math.min(13,s*.3))}c.strokeStyle=K;c.lineWidth=3;c.beginPath();c.moveTo(0,b);c.lineTo(w,b);c.stroke()},140,250);
+function show(){$('cv').textContent=usd(+$('c').value);$('g').textContent=num(n);$('av').textContent=n?'$'+(sum/n).toFixed(2):'–';$('mx').textContent=n?usd(big):'–';$('nt').textContent=usd(net);$('nb').className=net<0?'r':'';A();D()}
+$('one').onclick=()=>{const k=game(),v=2**k,p=+$('c').value;rec(k);$('fl').innerHTML=Array.from({length:k},(_,i)=>`<i class="${i<k-1?'H':'T'}">${i<k-1?'H':'T'}</i>`).join('');say(`You paid ${usd(p)} and won ${usd(v)}.`,v>p?'win':v<p?'lose':'hi');show()};
+const many=q=>{const a=net;for(let i=0;i<q;i++)rec(game());$('fl').innerHTML='';const d=net-a;say(`${num(q)} games: you ${d>=0?'gained':'lost'} ${usd(Math.abs(d))}.`,d>=0?'win':'lose');show()};$('h').onclick=()=>many(100);$('k').onclick=()=>many(1e4);
+const reset=()=>{n=sum=big=net=0;L=[];C={};st=1;$('fl').innerHTML='';say('Set a price you think is fair, then play.');show()};$('clr').onclick=reset;$('c').oninput=reset;reset();
+</script>
+</body>
+</html>

@@ -9,8 +9,9 @@
 - `style.css`: colors and layout for every page
 - `site.js`: builds the pages from `links.js` (you shouldn't need to change this)
 - `index.html`: the home page
-- `ab-lab.html`, `bc-lab.html`, `algebra2-lab.html`: the interactive labs, one page per course
-- `lab/lessons.js`: one line per topic, with its lab and lesson numbers (edit this to rename a topic or fix a number)
-- `lab/notes.js`: the notes box in each lab, one line per bullet
-- `lab/a2/`: the lessons, notes, and labs for Algebra 2
-- `lab/lab.js`: the labs and their quick checks
+- `ab-lab.html`, `bc-lab.html`, `algebra2-lab.html`: Interactive Notes, one page per course
+- `lab/lessons.js`: one line per topic, with its lesson numbers (edit this to rename a topic or fix a number)
+- `lab/notes.js`: the notes box for each topic, one line per bullet
+- `lab/a2/`: the same files for Algebra 2
+- `lab/lab.js`: the graphs and quick checks
+- `sims/`: the probability and number simulations

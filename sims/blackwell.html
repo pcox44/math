@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackwell's Bet | Mr. Cox's Math Stuff</title>
+<meta name="description" content="Two envelopes hold two different numbers. You see one. Can you guess which is bigger more than half the time?">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--b); --on:#fff; }.env{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--k);padding:10px}.env div{background:#fff;padding:16px;text-align:center;font-weight:600}.env b{display:block;font-size:2.6rem;font-weight:850;line-height:1.1}.env .o{background:var(--b);color:#fff}.env .y{background:var(--y)}</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>Blackwell's Bet</h1><p>Two envelopes hold two different numbers. You see one. Can you guess which is bigger more than half the time?</p></header>
+<div class="app"><aside class="panel">
+<h3>The hidden numbers</h3>
+<label>Smaller number<output id="av"></output><input type="range" id="a" min="0" max="99" value="40"></label>
+<label>Bigger number<output id="bv"></output><input type="range" id="b" min="1" max="100" value="65"></label>
+<div class="row"><button id="one" class="main">Play one round</button><button id="k">Play 1,000 rounds</button></div>
+<div class="nums"><div class="y"><b id="ex"></b>true chance of winning</div><div class="b"><b id="pc">–</b>you won</div><div class="wide"><b id="rn">0</b>rounds</div></div>
+<button id="mys">Hide two new numbers from me</button>
+</aside><main class="stage">
+<div id="say" role="status"></div><div class="env" id="env"></div><canvas id="ln" role="img" aria-label="Number line with both numbers and your random number"></canvas><canvas id="g" role="img" aria-label="Percent of rounds won"></canvas>
+</main></div>
+<section class="ideas"><div><h2>What's going on</h2>
+<p>One envelope is opened at random. With no plan, guessing "this is the bigger one" wins half the time, no matter what the numbers are.</p><p>The trick: before you look, pick your own random number. Pretend it is the hidden number. If your number is bigger than the one you see, say the hidden one is bigger. If it's smaller, say the one you see is bigger.</p><p>If your random number is below both or above both, you win half the time. If it lands <em>between</em> them, you win every time. So your chance is ½ + ½ · P(it lands between).</p><p>The numbers here go from 0 to 100, but it works for any two different numbers if your random number can land anywhere. David Blackwell showed this in 1951. He was the first Black member of the National Academy of Sciences.</p></div>
+<div><h2>Try this</h2><ol><li>Move the two numbers far apart, then close together. What happens to your chance?</li><li>Find two numbers that give you exactly a 75% chance.</li><li>Play one round at a time. Name the case each time: below both, between, or above both.</li><li>Hide the numbers from yourself. Can you still beat 50%?</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+let a=40,b=65,x=null,up=0,runs=0,hit=0,L=[],hid=false;
+const play=()=>{const s=Math.random()<.5?a:b,t=Math.random()*100,keep=t<s;return{s,t,ok:keep?s===b:s===a,keep}};
+const N=board('ln',.24,(c,w,h)=>{const l=26,r=w-26,y=h*.6,X=v=>l+(r-l)*v/100;if(!hid||x){c.fillStyle=Y;c.fillRect(X(a),y-20,X(b)-X(a),40)}c.strokeStyle=K;c.lineWidth=5;c.beginPath();c.moveTo(l,y);c.lineTo(r,y);c.stroke();for(let v=0;v<=100;v+=20){c.lineWidth=3;c.beginPath();c.moveTo(X(v),y-7);c.lineTo(X(v),y+7);c.stroke();txt(c,v,X(v),y+38,13)}if(!hid||x)for(const[v,q]of[[a,B],[b,B]]){c.fillStyle=q;c.strokeStyle=K;c.lineWidth=3;c.beginPath();c.arc(X(v),y,11,0,7);c.fill();c.stroke();txt(c,v,X(v),y-26,16,B,'center',850)}if(x){c.strokeStyle=R;c.lineWidth=5;c.beginPath();c.moveTo(X(x.t),y-30);c.lineTo(X(x.t),y+24);c.stroke();txt(c,'yours: '+x.t.toFixed(1),Math.max(50,Math.min(w-50,X(x.t))),y-46>14?y-46:14,14,R,'center',800)}},125,190);
+const D=board('g',.3,(c,w,h)=>runline(c,w,h,[[L,B]],hid?[[.5,G]]:[[.5,'#9a958f'],[.5+(b-a)/200,K]],'rounds so far'),150,250);
+function show(){$('av').textContent=hid?'?':a;$('bv').textContent=hid?'?':b;$('a').value=hid?0:a;$('b').value=hid?100:b;$('ex').textContent=hid?'over 50%':pct(.5+(b-a)/200);$('pc').textContent=runs?pct(hit/runs):'–';$('rn').textContent=num(runs);$('env').innerHTML=x?`<div class="o"><b>${x.s}</b>opened</div><div class="${x.ok?'y':''}"><b>${x.s===a?b:a}</b>was hidden</div>`:'<div><b>?</b>envelope 1</div><div><b>?</b>envelope 2</div>';N();D()}
+const log=o=>{runs++;hit+=o.ok;if(L.length<20000)L.push(hit/runs)};
+$('one').onclick=()=>{x=play();log(x);const w=x.t>a&&x.t<b?'It landed between them, so you had to win.':x.t<=a?'It was below both.':'It was above both.';say(`You saw ${x.s} and your random number was ${x.t.toFixed(1)}, so you said the ${x.keep?'one you saw':'hidden one'} is bigger. ${x.ok?'Right!':'Wrong.'} ${w}`,x.ok?'win':'lose');show()};
+$('k').onclick=()=>{let h=0;for(let i=0;i<1000;i++){const o=play();h+=o.ok;log(o)}x=null;say(`You won ${num(h)} of those 1,000 rounds.`,'hi');show()};
+const clear=()=>{x=null;runs=hit=0;L=[]};
+$('a').oninput=e=>{if(hid){hid=false;b=Math.max(b,1)}a=Math.min(+e.target.value,99);if(b<=a)b=a+1;clear();say('Yellow is where your random number wins every time.');show()};$('b').oninput=e=>{hid=false;b=Math.max(+e.target.value,1);if(a>=b)a=b-1;clear();say('Yellow is where your random number wins every time.');show()};
+$('mys').onclick=()=>{do{a=rint(101);b=rint(101)}while(a===b);if(a>b)[a,b]=[b,a];hid=true;clear();say('Two new numbers are hidden. Play and see if you beat 50%.','hi');show()};say('Yellow is where your random number wins every time.');show();
+</script>
+</body>
+</html>

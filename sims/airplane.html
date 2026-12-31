@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airplane Seats | Mr. Cox's Math Stuff</title>
+<meta name="description" content="The first person on a full plane sits in a random seat. What is the chance the last person gets their own?">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--b); --on:#fff; }</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>Airplane Seats</h1><p>The first person on a full plane sits in a random seat. What is the chance the last person gets their own?</p></header>
+<div class="app"><aside class="panel">
+<label>Seats on the plane<output id="nv"></output><input type="range" id="n" min="2" max="100" value="36"></label>
+<div class="row"><button id="one">Board one person</button><button id="all" class="main">Board everyone</button></div>
+<div class="row"><button id="k">Fly 1,000 times</button><button id="clr">Start over</button></div>
+<div class="nums"><div><b id="fl">0</b>flights</div><div class="y"><b id="pc">–</b>last person got their own seat</div></div>
+<div class="key"><span><i style="background:var(--b)"></i>own seat</span><span><i style="background:var(--r)"></i>wrong seat</span><span><i style="background:var(--y)"></i>last person's seat</span></div>
+</aside><main class="stage">
+<div id="say" role="status"></div><canvas id="plane" role="img" aria-label="Seats on the plane"></canvas><canvas id="line" role="img" aria-label="Percent of flights where the last person got their own seat"></canvas>
+</main></div>
+<section class="ideas"><div><h2>What's going on</h2>
+<p>Everyone has an assigned seat. Person 1 ignores theirs and picks at random. After that, each person takes their own seat if it is open, or a random open seat if it is not.</p><p>The answer is 1/2, for any plane with at least 2 seats. Look at which seat is left at the end. It is always either seat 1 or the last person's seat. Nobody in between can leave their own seat empty.</p><p>Every time someone picks at random, seat 1 and the last seat are equally likely to be picked. So it's a coin flip which one gets taken first.</p></div>
+<div><h2>Try this</h2><ol><li>Make a guess before you run it. Most people say the chance is close to 0.</li><li>Work out a 2-seat plane by hand, then a 3-seat plane.</li><li>Change the number of seats. What happens to the percent?</li><li>Board one person at a time. When does the mess end for good?</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+let n=36,seat=[],next=1,runs=0,hit=0,L=[],tm=0;
+const fresh=()=>{seat=Array(n+1).fill(0);next=1};
+function step(){const p=next++,open=[];if(p>1&&!seat[p]){seat[p]=p;return p}for(let i=1;i<=n;i++)if(!seat[i])open.push(i);const s=open[rint(open.length)];seat[s]=p;return s}
+function log(ok){runs++;hit+=ok;if(L.length<20000)L.push(hit/runs)}
+const drawP=board('plane',.55,(c,w,h)=>{const rows=Math.ceil(n/6)<8?4:6,cols=Math.ceil(n/rows),s=Math.min((w-10)/cols,(h-30)/(rows+.6)),x0=(w-s*cols)/2,y0=(h-s*(rows+.6))/2;for(let i=1;i<=n;i++){const a=Math.floor((i-1)/rows),b=(i-1)%rows,x=x0+a*s,y=y0+(b+(b>=rows/2?.6:0))*s,p=seat[i];c.fillStyle=p?p===i?B:R:i===n?Y:W;c.strokeStyle=K;c.lineWidth=Math.max(2,s*.07);c.beginPath();c.rect(x+s*.08,y+s*.08,s*.84,s*.84);c.fill();c.stroke();if(i===n){c.strokeStyle=Y;c.lineWidth=Math.max(2,s*.08);c.strokeRect(x+s*.18,y+s*.18,s*.64,s*.64)}txt(c,p||i,x+s/2,y+s*.62,s*.34,p?W:i===n?K:'#8a857f')}},150,430);
+const drawL=board('line',.3,(c,w,h)=>runline(c,w,h,[[L,B]],.5,'flights so far'),150,240);
+function show(){$('nv').textContent=n;$('fl').textContent=num(runs);$('pc').textContent=runs?pct(hit/runs):'–';$('one').disabled=false;drawP();drawL()}
+function tell(p,s){if(next>n){const ok=seat[n]===n;log(ok);say(ok?`Person ${n} got their own seat.`:`Person ${n} got seat ${seat.indexOf(n)} instead of seat ${n}.`,ok?'win':'lose')}else say(p===s?`Person ${p} sits in their own seat.`:p===1?`Person 1 picks at random: seat ${s}.`:`Seat ${p} was taken, so person ${p} picks at random: seat ${s}.`,p===s?'':'hi')}
+$('one').onclick=()=>{clearInterval(tm);if(next>n)fresh();const p=next;tell(p,step());show()};
+$('all').onclick=()=>{clearInterval(tm);if(next>n)fresh();const d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:Math.min(110,2600/n);tm=setInterval(()=>{const p=next;tell(p,step());show();if(next>n)clearInterval(tm)},d)};
+$('k').onclick=()=>{clearInterval(tm);for(let i=0;i<1000;i++){fresh();while(next<=n)step();log(seat[n]===n)}say(`After ${num(runs)} flights: ${pct(hit/runs)}.`,seat[n]===n?'win':'hi');show()};
+const reset=()=>{clearInterval(tm);n=+$('n').value;runs=hit=0;L=[];fresh();say(`Seat ${n} belongs to the last person. Will they get it?`);show()};$('clr').onclick=reset;$('n').oninput=reset;reset();
+</script>
+</body>
+</html>

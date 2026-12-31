@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penney's Game | Mr. Cox's Math Stuff</title>
+<meta name="description" content="Pick a pattern of three coin flips. The computer picks one too. The first pattern to show up wins, and the computer usually beats you.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--y); --on:#161412; }#pats button{flex:1 1 21%;padding:9px 4px}.flips{display:flex;flex-wrap:wrap;gap:6px;min-height:112px;align-content:start}.flips i{font-style:normal;font-weight:850;width:46px;height:46px;border-radius:50%;border:4px solid var(--k);display:grid;place-items:center;background:#fff}.flips i.H{background:var(--y)}.flips i.end{box-shadow:0 0 0 4px var(--b)}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:2px solid var(--k);padding:6px 5px;text-align:center;font-size:.92rem}td.g{background:#cfe2f3}td.l{background:#f8d5d4}tr.me th{background:var(--y)}td.now{background:var(--k);color:#fff;font-weight:800}</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>Penney's Game</h1><p>Pick a pattern of three coin flips. The computer picks one too. The first pattern to show up wins, and the computer usually beats you.</p></header>
+<div class="app"><aside class="panel">
+<div><b>Your pattern</b><div class="row" id="pats" style="margin-top:6px"></div></div>
+<div class="nums"><div class="b"><b id="me"></b>you</div><div class="r"><b id="cp"></b>computer</div></div>
+<div class="row"><button id="one" class="main">Flip until someone wins</button><button id="k">Play 1,000 games</button></div>
+<label class="check"><input type="checkbox" id="rev">Let the computer pick first, and you answer</label>
+<div class="nums"><div><b id="a">0</b>you won</div><div><b id="b">0</b>computer won</div><div class="y wide"><b id="ex"></b>true chance you win</div></div>
+<button id="clr">Clear the score</button>
+</aside><main class="stage">
+<div id="say" role="status"></div><div class="flips" id="fl" aria-live="off"></div><h3>Your chance against each pattern</h3><div class="tw"><table id="tb"></table></div>
+</main></div>
+<section class="ideas"><div><h2>What's going on</h2>
+<p>Any three flips are equally likely, so it seems like the patterns should be tied. They aren't, because the flips overlap. The end of one pattern can be the start of another.</p><p>If you pick HHH, the computer picks THH. Unless the first three flips are HHH, a T has to come before the first HHH, so THH gets there first. You win only 1 time in 8.</p><p>It works like rock, paper, scissors. For every pattern, there's another one that beats it at least 2/3 of the time. Going second is the whole advantage.</p></div>
+<div><h2>Try this</h2><ol><li>Find the pattern that gives you the best chance when you pick first.</li><li>Figure out the computer's rule. Compare its first two letters with yours.</li><li>Check the box, answer the computer, and win at least 2/3 of the time.</li><li>Find four patterns that beat each other in a circle.</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+const A=['HHH','HHT','HTH','HTT','THH','THT','TTH','TTT'];
+/* Conway's way to find the odds */
+const lead=(a,b)=>{let s=0;for(let k=1;k<=3;k++)if(a.slice(3-k)===b.slice(0,k))s+=2**(k-1);return s},beat=(a,b)=>{const x=lead(b,b)-lead(b,a),y=lead(a,a)-lead(a,b);return x/(x+y)};/* chance a comes before b */
+const flip3=(a,b)=>{let s='';for(;;){s+=Math.random()<.5?'H':'T';if(s.endsWith(a))return[s,1];if(s.endsWith(b))return[s,0]}},best=a=>A.filter(x=>x!==a).sort((x,y)=>beat(y,a)-beat(x,a))[0];
+let me='HHH',cp='THH',w=[0,0],tm=0;const gc=(a,b)=>b?gc(b,a%b):a,frac=p=>{for(let d=1;d<=24;d++)if(Math.abs(p*d-Math.round(p*d))<1e-9)return Math.round(p*d)+'/'+d;return pct(p)};
+function coins(s,m){$('fl').innerHTML=[...s].map((x,i)=>`<i class="${x}${m&&i>=s.length-3?' end':''}">${x}</i>`).join('')}
+function show(){$('me').textContent=me;$('cp').textContent=cp;$('a').textContent=num(w[0]);$('b').textContent=num(w[1]);const p=me===cp?null:beat(me,cp);$('ex').textContent=p===null?'–':`${frac(p)}, about ${pct(p,0)}`;$('one').disabled=$('k').disabled=me===cp;$('pats').innerHTML=A.map(x=>`<button data-p="${x}" aria-pressed="${x===me}"${$('rev').checked&&x===cp?' disabled':''}>${x}</button>`).join('');
+ $('tb').innerHTML='<tr><th>you ↓ them →</th>'+A.map(x=>`<th>${x}</th>`).join('')+'</tr>'+A.map(a=>`<tr${a===me?' class="me"':''}><th>${a}</th>`+A.map(b=>{if(a===b)return'<td>–</td>';const q=beat(a,b);return`<td class="${q>.5?'g':q<.5?'l':''}${a===me&&b===cp?' now':''}">${frac(q)}</td>`}).join('')+'</tr>').join('')}
+function pick(p){clearInterval(tm);me=p;if(!$('rev').checked)cp=best(me);w=[0,0];$('fl').innerHTML='';say(me===cp?'Pick a pattern that beats '+cp+'.':`You have ${me}. The computer ${$('rev').checked?'has':'picks'} ${cp}.`,'hi');show()}
+$('pats').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.p)};
+$('one').onclick=()=>{clearInterval(tm);const[s,y]=flip3(me,cp);let i=0;const end=()=>{clearInterval(tm);coins(s,1);w[y?0:1]++;say(y?`${me} came first. You win!`:`${cp} came first. The computer wins.`,y?'win':'lose');show()};say('Flipping…');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return end();tm=setInterval(()=>{coins(s.slice(0,++i));if(i>=s.length)end()},Math.min(260,3000/s.length))};
+$('k').onclick=()=>{clearInterval(tm);let y=0;for(let i=0;i<1000;i++)y+=flip3(me,cp)[1];w[0]+=y;w[1]+=1000-y;say(`You won ${num(y)} of those 1,000 games.`,y>500?'win':'lose');show()};
+$('clr').onclick=()=>{w=[0,0];show()};$('rev').onchange=e=>{if(e.target.checked){cp=A[rint(8)];me=cp;w=[0,0];$('fl').innerHTML='';clearInterval(tm);say(`The computer picks ${cp}. Choose one that beats it.`,'hi');show()}else pick(me)};pick('HHH');
+</script>
+</body>
+</html>

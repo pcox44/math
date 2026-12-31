@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galton Board | Mr. Cox's Math Stuff</title>
+<meta name="description" content="Every ball bounces left or right at random. Drop enough of them and the same shape appears every time.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--b); --on:#fff; }</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>Galton Board</h1><p>Every ball bounces left or right at random. Drop enough of them and the same shape appears every time.</p></header>
+<div class="app"><aside class="panel">
+<label>Rows of pegs<output id="rv"></output><input type="range" id="r" min="4" max="16" value="12"></label>
+<label>Chance of bouncing right<output id="pv"></output><input type="range" id="p" min="10" max="90" step="5" value="50"></label>
+<div class="row"><button id="play" class="main">Drop balls</button><button id="h">Drop 1,000 now</button></div>
+<label class="check"><input type="checkbox" id="cv" checked>Show the normal curve</label>
+<button id="clr">Clear</button>
+<div class="nums"><div><b id="ct">0</b>balls</div><div class="y"><b id="mn">–</b>average bin</div><div><b id="sd">–</b>standard deviation</div><div><b id="w1">–</b>within 2 SD</div><div class="wide"><b id="th" style="font-size:1.05rem"></b>what the math predicts</div></div>
+</aside><main class="stage">
+<div id="say" role="status"></div><canvas id="g" role="img" aria-label="Balls falling through pegs into bins"></canvas>
+</main></div>
+<section class="ideas"><div><h2>What's going on</h2>
+<p>The bin number is how many times the ball bounced right. Only one path leads to the far left bin, but many paths lead to the middle. The number of paths to each bin is a row of Pascal's triangle.</p><p>With n rows and chance p of going right, the average bin is np and the standard deviation is √(np(1 − p)). With enough rows, the shape is close to a normal curve.</p><p>That's why the normal curve shows up so often in real life. Heights and measurement errors come from lots of small effects added together, just like the bounces.</p></div>
+<div><h2>Try this</h2><ol><li>Predict which bin will be fullest before you drop anything.</li><li>About what percent of balls land within 2 standard deviations? Compare with the empirical rule.</li><li>Change the chance to 80%. Is the curve still centered? Is it still symmetric?</li><li>With 4 rows, what is the chance of landing in bin 0?</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+let r=12,p=.5,bins=[],balls=[],on=0,raf=0,last=0,add=0;const tot=()=>bins.reduce((a,b)=>a+b,0),mean=()=>bins.reduce((a,b,i)=>a+b*i,0)/tot();
+const D=board('g',.95,(c,w,h)=>{const s=w/(r+1),top=16,ph=h*.5,dy=(ph-top)/r,base=h-24,bh=base-ph-14,m=Math.max(8,...bins),T=tot(),mu=r*p,sg=Math.sqrt(r*p*(1-p)),pk=T/(sg*Math.sqrt(2*Math.PI)),mx=Math.max(m,$('cv').checked?pk*1.03:0);for(let i=0;i<=r;i++){const x=i*s,k=bins[i]/mx*bh;c.fillStyle=Math.abs(i-mu)<=2*sg?B:'#8fb8da';c.fillRect(x+2,base-k,s-4,k);txt(c,i,x+s/2,h-7,Math.min(14,s*.5));if(bins[i]&&s>30)txt(c,num(bins[i]),x+s/2,base-k-5,Math.min(12,s*.34))}
+ c.strokeStyle=K;c.lineWidth=3;c.beginPath();c.moveTo(0,base);c.lineTo(w,base);c.stroke();if($('cv').checked&&T){c.strokeStyle=R;c.lineWidth=4;c.beginPath();for(let q=-.5;q<=r+.5;q+=.05)c.lineTo((q+.5)*s,base-pk*Math.exp(-((q-mu)**2)/(2*sg*sg))/mx*bh);c.stroke()}
+ c.fillStyle=K;for(let j=0;j<r;j++)for(let i=0;i<=j;i++){c.beginPath();c.arc(w/2+(i-j/2)*s,top+j*dy,Math.max(2.4,s*.075),0,7);c.fill()}
+ for(const b of balls){const j=Math.floor(b.t),f=b.t-j,k=b.path.slice(0,j).reduce((a,x)=>a+x,0);let x,y;if(j<r){const x0=w/2+(k-j/2)*s,d=b.path[j]?.5:-.5;x=x0+d*s*f;y=top+j*dy-s*.13+dy*f*f-Math.sin(Math.PI*f)*dy*.12}else{x=(k+.5)*s;y=ph-s*.13+(base-ph)*Math.min(1,(b.t-r)/2.2)**2}c.fillStyle=Y;c.strokeStyle=K;c.lineWidth=2;c.beginPath();c.arc(x,y,Math.max(3.5,s*.13),0,7);c.fill();c.stroke()}},380,640);
+const path=()=>Array.from({length:r},()=>+(Math.random()<p)),sum=a=>a.reduce((x,y)=>x+y,0);
+function stats(){const T=tot(),mu=r*p,sg=Math.sqrt(r*p*(1-p));$('rv').textContent=r;$('pv').textContent=pct(p,0);$('ct').textContent=num(T);if(T){const m=mean(),v=bins.reduce((a,b,i)=>a+b*(i-m)**2,0)/T,q=bins.reduce((a,b,i)=>a+(Math.abs(i-mu)<=2*sg?b:0),0);$('mn').textContent=m.toFixed(2);$('sd').textContent=Math.sqrt(v).toFixed(2);$('w1').textContent=pct(q/T)}else for(const i of['mn','sd','w1'])$(i).textContent='–';$('th').textContent=`average ${mu.toFixed(2).replace(/\.?0+$/,'')}, SD ${sg.toFixed(2)}`;$('play').textContent=on?'Stop':'Drop balls'}
+function tick(t){const d=Math.min(50,t-last);last=t;add+=d;if(on&&add>90){add=0;balls.push({t:0,path:path()})}for(const b of balls)b.t+=d*.0085;const n=balls.length;balls=balls.filter(b=>{if(b.t<r+2.2)return 1;bins[sum(b.path)]++});if(balls.length!==n||on)stats();D();if(on||balls.length)raf=requestAnimationFrame(tick);else raf=0}
+$('play').onclick=()=>{on=!on;stats();if(on){say('Watch the bins fill up.','hi');if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}};$('h').onclick=()=>{for(let i=0;i<1000;i++)bins[sum(path())]++;say('1,000 more balls. The dark bars are within 2 standard deviations.','hi');stats();D()};
+function reset(){r=+$('r').value;p=+$('p').value/100;bins=Array(r+1).fill(0);balls=[];on=0;say('Which bin do you think will be fullest?');stats();D()}$('r').oninput=$('p').oninput=reset;$('clr').onclick=reset;$('cv').onchange=D;reset();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Drug Test Problem | Mr. Cox's Math Stuff</title>
+<meta name="description" content="A drug test is right most of the time. Someone tests positive. What is the chance they really use the drug?">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--r); --on:#fff; }</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>The Drug Test Problem</h1><p>A drug test is right most of the time. Someone tests positive. What is the chance they really use the drug?</p></header>
+<div class="app"><aside class="panel">
+<label>People who use the drug<output id="pv"></output><input type="range" id="p" min="0.5" max="50" step="0.5" value="2"></label>
+<label>Users who test positive<output id="sv"></output><input type="range" id="s" min="50" max="100" step="1" value="95"></label>
+<label>Non-users who test positive by mistake<output id="fv"></output><input type="range" id="f" min="0" max="30" step="1" value="5"></label>
+<div class="row"><button id="again" class="main">Test the positives again</button><button id="clr">Reset</button></div>
+<div class="nums"><div class="r"><b id="tp"></b>users who test positive</div><div class="y"><b id="fp"></b>non-users who test positive</div></div>
+<div class="key"><span><i style="background:var(--r)"></i>user, positive</span><span><i style="background:#f3b6b4"></i>user, missed</span><span><i style="background:var(--y)"></i>non-user, false positive</span><span><i style="background:#e6e3df"></i>non-user, negative</span></div>
+</aside><main class="stage">
+<div id="say" role="status"></div><canvas id="g" role="img" aria-label="1,000 people sorted by drug use and test result"></canvas><canvas id="bar" role="img" aria-label="Everyone who tested positive, split into users and non-users"></canvas><p class="note" id="work"></p>
+</main></div>
+<section class="ideas"><div><h2>What's going on</h2>
+<p>Picture 1,000 people instead of percents. When few people use the drug, the non-users are a huge group, so a small error rate on a huge group makes a lot of false positives.</p><p>This is Bayes' theorem: P(user | positive) = P(positive | user) · P(user) ÷ P(positive). It flips the condition around.</p><p>The common mistake is to think "95% accurate" means a positive result is 95% likely to be right. P(positive | user) and P(user | positive) are different questions.</p></div>
+<div><h2>Try this</h2><ol><li>Guess the answer for the starting numbers before you read it.</li><li>Leave the test alone and raise the number of users. What happens?</li><li>Make false positives 0. What does a positive test mean now?</li><li>Test the positives again. Why is the second test so much more convincing?</li><li>How rare does drug use have to be for a positive result to be a coin flip?</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+let round=1,prior=null;
+const v=()=>({p:prior??+$('p').value/100,s:+$('s').value/100,f:+$('f').value/100}),post=({p,s,f})=>p*s/(p*s+(1-p)*f);
+const cnt=()=>{const q=v(),U=Math.round(1000*q.p),t=Math.round(U*q.s),F=Math.round((1000-U)*q.f);return{U,t,F}};
+const A=board('g',.52,(c,w,h)=>{const{U,t,F}=cnt(),cols=50,s=Math.min(w/cols,h/20),x0=(w-s*cols)/2;for(let i=0;i<1000;i++){const x=x0+Math.floor(i/20)*s,y=(i%20)*s;c.fillStyle=i<t?R:i<U?'#f3b6b4':i<U+F?Y:'#e6e3df';c.fillRect(x+s*.08,y+s*.08,s*.84,s*.84)}},120,440);
+const D=board('bar',.13,(c,w,h)=>{const r=post(v()),a=w*r;c.fillStyle=R;c.fillRect(0,24,a,h-24);c.fillStyle=Y;c.fillRect(a,24,w-a,h-24);c.strokeStyle=K;c.lineWidth=4;c.strokeRect(2,26,w-4,h-28);txt(c,'Only the people who tested positive',0,15,14,K,'left',750);if(a>70)txt(c,'user '+pct(r),a/2,h/2+18,16,W);if(w-a>150)txt(c,'non-user '+pct(1-r),a+(w-a)/2,h/2+18,16);else txt(c,'non-user '+pct(1-r),w,15,14,K,'right',750)},80,96);
+function show(){const q=v(),r=post(q),{U,t,F}=cnt();$('pv').textContent=pct(q.p,q.p*1000%1?1:1);$('sv').textContent=pct(q.s,0);$('fv').textContent=pct(q.f,0);$('tp').textContent=t;$('fp').textContent=F;say(`${round>1?`Positive ${round} times in a row. `:'Positive test. '}The chance they use the drug is ${pct(r)}.`,r>.5?'win':'hi');
+ $('work').textContent=`Out of 1,000 people like this, about ${U} use the drug and ${t} of them test positive. About ${F} of the other ${1000-U} test positive by mistake. ${t} out of ${t+F} positives are users${t+F?', about '+pct(t/(t+F),0):''}. (Counts are rounded. The percent above is exact.)`;$('p').disabled=round>1;$('again').disabled=round>4||r>.9999;A();D()}
+for(const i of['p','s','f'])$(i).oninput=()=>{round=1;prior=null;show()};$('again').onclick=()=>{prior=post(v());round++;show()};$('clr').onclick=()=>{round=1;prior=null;$('p').value=2;$('s').value=95;$('f').value=5;show()};show();
+</script>
+</body>
+</html>

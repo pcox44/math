@@ -48,3 +48,5 @@ main#work { padding:0; }
 #list small i { float:right; font-style:normal; font-weight:750; border:2px solid; padding:0 5px; line-height:1.25; }
 #note { border-left:14px solid var(--blue) !important; } #note:focus { outline:none; } #notes { margin:8px 0 0; padding-left:20px; max-width:86ch; } #notes li { margin:7px 0; line-height:1.5; } #notes li:has(.large-op,.op-limits,.mfrac) { line-height:2.3; }
 .q .why a { color:inherit; font-weight:700; } @media (min-width:1180px) { #note { grid-column:1/-1; } #notes { columns:2; column-gap:44px; max-width:none; } #notes li { break-inside:avoid; margin:0 0 9px; } }
+
+.rt { white-space:nowrap; } .rt > span { border-top:.085em solid; padding:.02em .06em 0 .04em; margin-left:-.06em; }

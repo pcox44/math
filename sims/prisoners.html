@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 Prisoners | Mr. Cox's Math Stuff</title>
+<meta name="description" content="Everyone has to find their own number, and each person can only open half of the boxes. One plan saves them all 31% of the time.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--b); --on:#fff; }</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>100 Prisoners</h1><p>Everyone has to find their own number, and each person can only open half of the boxes. One plan saves them all 31% of the time.</p></header>
+<div class="app"><aside class="panel">
+<label>Prisoners<select id="n"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100" selected>100</option></select></label>
+<label>Their plan<select id="m"><option value="0">Follow the loops</option><option value="1">Open boxes at random</option></select></label>
+<div class="row"><button id="one">Send the next prisoner</button><button id="all" class="main">Send everyone</button></div>
+<div class="row"><button id="mix">Shuffle the boxes</button><button id="k">Run 1,000 times</button></div>
+<div class="nums"><div class="y"><b id="ex"></b>true chance</div><div class="b"><b id="pc">–</b>everyone survived</div><div><b id="rn">0</b>runs</div><div><b id="lg"></b>longest loop</div></div>
+<label class="check"><input type="checkbox" id="lp">Color the loops</label>
+</aside><main class="stage">
+<div id="say" role="status"></div><canvas id="g" role="img" aria-label="The boxes, showing the ones the last prisoner opened"></canvas><p class="note" id="path"></p>
+</main></div>
+<section class="ideas"><div><h2>What's going on</h2>
+<p>Each box has a number on the outside and a hidden number inside. Prisoners go in one at a time and can't talk. If even one person fails, everybody loses.</p><p>If all 100 open boxes at random, each has a 1/2 chance, so the group's chance is (1/2)<sup>100</sup>. That is about 1 in a nonillion.</p><p>The loop plan: open the box with your own number on it. Then go to the box named by the number inside. Keep going. You're walking around a loop that ends at your own number.</p><p>Everyone wins exactly when no loop is longer than half the boxes. That chance is 1 − (1/51 + 1/52 + … + 1/100), about 31%.</p></div>
+<div><h2>Try this</h2><ol><li>Turn on "Color the loops" and predict who fails before anyone goes in.</li><li>With random opening, how far does the group usually get?</li><li>When the loop plan fails, about how many people fail? Why so many at once?</li><li>Use 10 prisoners and find the exact chance.</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+let n=100,box,open=[],next=0,failed=0,res=[],runs=0,hit=0,tm=0,cyc,cl;
+const mode=()=>+$('m').value,shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},deal=()=>shuffle([...Array(n).keys()]);
+function loops(b){const id=Array(b.length).fill(-1),L=[];for(let i=0;i<b.length;i++)if(id[i]<0){let j=i,k=0;while(id[j]<0){id[j]=L.length;j=b[j];k++}L.push(k)}return[id,L]}
+const exact=()=>{if(mode())return .5**n;let s=0;for(let k=n/2+1;k<=n;k++)s+=1/k;return 1-s};
+function go(p){const o=[];if(mode()){const a=shuffle([...Array(n).keys()]).slice(0,n/2);for(const x of a){o.push(x);if(box[x]===p)break}}else{let x=p;for(let i=0;i<n/2;i++){o.push(x);if(box[x]===p)break;x=box[x]}}return o}
+const PAL=['#1769b5','#d9201f','#ffce2e','#1f7a3a','#8a4fbf','#e07b1a','#2aa7a0','#c2458a','#6b6660','#9bbf2b'];
+const D=board('g',.8,(c,w,h)=>{if(!cl)return;const cols=n>=50?10:n===20?5:5,rows=Math.ceil(n/cols),s=Math.min(w/cols,h/rows),x0=(w-s*cols)/2,last=open.length&&box[open[open.length-1]]===next-1,order=[...cl.keys()].sort((a,b)=>cl[b]-cl[a]);for(let i=0;i<n;i++){const x=x0+(i%cols)*s,y=Math.floor(i/cols)*s,k=open.indexOf(i),lp=$('lp').checked;let f=W,t=K;if(lp){f=PAL[order.indexOf(cyc[i])%10];t=[2,9].includes(order.indexOf(cyc[i])%10)?K:W}if(k>=0&&!lp){f=k===open.length-1?last?Y:R:B;t=f===Y?K:W}c.fillStyle=f;c.strokeStyle=K;c.lineWidth=k>=0&&lp?Math.max(4,s*.1):2;c.beginPath();c.rect(x+s*.06,y+s*.06,s*.88,s*.88);c.fill();c.stroke();txt(c,i+1,x+s/2,y+(k>=0?s*.42:s*.62),s*(k>=0?.28:.34),t);if(k>=0)txt(c,box[i]+1,x+s/2,y+s*.82,s*.36,t,'center',850)}},180,560);
+function show(){const e=exact();$('ex').textContent=e<1e-4?'about 0%':pct(e);$('pc').textContent=runs?pct(hit/runs):'–';$('rn').textContent=num(runs);$('lg').textContent=Math.max(...cl);$('path').textContent=open.length&&!mode()?'Boxes opened: '+open.slice(0,30).map(x=>x+1).join(' → ')+(open.length>30?' → …':''):open.length?`Opened ${open.length} boxes.`:'The big number is what is inside an opened box.';D()}
+function fresh(){box=deal();[cyc,cl]=loops(box);open=[];next=failed=0;say(`${n} boxes, ${n/2} tries each. Send someone in.`);show()}
+function one(){if(next>=n)fresh();const p=next++;open=go(p);const ok=box[open[open.length-1]]===p;failed+=!ok;say(ok?`Prisoner ${p+1} found it in ${open.length} ${open.length>1?'tries':'try'}.`:`Prisoner ${p+1} ran out of tries. Everybody loses.`,ok?'hi':'lose');if(next===n){runs++;hit+=!failed;say(failed?`${failed} of ${n} failed, so everybody loses.`:`All ${n} found their numbers!`,failed?'lose':'win')}show();return ok}
+$('one').onclick=()=>{clearInterval(tm);one()};$('all').onclick=()=>{clearInterval(tm);if(next>=n)fresh();const d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:Math.max(25,2600/n);tm=setInterval(()=>{one();if(next>=n)clearInterval(tm)},d)};$('mix').onclick=()=>{clearInterval(tm);fresh()};
+$('k').onclick=()=>{clearInterval(tm);let h=0;for(let i=0;i<1000;i++){if(mode()){let ok=1;for(let j=0;j<n&&ok;j++)ok=Math.random()<.5;h+=ok}else h+=Math.max(...loops(deal())[1])<=n/2}runs+=1000;hit+=h;fresh();say(`Everyone survived in ${num(h)} of those 1,000 runs.`,h?'win':'lose');show()};
+$('n').onchange=e=>{clearInterval(tm);n=+e.target.value;runs=hit=0;fresh()};$('m').onchange=()=>{clearInterval(tm);runs=hit=0;fresh()};$('lp').onchange=D;fresh();
+</script>
+</body>
+</html>

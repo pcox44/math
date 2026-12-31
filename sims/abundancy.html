@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abundancy Explorer | Mr. Cox's Math Stuff</title>
+<meta name="description" content="Add up all the divisors of a number and divide by the number. Is it deficient, perfect, or abundant?">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="sim.css?v=1">
+<style>:root { --t:var(--y); --on:#161412; }.dv p{font-weight:600;overflow-wrap:anywhere} #fd button{padding:5px 10px;border-width:3px;margin:4px 0 0}</style>
+</head>
+<body>
+<header><a href="../cool.html">Mr. Cox's Math Stuff</a><h1>Abundancy Explorer</h1><p>Add up all the divisors of a number and divide by the number. Is it deficient, perfect, or abundant?</p></header>
+<div class="app"><aside class="panel">
+<label>Pick a number<input type="number" id="n" min="1" max="1000000" value="12" inputmode="numeric"></label>
+<div class="row"><button id="dn">Back 1</button><button id="up">Next 1</button></div>
+<div class="row"><button id="pf" class="main">Next perfect</button><button id="ab">Next abundant</button><button id="oa">Next odd abundant</button></div>
+<div class="nums"><div><b id="sg"></b>sum of divisors</div><div class="y"><b id="ix"></b>abundancy</div><div class="wide"><b id="fr" style="font-size:1.1rem"></b>as a fraction</div></div>
+<label>Numbers on the graph<select id="N"><option>100</option><option selected>300</option><option>1000</option><option>3000</option></select></label>
+<div class="key"><span><i style="background:var(--b)"></i>deficient, under 2</span><span><i style="background:var(--y)"></i>perfect, exactly 2</span><span><i style="background:var(--r)"></i>abundant, over 2</span></div>
+</aside><main class="stage">
+<div id="say" role="status"></div><div id="dv" class="dv"></div><canvas id="g" role="img" aria-label="Abundancy of every number. Tap a dot to choose it."></canvas><div id="fd"></div>
+</main></div>
+<section class="ideas"><div><h2>What's going on</h2>
+<p>The abundancy of n is σ(n)/n, where σ(n) is the sum of all the divisors, including n itself. For 6 it's (1 + 2 + 3 + 6)/6 = 2, so 6 is perfect.</p><p>Every perfect number anyone has found is even. Nobody knows if an odd perfect number exists. People have looked for over 2,000 years.</p><p>Two numbers with the same abundancy are called friends. 6 and 28 are friends because both are perfect. Nobody knows if 10 has a friend.</p></div>
+<div><h2>Try this</h2><ol><li>Check a few primes. Why are they always deficient?</li><li>Find a number with abundancy bigger than 3.</li><li>Every multiple of 6 bigger than 6 is abundant. Why?</li><li>What is the smallest odd abundant number? Guess first.</li><li>What happens to the abundancy of 2, 4, 8, 16, …?</li></ol></div></section>
+<script src="sim.js?v=1"></script>
+<script>
+const MAX=1000000,divs=n=>{const a=[],b=[];for(let i=1;i*i<=n;i++)if(n%i===0){a.push(i);if(i*i<n)b.unshift(n/i)}return a.concat(b)},sig=n=>divs(n).reduce((s,x)=>s+x,0),gcd=(a,b)=>b?gcd(b,a%b):a;
+const M=20000,S=new Float64Array(M+1);for(let d=1;d<=M;d++)for(let k=d;k<=M;k+=d)S[k]+=d;
+let n=12,N=300;
+const col=(s,m)=>s===2*m?Y:s>2*m?R:B;
+const G2=board('g',.5,(c,w,h)=>{const l=34,b=h-26,t=10,r=w-10,top=N>1000?4:3.6,X=i=>l+(r-l)*i/N,Z=v=>b-(b-t)*(v-1)/(top-1);for(const v of[1,2,3]){c.strokeStyle=v===2?K:G;c.lineWidth=v===2?2.5:1;c.beginPath();c.moveTo(l,Z(v));c.lineTo(r,Z(v));c.stroke();txt(c,v,l-8,Z(v)+5,13,K,'right')}const q=N>1000?1.8:N>300?2.4:N>100?3.4:4.6;for(let i=1;i<=N;i++){c.fillStyle=col(S[i],i);c.beginPath();c.arc(X(i),Z(S[i]/i),S[i]===2*i?q+4:q,0,7);c.fill();if(S[i]===2*i){c.strokeStyle=K;c.lineWidth=2;c.stroke()}}if(n<=N){c.strokeStyle=K;c.lineWidth=3;c.beginPath();c.arc(X(n),Z(S[n]/n),q+7,0,7);c.stroke()}txt(c,'n, from 1 to '+num(N)+'. Tap a dot.',(l+r)/2,h-7,12.5)},230,420);
+function show(){const d=divs(n),s=d.reduce((a,x)=>a+x,0),g=gcd(s,n),k=s===2*n?'perfect':s>2*n?'abundant':'deficient';$('sg').textContent=num(s);$('ix').textContent=(s/n).toFixed(4).replace(/\.?0+$/,'');$('fr').textContent=`${num(s)}/${num(n)}`+(g>1?n===g?` = ${s/g}`:` = ${num(s/g)}/${num(n/g)}`:'');say(`${num(n)} is ${k}. ${k==='perfect'?'Its smaller divisors add up to exactly itself.':`Its smaller divisors add up to ${num(s-n)}, ${k==='abundant'?`${num(s-2*n)} too many`:`${num(2*n-s)} short`}.`}`,k==='perfect'?'win':k==='abundant'?'lose':'hi');
+ $('dv').innerHTML='<h3>Divisors</h3><p>'+d.map(x=>num(x)).join(', ')+'</p>';const f=[];for(let i=1;i<=M&&f.length<8;i++)if(i!==n&&S[i]*n===s*i)f.push(i);$('fd').innerHTML='<h3>Friends up to 20,000 (same abundancy)</h3><p>'+(f.length?f.map(x=>`<button data-n="${x}">${num(x)}</button>`).join(' '):d.length===2||n===1?'None. '+(n===1?'Only 1 has abundancy 1.':'A prime never has a friend.'):'None found.')+'</p>';$('dn').disabled=n<=1;G2()}
+const set=v=>{n=Math.max(1,Math.min(MAX,Math.round(v)||1));$('n').value=n;show()},find=(ok,name)=>{for(let i=n+1;i<=Math.min(MAX,n+60000);i++)if(ok(i))return set(i);say(`No ${name} number in the next 60,000.`)};
+$('n').onchange=e=>set(+e.target.value);$('dn').onclick=()=>set(n-1);$('up').onclick=()=>set(n+1);$('pf').onclick=()=>{const p=[6,28,496,8128].find(x=>x>n);p?set(p):say('The next perfect number is 33,550,336. That is past the end of this page.')};$('ab').onclick=()=>find(i=>sig(i)>2*i,'abundant');$('oa').onclick=()=>find(i=>i%2&&sig(i)>2*i,'odd abundant');
+$('N').onchange=e=>{N=+e.target.value;G2()};$('g').onclick=e=>{const[x,,w]=G2.at(e);const i=Math.round((x-34)/(w-44)*N);if(i>=1&&i<=N)set(i)};$('fd').onclick=e=>{const b=e.target.closest('button');if(b)set(+b.dataset.n)};show();
+</script>
+</body>
+</html>
