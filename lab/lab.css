@@ -51,7 +51,19 @@ main#work { padding:0; }
 
 .rt { white-space:nowrap; } .rt > span { border-top:.085em solid; padding:.02em .06em 0 .04em; margin-left:-.06em; }
 
-#oops { background:var(--white); border-left:14px solid var(--red); } #work #oops-box { border-left:14px solid var(--red); } #oops-box h3 { color:var(--red); } #oops { border:0; margin-top:4px; } #oops p { max-width:86ch; line-height:1.55; }
+#work #oops-box { border-left:14px solid var(--red); } #oops-box h3 { color:var(--red); } #oops { margin-top:4px; } #oops p { max-width:86ch; line-height:1.55; }
 #list button.fin { padding-right:44px !important; position:relative; } #list button.fin::after { content:"✓"; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:26px; height:26px; background:var(--green); color:#fff; font-weight:850; display:grid; place-items:center; }
 #list summary span[data-n]:not([data-n=""])::after { content:attr(data-n); display:block; font-size:.82rem; font-weight:600; margin-top:3px; }
 @media (min-width:1180px) { #oops-box { grid-column:1/-1; } }
+
+#key { border:var(--rule) solid var(--black); background:var(--paper); margin:10px 0 14px; padding:14px 18px 12px; } #key div { display:flex; flex-wrap:wrap; gap:12px 44px; align-items:center; } #key .katex { font-size:1.45em; } #key span { max-width:100%; } #key div > span { overflow-x:auto; overflow-y:hidden; padding:4px 2px; } #key small { display:block; margin-top:6px; font-size:.9rem; font-weight:600; }
+#work > #ex { border-left:14px solid var(--yellow); } #ex:focus { outline:none; } #exq { font-size:1.12rem; font-weight:600; margin:6px 0 10px; line-height:1.75; }
+#exs { padding:0; margin:0; list-style:none; counter-reset:s; display:grid; gap:8px; } #exs li { counter-increment:s; display:grid; grid-template-columns:34px 1fr; line-height:1.9; } #exs li { display:block; position:relative; padding-left:44px; min-height:32px; } #exs li::before { content:counter(s); position:absolute; left:0; top:2px; width:30px; height:30px; background:var(--black); color:#fff; font-weight:800; display:grid; place-items:center; line-height:1; }
+#exa { background:var(--yellow); padding:10px 14px; margin:12px 0 0; font-size:1.1rem; line-height:1.8; width:fit-content; max-width:100% !important; } #exgo { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; } #wrap #exb { background:var(--yellow); } #ex .katex, #key .katex { max-width:100%; } #exs li, #exa, #exq { overflow-x:auto; overflow-y:hidden; }
+#jump { display:none; }
+@media (min-width:1180px) { #work > #ex { grid-column:1/-1; } }
+@media (max-width:979px) {
+  #jump { position:fixed; inset:auto 0 0; z-index:5; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; background:var(--black); padding:4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  #jump button { font:700 .95rem Archivo,Arial,sans-serif; border:0; border-radius:0; min-height:46px; padding:0 2px; background:#fff; color:var(--black); cursor:pointer; } #jump button[aria-current=true] { background:var(--c); color:var(--on); }
+  footer { padding-bottom:84px; } #note, #ex, #ask { scroll-margin-top:8px; } #plot.stick.free { position:static; } #key .katex { font-size:1.25em; } #key { padding:10px 12px; }
+}

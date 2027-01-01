@@ -9,7 +9,7 @@
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=22">
 <link rel="stylesheet" href="lab/katex/katex.min.css">
-<link rel="stylesheet" href="lab/lab.css?v=9">
+<link rel="stylesheet" href="lab/lab.css?v=10">
 </head>
 <body class="ab lab" data-course="ab">
 <header class="top">
@@ -23,18 +23,21 @@
     <div id="top"><div id="tag"></div><h2 id="ti"></h2><p id="idea"></p></div>
     <div id="plot"><canvas id="cv" role="img"></canvas></div>
     <div id="side"><div id="ctl"></div><div id="outs"></div><div id="see"><h3>Try This</h3><p id="try"></p></div></div>
-    <div id="note" tabindex="-1"><h3>Notes</h3><ul id="notes"></ul></div>
+    <div id="note" tabindex="-1"><h3>Notes</h3><div id="key"></div><ul id="notes"></ul></div>
+    <div id="ex" tabindex="-1"><h3>Worked Example</h3><p id="exq"></p><ol id="exs" aria-live="polite"></ol><p id="exa"></p><div id="exgo"><button id="exb"></button><button id="exall">Show All Steps</button></div></div>
     <div id="oops-box"><h3>Common Mistake</h3><div id="oops"></div></div>
     <div id="ask"><div class="ask-top"><h3>Quick Checks</h3><span id="prog"></span></div><div class="qs" id="qs"></div></div>
     <div id="step"><button id="pv2">Back</button><button id="nx2">Next</button></div>
   </main>
 </div>
+<nav id="jump" aria-label="Jump to"><button data-to="plot">Graph</button><button data-to="note">Notes</button><button data-to="ex">Example</button><button data-to="ask">Questions</button></nav>
 <noscript><p class="note">Turn on JavaScript to use this page.</p></noscript>
 <footer>Mr. Cox's Math Stuff</footer>
 <script src="lab/katex/katex.min.js"></script>
 <script src="lab/katex/auto-render.min.js"></script>
-<script src="lab/lessons.js?v=9"></script>
-<script src="lab/notes.js?v=9"></script>
-<script src="lab/lab.js?v=9"></script>
+<script src="lab/lessons.js?v=10"></script>
+<script src="lab/notes.js?v=10"></script>
+<script src="lab/examples.js?v=10"></script>
+<script src="lab/lab.js?v=10"></script>
 </body>
 </html>
