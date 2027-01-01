@@ -4,7 +4,7 @@
 const E=i=>document.getElementById(i),fire=(e,t)=>e.dispatchEvent(new Event(t,{bubbles:true}));
 const V=(i,v)=>{const e=E(i);e.value=v;fire(e,'input');fire(e,'change')},X=i=>E(i).click(),Q=s=>document.querySelector(s).click(),C=(i,on)=>{if(E(i).checked!==on)E(i).click()},N=n=>Q(`[data-n="${n}"]`);
 /* Stick Drop finishes changing its target before it can run */
-const T=(t,f)=>{const go=()=>{if(busy)return setTimeout(go,60);V('t',t);setTimeout(f,60)};go()};
+const T=(t,f)=>{const go=()=>{raining=false;if(busy)return setTimeout(go,60);V('t',t);setTimeout(f,60)};go()};
 const G={
 'monty-hall':{g:['The host shows you a goat. Is it better to stay or switch?',['Stay','Switch','It doesn\'t matter'],1,()=>{V('n','3');X('clr');X('k')},'Switch. You win about 2/3 of the time by switching and 1/3 by staying. Your first pick is wrong 2/3 of the time, and then the other door has the prize.'],s:[
  ['Use 10 doors. The host opens 8 goats and leaves one other door. Do you still trust your first pick?',()=>{V('n','10');X('clr');X('k')},'No. Your first pick is right only 1 time in 10, so switching wins 9 times in 10.'],

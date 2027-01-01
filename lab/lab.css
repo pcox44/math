@@ -30,7 +30,7 @@ main#work { padding:0; }
 @media (min-width:1180px) { #work { grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr); } #top, #ask, #step { grid-column:1/-1; } }
 #top h2 { padding:4px 0 8px; font-size:clamp(1.8rem,3.6vw,2.7rem); } #tag { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 18px; } #tag b { font-size:1.1rem; } #tag span { font-weight:600; }
 #work > #plot { padding:0; } #plot canvas { display:block; width:100%; touch-action:pan-y; cursor:crosshair; }
-@media (max-width:979px) { #plot.stick { position:sticky; top:0; z-index:2; box-shadow:0 var(--l) 0 var(--black); } }
+@media (max-width:979px) { #work > #plot.stick { position:sticky; top:0; z-index:2; box-shadow:0 var(--l) 0 var(--black); } }
 #side { display:flex; flex-direction:column; gap:14px; }
 #ctl label { font-weight:700; display:flex; justify-content:space-between; gap:10px; margin-top:4px; } #ctl select, #ctl input[type=text] { width:100%; }
 #wrap input[type=range] { width:100%; padding:0; border:0; background:none; accent-color:var(--red); margin:0; }
@@ -65,5 +65,10 @@ main#work { padding:0; }
 @media (max-width:979px) {
   #jump { position:fixed; inset:auto 0 0; z-index:5; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; background:var(--black); padding:4px 4px calc(4px + env(safe-area-inset-bottom)); }
   #jump button { font:700 .95rem Archivo,Arial,sans-serif; border:0; border-radius:0; min-height:46px; padding:0 2px; background:#fff; color:var(--black); cursor:pointer; } #jump button[aria-current=true] { background:var(--c); color:var(--on); }
-  footer { padding-bottom:84px; } #note, #ex, #ask { scroll-margin-top:8px; } #plot.stick.free { position:static; } #key .katex { font-size:1.25em; } #key { padding:10px 12px; }
+  footer { padding-bottom:84px; } #note, #ex, #ask { scroll-margin-top:8px; } #work > #plot.stick.free { position:relative; } #key .katex { font-size:1.25em; } #key { padding:10px 12px; }
 }
+
+/* menus with real math in them */
+.dd { position:relative; } #wrap .dd > button { width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:50px; padding:5px 12px; font-size:1.05rem; } .dd > button::after { content:""; flex:none; width:10px; height:10px; border:solid var(--black); border-width:0 3px 3px 0; transform:translateY(-3px) rotate(45deg); } .dd > button > span { min-width:0; overflow:hidden; }
+.dd ul { position:absolute; z-index:6; left:0; right:0; top:calc(100% - 3px); margin:0; padding:0; list-style:none; background:#fff; border:3px solid var(--black); max-height:min(400px,56vh); overflow-y:auto; box-shadow:0 8px 20px #0004; } .dd li { padding:9px 12px; cursor:pointer; font-weight:600; border-bottom:1px solid #d8d4cf; min-height:46px; display:flow-root; line-height:1.9; overflow-x:auto; overflow-y:hidden; } .dd li:last-child { border:0; } .dd li.at { background:var(--paper); } .dd li[aria-selected=true] { box-shadow:inset 7px 0 0 var(--blue); padding-left:18px; } .lab .dd .katex { font-size:1.12em; }
+#plot { position:relative; } #faces { position:absolute; inset:0; pointer-events:none; overflow:hidden; } #faces > div { position:absolute; left:0; right:0; transform:translateY(-50%); text-align:center; white-space:nowrap; font-weight:600; line-height:1.2; } #faces > div > span { display:inline-block; }
