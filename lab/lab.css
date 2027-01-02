@@ -34,6 +34,16 @@ main#work { padding:0; }
 #side { display:flex; flex-direction:column; gap:14px; }
 #ctl label { font-weight:700; display:flex; justify-content:space-between; gap:10px; margin-top:4px; } #ctl select, #ctl input[type=text] { width:100%; }
 #wrap input[type=range] { width:100%; padding:0; border:0; background:none; accent-color:var(--red); margin:0; }
+/* sliders: a big handle and a thick track that are easy to grab with a thumb, and a step button on each side */
+#ctl .rng { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+#wrap .rng input[type=range] { -webkit-appearance:none; appearance:none; flex:1; min-width:0; height:46px; cursor:pointer; }
+#wrap .rng input[type=range]::-webkit-slider-runnable-track { box-sizing:border-box; height:16px; border:3px solid var(--black); background:linear-gradient(to right,var(--red) var(--p,0%),#fff var(--p,0%)); }
+#wrap .rng input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; box-sizing:border-box; width:30px; height:40px; margin-top:-15px; background:var(--yellow); border:3px solid var(--black); border-radius:0; }
+#wrap .rng input[type=range]::-moz-range-track { box-sizing:border-box; height:16px; border:3px solid var(--black); background:#fff; }
+#wrap .rng input[type=range]::-moz-range-progress { height:10px; background:var(--red); }
+#wrap .rng input[type=range]::-moz-range-thumb { box-sizing:border-box; width:30px; height:40px; background:var(--yellow); border:3px solid var(--black); border-radius:0; }
+#wrap .nud { flex:none; width:46px; min-height:46px; padding:0; font-size:1.55rem; font-weight:800; line-height:1; touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+#wrap .nud:active { background:var(--paper); }
 #ctl .chk { justify-content:flex-start; align-items:center; min-height:44px; } #wrap .chk input { width:24px; min-height:24px; accent-color:var(--blue); }
 #wrap #play { background:var(--yellow); margin-top:8px; min-width:92px; } .err { color:var(--red); font-weight:700; }
 #outs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--rule); background:var(--black); border:var(--rule) solid var(--black); }

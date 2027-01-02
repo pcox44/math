@@ -68,7 +68,7 @@ self.mathMenus = root => { shut = null; if (!self.katex) return; root.querySelec
   const show = v => { if (v && shut) shut(); list.hidden = !v; on = sel.selectedIndex; shut = v ? () => show(false) : null; paint(); };
   const pick = i => { if (i !== sel.selectedIndex) { sel.selectedIndex = i; sel.dispatchEvent(new Event('input', { bubbles: true })); } show(false); };
   btn.onclick = () => show(!open()); list.onclick = e => { const l = e.target.closest('li'); if (l) { pick(+l.dataset.i); btn.focus(); } }; list.onpointermove = e => { const l = e.target.closest('li'); if (l && +l.dataset.i !== on) { on = +l.dataset.i; paint(); } };
-  btn.onblur = e => { if (open() && !box.contains(e.relatedTarget)) setTimeout(() => { if (open() && !box.matches(':active')) show(false); }, 120); };
+  btn.onblur = e => { if (open() && e.relatedTarget && !box.contains(e.relatedTarget)) show(false); };
   btn.onkeydown = e => { const k = e.key, n = O.length; if (k === 'Escape' && open()) { show(false); e.preventDefault(); } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(k)) { e.preventDefault(); const j = k === 'Home' ? 0 : k === 'End' ? n - 1 : Math.max(0, Math.min(n - 1, (open() ? on : sel.selectedIndex) + (k === 'ArrowDown' ? 1 : -1))); if (open()) { on = j; paint(); } else pick(j); } else if ((k === 'Enter' || k === ' ') && open()) { e.preventDefault(); pick(on); } };
   sel.style.display = 'none'; sel.after(box); box.append(btn, list); paint(); }); };
 self.mathPretty = pretty;
