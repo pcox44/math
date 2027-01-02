@@ -4,13 +4,17 @@
   const safe = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const open = url => `href="${safe(url)}" target="_blank" rel="noopener"`;
   const link = ([name, url]) => url ? `<a ${open(url)}>${safe(name)}</a>` : `<span class="soon">${safe(name)}<small>coming soon</small></span>`;
-  const section = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
+  const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const section = (title, body, id) => `<section${id ? ` id="${id}"` : ''}><h2>${title}</h2>${body}</section>`;
+  // The bar that stays at the top of the screen, with a button for each part of the page
+  const jumpBar = items => `<nav class="jump" aria-label="On this page">${items.map(([label, id, cls, name]) => `<a href="#${id}"${cls ? ` class="${cls}"` : ''}${name ? ` aria-label="${safe(name)}"` : ''}>${safe(label)}</a>`).join('')}</nav>`;
 
   if (page === 'cool') {
     const tones = ['#ffce2e', '#fff', '#1769b5', '#d9201f', '#fff', '#ffce2e'];
     let i = 0;
     const card = p => { const t = tones[(i + Math.floor(i / 4) * 2) % 6]; i++; return `<a ${open(p.url)}><div class="pic" style="--t:${t}">${picture(p.picture, t)}</div><div><b>${safe(p.name)}</b>${safe(p.about)}</div></a>`; };
-    main.innerHTML = data.map(g => section(safe(g.section), `<div class="projects${g.cards.length % 4 ? ' three' : ''}">${g.cards.map(card).join('')}</div>`)).join('');
+    main.innerHTML = jumpBar(data.map(g => [g.section, slug(g.section)])) +
+      data.map(g => section(safe(g.section), `<div class="projects${g.cards.length % 4 ? ' three' : ''}">${g.cards.map(card).join('')}</div>`, slug(g.section))).join('');
     return;
   }
   if (!data.units) { main.innerHTML = '<div class="blank"><p>Coming soon.</p><i></i><i></i><i></i><i></i></div>'; return; }
@@ -18,25 +22,44 @@
   // Each unit is one row, with its links under Learn, Practice and Watch
   const kind = name => /practice/i.test(name) ? 1 : /video/i.test(name) ? 2 : 0, KINDS = ['Learn', 'Practice', 'Watch'];
   const SHORT = { 'Practice Problems': 'Problems', 'Practice Solutions': 'Solutions', 'Videos by Topic': 'By Topic', 'Unit Review Video': 'Unit Review' };
+  // Projects and Mandos named "Unit 3" go into Unit 3's row, so each unit has everything in one place.
+  // Anything not named after a unit still gets its own box lower on the page.
+  const byUnit = (list, u) => (list || []).find(b => b.name.trim() === 'Unit ' + u.unit);
+  const extras = [['Mando', data.mandos], ['Projects', data.projects]].filter(([, list]) => list && data.units.some(u => byUnit(list, u)));
+  const leftover = list => (list || []).filter(b => !data.units.some(u => b.name.trim() === 'Unit ' + u.unit));
+  const label = (a, name) => a.replace('<a ', `<a aria-label="${safe(name)}" `);
   const unitTable = units => {
     const watch = units.some(u => u.links.some(l => kind(l[0]) === 2)), used = watch ? [0, 1, 2] : [0, 1];
+    const widest = k => Math.max(...units.map(u => u.links.filter(l => kind(l[0]) === k).length));
+    const cols = used.map(k => widest(k) + 'fr').concat(extras.map(([t, list]) => t === 'Projects' ? '1.7fr' : Math.max(...units.map(u => (byUnit(list, u) || { links: [] }).links.length)) + 'fr')).join(' ');
+    const group = (title, cells, n, cls = '') => `<div class="group${cls}">${title ? `<h4>${title}</h4>` : ''}<div class="links" style="--n:${n}">${cells.join('')}</div></div>`;
     const row = (u, i) => {
       const groups = used.map(k => u.links.filter(l => kind(l[0]) === k)), full = groups.every(g => g.length);
-      const cell = ([name, url], k) => link([full && k ? SHORT[name] || name : name, url]).replace('<a ', `<a aria-label="Unit ${safe(u.unit)} ${k && full && SHORT[name] ? (k === 1 ? 'Practice ' : 'Videos ') + SHORT[name] : safe(name)}" `);
-      const body = full ? groups.map((g, k) => `<div class="group"><h4>${KINDS[k]}</h4><div class="links" style="--n:${g.length}">${g.map(l => cell(l, used[k])).join('')}</div></div>`).join('')
-        : `<div class="group all"><div class="links" style="--n:${u.links.length}">${u.links.map(l => cell(l, 0)).join('')}</div></div>`;
-      return `<div class="unit hue${i % 4 + 1}"><div class="num" aria-label="Unit ${safe(u.unit)}">${safe(u.unit)}</div><h3>${safe(u.name)}</h3>${body}</div>`;
+      const cell = ([name, url], k) => label(link([full && k ? SHORT[name] || name : name, url]), `Unit ${u.unit} ${k && full && SHORT[name] ? (k === 1 ? 'Practice ' : 'Videos ') + SHORT[name] : name}`);
+      const more = extras.map(([title, list]) => [title, (byUnit(list, u) || { links: [] }).links]);
+      const extraCell = (title, l) => label(link(l), `Unit ${u.unit} ${title === 'Mando' ? 'Mando ' + l[0] : 'Project: ' + l[0]}`);
+      const body = full
+        ? groups.map((g, k) => group(KINDS[used[k]], g.map(l => cell(l, used[k])), g.length)).join('') +
+          more.map(([title, ls]) => ls.length ? group(title, ls.map(l => extraCell(title, l)), title === 'Projects' ? 1 : ls.length, title === 'Projects' ? ' stack' : '') : group(title, ['<span class="none"></span>'], 1, ' empty')).join('')
+        : group('', u.links.map(l => cell(l, 0)).concat(...more.map(([title, ls]) => ls.map(l => extraCell(title, l)))), u.links.length + more.reduce((a, [, ls]) => a + ls.length, 0), ' all');
+      return `<div class="unit hue${i % 4 + 1}" id="unit-${slug(u.unit)}"><div class="num" aria-label="Unit ${safe(u.unit)}">${safe(u.unit)}</div><h3>${safe(u.name)}</h3>${body}</div>`;
     };
-    return `<section class="units${watch ? '' : ' two'}"><div class="unit heads"><h2>Units</h2>${used.map(k => `<div aria-hidden="true">${KINDS[k]}</div>`).join('')}</div>${units.map(row).join('')}</section>`;
+    const heads = used.map(k => KINDS[k]).concat(extras.map(e => e[0]));
+    return `<section class="units" id="units" style="--cols:${cols}"><div class="unit heads"><h2>Units</h2>${heads.map(h => `<div aria-hidden="true">${h}</div>`).join('')}</div>${units.map(row).join('')}</section>`;
   };
+  const reviewTitle = data.reviewTitle || 'AP Exam Review', projects = leftover(data.projects), mandos = leftover(data.mandos);
   const n = data.start.length, cols = n > 7 ? Math.ceil(n / 2) : n;
   main.innerHTML =
-    `<section><div class="top-row"><h2>Start Here</h2><div class="links${cols * 2 - n === 1 ? ' fill' : ''}" style="--n:${cols}">${data.start.map(link).join('')}</div></div></section>` +
-unitTable(data.units) +
-    (data.tests ? section('Practice FRQ Tests', boxes(data.tests, 5)) : '') +
-    (data.review ? section(data.reviewTitle || 'AP Exam Review', boxes(data.review, data.review.length < 3 ? data.review.length : 3)) : '') +
-    (data.projects ? section('Projects', boxes(data.projects, 4)) : '') +
-    (data.mandos ? section('Mandos', boxes(data.mandos, 4)) : '');
+    jumpBar([['Start Here', 'start'], ['Units', 'units'],
+      ...data.units.map((u, i) => [u.unit, 'unit-' + slug(u.unit), `chip hue${i % 4 + 1}`, 'Unit ' + u.unit]),
+      ...(data.tests ? [['FRQ Tests', 'tests']] : []), ...(data.review ? [[reviewTitle.replace(/ Exam/, ''), 'review']] : []),
+      ...(projects.length ? [['Projects', 'projects']] : []), ...(mandos.length ? [['Mandos', 'mandos']] : [])]) +
+    `<section id="start"><div class="top-row"><h2>Start Here</h2><div class="links${cols * 2 - n === 1 ? ' fill' : ''}" style="--n:${cols}">${data.start.map(link).join('')}</div></div></section>` +
+    unitTable(data.units) +
+    (data.tests ? section('Practice FRQ Tests', boxes(data.tests, 5), 'tests') : '') +
+    (data.review ? section(reviewTitle, boxes(data.review, data.review.length < 3 ? data.review.length : 3), 'review') : '') +
+    (projects.length ? section('Projects', boxes(projects, 4), 'projects') : '') +
+    (mandos.length ? section('Mandos', boxes(mandos, 4), 'mandos') : '');
 
   // Small drawings for the projects, all on a 240 by 150 canvas
   function picture(kind, tone) {

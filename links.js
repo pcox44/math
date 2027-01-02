@@ -413,7 +413,7 @@ const LINKS = {
         ["Solutions", "files/a2/A2_Regents_Practice_Test_Solutions.pdf"],
       ] },
     ],
-    // Projects
+    // Projects and Mandos named "Unit 1", "Unit 2", ... show up in that unit's row on the page
     projects: [
       { name: "Unit 1", links: [
         ["Desmos Building", "files/a2/projects/A2_Unit_01-02_Desmos_Building_Project.pdf"],

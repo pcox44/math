@@ -5,7 +5,7 @@
 **To replace a PDF:** upload a new file with the same name into the same folder inside `files`. The link keeps working.
 
 - `files/`: the PDFs, in `ab`, `bc`, `a2`, and `sheets`
-- `links.js`: every link and unit name
+- `links.js`: every link and unit name. Algebra 2 projects and Mandos named "Unit 3" show up in Unit 3's row on the page.
 - `style.css`: colors and layout for every page
 - `site.js`: builds the pages from `links.js` (you shouldn't need to change this)
 - `index.html`: the home page
