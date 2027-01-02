@@ -321,7 +321,7 @@ self.MATCH=MATCH;
 
 /* ================= THE ACTIVITY ================= */
 const $=i=>document.getElementById(i),bcPage=document.body.dataset.course==='bc',work=$('work');if(!work||!$('ti'))return;
-const tex=e=>{if(self.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,preProcess:q=>{const m=q.replace(/\\R(?![a-zA-Z])/g,'\\textcolor{#d9201f}').replace(/\\B(?![a-zA-Z])/g,'\\textcolor{#1769b5}');return /\\(lim|int|sum)(?![a-z])/.test(m)?'\\displaystyle '+m:m}})};
+const tex=e=>{if(self.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,preProcess:q=>{const m=q.replace(/\\R(?![a-zA-Z])/g,'\\textcolor{#d9201f}').replace(/\\B(?![a-zA-Z])/g,'\\textcolor{#1769b5}');return /\\(lim|int|sum|frac)(?![a-z])/.test(m)?'\\displaystyle '+m:m}})};/* full-size fractions, so they're easy to read on a card */
 const words=t=>self.mathWords&&mathWords(t)||t;
 const box=document.createElement('div');box.id='mt';box.tabIndex=-1;box.hidden=true;
 box.innerHTML='<div class="ask-top"><h3>Match Them Up</h3><span id="mt-n"></span></div><div id="mt-sets"></div><p id="mt-p"></p><div id="mt-grid"></div><p id="mt-say" aria-live="polite"></p><div id="mt-go"><button id="mt-re">Shuffle and Start Over</button></div>';
