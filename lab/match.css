@@ -1,0 +1,22 @@
+/* Match Them Up, the matching activity under the quick checks (lab/match.js) */
+#mt { --m0:var(--blue); --m1:var(--red); --m2:var(--green); --m3:#6a3d9a; --m4:#b5530a; --m5:var(--black); border-left:14px solid var(--green) !important; scroll-margin-top:8px; }
+#mt:focus { outline:none; }
+@media (min-width:1180px) { #work > #mt { grid-column:1/-1; } }
+#mt-n { font-weight:650; }
+#mt-sets { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+#wrap #mt-sets button[aria-pressed=true] { background:var(--black); color:#fff; }
+#mt-p { margin:10px 0 0; line-height:1.6; }
+#mt-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px clamp(10px,3vw,40px); margin-top:12px; max-width:1100px; align-items:stretch; }
+#mt-grid h4 { grid-row:1; font-size:1rem; font-weight:800; align-self:end; }
+#wrap .mt-c { display:block; width:100%; text-align:left; padding:8px 10px; font-weight:500; line-height:1.35; overflow-x:auto; overflow-y:hidden; position:relative; transition:background-color .15s; touch-action:manipulation; }
+#wrap .mt-c:has(.large-op,.op-limits,.mfrac) { line-height:2.4; }
+#wrap .mt-c[aria-pressed=true] { background:var(--yellow); box-shadow:inset 0 0 0 2px var(--black); }
+#wrap .mt-c.no { background:var(--red); color:#fff; animation:mt-shake .35s; }
+#wrap .mt-c.done { background:var(--m); border-color:var(--m); color:#fff; cursor:default; padding-left:40px; }
+#wrap .mt-c.done::before { content:attr(data-k); position:absolute; left:6px; top:50%; transform:translateY(-50%); width:24px; height:24px; background:#fff; color:var(--black); font-weight:850; display:grid; place-items:center; font-size:.9rem; line-height:1; }
+#mt-say { margin:10px 0 0; font-weight:650; min-height:1.4em; }
+#mt-go { margin-top:10px; }
+#mt.lined #mt-say { color:var(--green); }
+@keyframes mt-shake { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
+@media (prefers-reduced-motion:reduce) { #wrap .mt-c.no { animation:none; } }
+@media (max-width:620px) { #mt-grid { gap:8px; } #wrap .mt-c { padding:7px 8px; font-size:.92rem; } #wrap .mt-c.done { padding-left:34px; } #wrap .mt-c.done::before { width:20px; height:20px; left:5px; } #mt .katex { font-size:1em; } }
