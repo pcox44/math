@@ -1,0 +1,34 @@
+/* THE PACKET BOXES AT THE TOP OF EACH NOTES BOX (pk.js). Blue, red and green match the packet. */
+#pk { margin:10px 0 14px; display:grid; gap:12px; }
+#pk[hidden] { display:none; }
+.pk { --c:var(--blue); --f:#eef3fa; border:3px solid var(--black); background:var(--f); }
+.pk-red { --c:var(--red); --f:#fdf0f0; }
+.pk-green { --c:var(--green); --f:#eef7f0; }
+.pk h4 { margin:0; padding:7px 12px 6px; background:var(--c); color:#fff; font-size:1.02em; letter-spacing:.01em; border-bottom:3px solid var(--black); }
+.pk h4 .katex { color:#fff; }
+.pk-green h4 { background:none; color:var(--black); border-bottom:0; padding-bottom:0; }
+.pk-green h4 .katex { color:inherit; }
+.pk-b { padding:9px 13px 10px; line-height:1.55; overflow-x:auto; overflow-y:hidden; }
+.pk-b p { margin:6px 0; }
+.pk-b ol, .pk-b ul { margin:6px 0; padding-left:24px; }
+.pk-b li { margin:5px 0; }
+.pk-b .katex-display { margin:.55em 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.pk-b .katex { font-size:1.08em; }
+.pk-cols { display:flex; flex-wrap:wrap; gap:4px 34px; justify-content:space-between; margin:4px 0; }
+.pk-cols > p { margin:5px 0; }
+.pk-c2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:4px 34px; }
+.pk-c3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:4px 30px; }
+ol.pk-c2, ol.pk-c3 { padding-left:24px; }
+ol.pk-c2 > li, ol.pk-c3 > li { margin:5px 0 5px 0; }
+ol.pk-row { display:flex; flex-wrap:wrap; gap:4px 40px; list-style:none; padding-left:0; counter-reset:pk; }
+ol.pk-row > li { counter-increment:pk; } ol.pk-row > li::before { content:counter(pk) ". "; }
+.pk-mid { text-align:center; }
+.pk-side { display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; justify-content:space-between; }
+.pk-side > div { flex:1 1 300px; }
+.pk-img { display:block; max-width:100%; height:auto; margin:8px auto; background:#fff; }
+.pk-side .pk-img { margin:4px auto; }
+.pk-blank { text-decoration-thickness:1.5px; text-underline-offset:3px; font-weight:700; }
+.pk-t { border-collapse:collapse; margin:10px auto 4px; background:#fff; }
+.pk-t td, .pk-t th { border:1.5px solid var(--black); padding:5px 12px; text-align:center; font-weight:400; }
+@media (max-width:640px) { .pk-b { padding:8px 10px 9px; } .pk-cols { gap:2px 24px; } .pk-b .katex { font-size:1.02em; } }
+@media print { .pk { break-inside:avoid; } }

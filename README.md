@@ -15,4 +15,5 @@
 - `lab/a2/`: the same files for Algebra 2
 - `lab/lab.js`: the graphs and quick checks
 - `lab/match.js`: the Match Them Up activities under the quick checks, a list of pairs for each topic (`lab/match.css` is how they look). The Algebra 2 ones are in `lab/a2/match.js`
+- `lab/boxes.js`: the boxes from the unit packets, copied word for word, that open each topic's Notes box (`lab/pk.js` puts them on the page and `lab/pk.css` is how they look; pictures from the packets are in `lab/pk/`)
 - `sims/`: the probability and number simulations
