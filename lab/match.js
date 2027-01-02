@@ -302,12 +302,12 @@ washer1:[{p:'Match each solid to the integral for its volume.',h:['Spin the regi
  [T`\(y=2x\) and \(y=x^2\), around the y-axis`,T`\(\pi\int_0^4\left(y-\frac{y^2}4\right)dy\)`],
  [T`\(y=x\) and \(y=x^3\), \(x\ge0\), around the x-axis`,T`\(\pi\int_0^1(x^2-x^6)\,dx\)`]]}],
 washer:[{p:'Match each solid to the integral for its volume. Outer radius first.',h:['Spin the region between','Volume'],m:[
- [T`\(y=x\) and \(y=x^2\), around \(y=-1\)`,T`\(\pi\int_0^1\big[(x+1)^2-(x^2+1)^2\big]dx\)`],
- [T`\(y=x\) and \(y=x^2\), around \(y=2\)`,T`\(\pi\int_0^1\big[(2-x^2)^2-(2-x)^2\big]dx\)`],
- [T`\(y=x\) and \(y=x^2\), around \(x=-1\)`,T`\(\pi\int_0^1\big[(\sqrt y+1)^2-(y+1)^2\big]dy\)`],
- [T`\(y=x\) and \(y=x^2\), around \(x=3\)`,T`\(\pi\int_0^1\big[(3-y)^2-(3-\sqrt y)^2\big]dy\)`],
- [T`\(y=\sqrt x\) and \(y=x\), around \(y=-2\)`,T`\(\pi\int_0^1\big[(\sqrt x+2)^2-(x+2)^2\big]dx\)`],
- [T`\(y=\sqrt x\) and \(y=x\), around \(y=1\)`,T`\(\pi\int_0^1\big[(1-x)^2-(1-\sqrt x)^2\big]dx\)`]]}],
+ [T`\(y=x\) and \(y=x^2\), around \(y=-1\)`,T`\(\pi\int_0^1{\big[(x+1)^2}-{(x^2+1)^2\big]}dx\)`],
+ [T`\(y=x\) and \(y=x^2\), around \(y=2\)`,T`\(\pi\int_0^1{\big[(2-x^2)^2}-{(2-x)^2\big]}dx\)`],
+ [T`\(y=x\) and \(y=x^2\), around \(x=-1\)`,T`\(\pi\int_0^1{\big[(\sqrt y+1)^2}-{(y+1)^2\big]}dy\)`],
+ [T`\(y=x\) and \(y=x^2\), around \(x=3\)`,T`\(\pi\int_0^1{\big[(3-y)^2}-{(3-\sqrt y)^2\big]}dy\)`],
+ [T`\(y=\sqrt x\) and \(y=x\), around \(y=-2\)`,T`\(\pi\int_0^1{\big[(\sqrt x+2)^2}-{(x+2)^2\big]}dx\)`],
+ [T`\(y=\sqrt x\) and \(y=x\), around \(y=1\)`,T`\(\pi\int_0^1{\big[(1-x)^2}-{(1-\sqrt x)^2\big]}dx\)`]]}],
 arc:[{p:'Match each curve to the integral for its arc length.',h:['Curve','Arc length'],m:[
  [T`\(y=x^2\) on \([0,1]\)`,T`\(\int_0^1\sqrt{1+4x^2}\,dx\)`],
  [T`\(y=x^3\) on \([0,1]\)`,T`\(\int_0^1\sqrt{1+9x^4}\,dx\)`],
@@ -326,8 +326,8 @@ const box=document.createElement('div');box.id='mt';box.tabIndex=-1;box.hidden=t
 box.innerHTML='<div class="ask-top"><h3>Match Them Up</h3><span id="mt-n"></span></div><div id="mt-sets"></div><p id="mt-p"></p><div id="mt-grid"></div><p id="mt-say" aria-live="polite"></p><div id="mt-go"><button id="mt-re">Shuffle and Start Over</button></div>';
 ($('step')||null)?$('step').before(box):work.append(box);
 let id=null,si=0,set=null,order=[],got=[],pick=null,miss=0,busy=0;
-/* a shuffle that never leaves every card across from its partner */
-function shuffle(n,seed){let h=seed>>>0||1;const a=[...Array(n).keys()],r=()=>(h=Math.imul(h^h>>>15,2246822519)>>>0,h/4294967296);for(let t=0;t<20;t++){for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(n<3||a.filter((v,i)=>v===i).length<=1)break}return a}
+/* a shuffle that never starts a card across from its partner */
+function shuffle(n,seed){let h=seed>>>0||1;const a=[...Array(n).keys()],r=()=>(h=Math.imul(h^h>>>15,2246822519)>>>0,h/4294967296);for(let t=0;t<20;t++){for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(n<2||a.every((v,i)=>v!==i))break}return a}
 const seedOf=s=>{let h=7;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
 function load(newId){id=newId;const sets=(MATCH[id]||[]).filter(s=>bcPage||!s.bc);box.hidden=!sets.length;if(!sets.length)return;if(si>=sets.length)si=0;
  $('mt-sets').innerHTML=sets.length>1?sets.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===si}">${words(s.b)}</button>`).join(''):'';$('mt-sets').hidden=sets.length<2;
@@ -342,7 +342,7 @@ const card=(side,i)=>box.querySelector(`.mt-c[data-side="${side}"][data-i="${i}"
 function choose(b){if(busy||b.classList.contains('done'))return;const side=b.dataset.side,i=+b.dataset.i;
  if(!pick||pick.side===side){if(pick)card(pick.side,pick.i).setAttribute('aria-pressed','false');if(pick&&pick.side===side&&pick.i===i){pick=null;return}pick={side,i};b.setAttribute('aria-pressed','true');return}
  const a=card(pick.side,pick.i),other=pick.i;pick=null;a.setAttribute('aria-pressed','false');
- if(other===i){got.push(i);const k=got.length;for(const e of[a,b]){e.classList.add('done');e.dataset.k=k;e.style.setProperty('--m',`var(--m${(k-1)%6})`);e.setAttribute('aria-label',`Pair ${k}: `+e.textContent)}
+ if(other===i){got.push(i);const k=got.length;for(const e of[a,b]){e.classList.add('done');e.dataset.k=k;e.style.setProperty('--m',`var(--m${(k-1)%6})`);e.setAttribute('aria-description',`Matched, pair ${k}`)}
   $('mt-say').textContent=got.length===set.m.length?'You matched them all.':'Yes, that pair matches.';count();if(got.length===set.m.length)finish()}
  else{miss++;busy=1;for(const e of[a,b])e.classList.add('no');$('mt-say').textContent='Not a match. Try again.';setTimeout(()=>{for(const e of[a,b])e.classList.remove('no');busy=0},650);count()}}
 /* once every pair is found, line each answer up beside its partner */
