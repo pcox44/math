@@ -316,6 +316,7 @@ arc:[{p:'Match each curve to the integral for its arc length.',h:['Curve','Arc l
  [T`\(y=\ln x\) on \([1,e]\)`,T`\(\int_1^e\sqrt{1+\frac1{x^2}}\,dx\)`],
  [T`\(y=\frac23x^{3/2}\) on \([0,3]\)`,T`\(\int_0^3\sqrt{1+x}\,dx\)`]]}],
 };
+Object.assign(MATCH,self.MATCH_A2||{});/* the Algebra 2 sets live in lab/a2/match.js */
 self.MATCH=MATCH;
 
 /* ================= THE ACTIVITY ================= */
